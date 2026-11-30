@@ -163,3 +163,11 @@ test("final review batch matches the intended fame tiers",()=>{
   assignRosterRarities(rosters,meta([{id:"final-review",year:2026,verified:true}]));
   assert.deepEqual(rosters.teams[0].players.map(player=>player.rarity),["Rare","Rare","Rare","Rare","Niche","Niche"]);
 });
+
+test("globally famous France 2018 stars are Common, not rare recall picks",()=>{
+  const rosters={teams:[{id:"france-2018",players:[
+    {name:"Paul Pogba"},{name:"Antoine Griezmann"},{name:"N'Golo Kanté"}
+  ]}]};
+  assignRosterRarities(rosters,meta([{id:"france-2018",year:2018,verified:true}]));
+  assert.deepEqual(rosters.teams[0].players.map(player=>player.rarity),["Common","Common","Common"]);
+});
