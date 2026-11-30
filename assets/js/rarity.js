@@ -47,8 +47,7 @@ for (const name of DEMOTED_FROM_RARE) RARE_NAMES.delete(name);
 const DEMOTED_FROM_NICHE = new Set(`Hugo Sochurek|Alexandr Sojka|Denis Visinsky|Stepan Chaloupek|Achraf Abada|Melvin Mastil|Nadhir Benbouali|Fares Ghedjemis|Yacine Titraoui|Adil Boulbina|Dwight Yorke|Jared Borgetti`.split("|").map(normalise));
 for (const name of DEMOTED_FROM_NICHE) NICHE_NAMES.delete(name);
 
-// Additional player-by-player review batch. These overrides are explicit fame judgments
-// and take precedence over broad legacy lists so the final tier is unambiguous.
+// Explicit player-by-player corrections for recognition judgments that override legacy batches.
 // Canonical review ledger: 3,447 historical entries collapsed to 1,446 unique normalized player names.
 // Conflicts are resolved toward the more widely recognized tier; explicit corrections below take precedence.
 export const RARITY_REVIEW_OVERRIDES = new Map([
@@ -278,12 +277,18 @@ const RARITY_MANUAL_OVERRIDES = new Map([
   [normalise("Oleg Salenko"), "Niche"],
   [normalise("Ilhan Mansiz"), "Niche"],
   [normalise("Junichi Inamoto"), "Niche"],
-  [normalise("Hasan Sas"), "Niche"]
+  [normalise("Hasan Sas"), "Niche"],
+  [normalise("Almoez Ali"), "Niche"],
+  [normalise("Hugo Sochurek"), "Ball Knowledge"],
+  [normalise("Rabah Madjer"), "Niche"],
+  [normalise("Ahn Jung-hwan"), "Rare"],
+  [normalise("Carlos Salcido"), "Rare"],
+  [normalise("Steve Mandanda"), "Niche"],
+  [normalise("Christian Lara"), "Niche"],
+  [normalise("Ben Old"), "Niche"]
 ]);
 
-const RARITY_REVIEW_OVERRIDES = new Map(
-  RARITY_REVIEW_BATCH.flatMap(([tier, names]) => names.split("|").map(name => [normalise(name), tier]))
-);
+
 
 export function rarityFromEvidence(evidence = {}) {
   const rawScore = evidence?.globalRecognition;
