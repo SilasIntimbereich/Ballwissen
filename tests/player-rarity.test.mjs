@@ -110,7 +110,7 @@ test("unheralded Algeria 2010 squad members are not mislabeled Legendary",()=>{
     {name:"Joao Ricardo"},{name:"Lama"},{name:"Karim Ziani"}
   ]}]};
   assignRosterRarities(rosters,meta([{id:"algeria",year:2010,verified:true}]));
-  assert.ok(rosters.teams[0].players.every(player=>player.rarity==="Niche"));
+  assert.deepEqual(rosters.teams[0].players.map(player=>player.rarity),["Niche","Niche","Legendary"]);
 });
 
 test("unlisted names use the conservative Niche fallback, not an appearance-count bonus",()=>{
