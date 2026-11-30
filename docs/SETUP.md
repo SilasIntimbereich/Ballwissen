@@ -5,8 +5,8 @@
 The current V4 browser app is deliberately offline-first. It does not load Supabase configuration or call online game endpoints. All 240 World Cup squads and their 5,759 player records are bundled for local play. Because the answer rosters are included in the public static build, every mode is unranked and the answer data is inspectable.
 
 Coverage:
-- 192 historical teams from 2002–2022, with 4,511 player records. The upstream source does not include tournament-time club values, so historical club hints are unavailable.
-- 48 teams and 1,248 player records for 2026. Twenty teams have complete player-level review against FIFA documents; the remaining 28 are marked as practice data.
+- 192 historical teams from 2002–2022, with 4,511 player records. Tournament-time club hints are included only for the 72 independently verified historical squads; all other historical squads keep those hints blank.
+- 48 teams and 1,248 player records for 2026. All 48 teams have complete player-level review against FIFA's final squad-list PDF and the independent OpenFootball-derived snapshot, with zero unresolved differences.
 - Daily Common, Daily Niche and Daily Legendary use local squads, stable device-date selection and the 50-team exclusion list.
 - Normal Easy, Normal Hard, Practice and World Cup Challenge work without an account. Practice has no timer.
 - Local statistics and settings are stored only on the current device.
@@ -57,5 +57,5 @@ Never expose the Supabase service-role key in browser code, Netlify public envir
 ## Data sources and licensing
 
 - Historical squads: Fjelstul World Cup Database via DataHub, CC BY-SA 4.0. Adapted historical data must retain attribution and the same license.
-- 2026 squad snapshot: Erick Alfaro's structured dataset, sourced from OpenFootball's public-domain squad data. Twenty teams have been independently reviewed against FIFA documents; 28 remain unverified.
+- 2026 squad snapshot: Erick Alfaro's structured dataset, sourced from OpenFootball's public-domain squad data. All 48 teams have been independently reviewed against FIFA's final squad-list PDF; the latest audit reports full agreement and zero unresolved differences.
 - The app footer and data/ATTRIBUTION.txt contain source attribution and field limitations.

@@ -30,11 +30,11 @@ The order from most common to rarest is **Common → Rare → Niche → Legendar
 
 | Data | Coverage | Status |
 |---|---:|---|
-| Historical World Cups, 2002–2022 | 192 teams / 4,511 player records | The latest reproducible 2006–2022 audit records 70 of 160 teams as fully audited. The separate 2002 audit matched 19 of 32 squads by player identity, with two also passing the complete independent club-source check. Only squads with complete player-level identity, position, tournament-club and independent-source evidence are treated as fully verified; all others remain practice-only. |
-| World Cup 2026 | 48 teams / 1,248 player records | 26 players per team. 20 teams have been independently reviewed against FIFA squad documents; the remaining 28 are unverified practice data. Club hints are included where supplied. |
+| Historical World Cups, 2002–2022 | 192 teams / 4,511 player records | The latest reproducible 2006–2022 audit records 70 of 160 teams as fully audited. The separate 2002 audit matched 19 of 32 squads by player identity; England and France also passed the complete independent player, position and tournament-club checks. That brings the historical total to 72 fully verified squads. Only squads with complete player-level identity, position, tournament-club and independent-source evidence are treated as fully verified; all others remain practice-only. |
+| World Cup 2026 | 48 teams / 1,248 player records | 26 players per team. All 48 teams have been independently reviewed player-by-player against FIFA's final squad-list PDF and the independent OpenFootball-derived snapshot; the audit reports 48/48 full agreement and zero unresolved differences. Club hints are included where supplied. |
 | Daily exclusions | 50 squad editions | Checked against the squad IDs and excluded from all three Daily tiers. |
 
-The 2022 Iran squad contains 25 players in the source data; this is not padded with an invented player. Historical squads and 2026 squads are not presented as independently verified where the audit has not been completed.
+The 2022 Iran squad contains 25 players in the source data; this is not padded with an invented player. Historical squads are not presented as independently verified where the audit has not been completed.
 
 ## Historical audit snapshot
 
