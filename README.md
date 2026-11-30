@@ -16,15 +16,15 @@ All games are local and unranked. Because answers are bundled for offline play, 
 
 ## Player rarity
 
-Rarity represents recall difficulty, not player quality. The assignment is deterministic and shared by the browser and server-side resolver:
+Rarity represents **how widely a player is known**, not player quality or how difficult a particular squad is. The same player keeps the same fame tier in every tournament:
 
-- **Common:** globally familiar names, repeated World Cup appearances, or the familiar core of a common-difficulty squad.
-- **Rare:** less familiar reserve picks in common squads or players appearing in multiple tournaments.
-- **Niche:** less familiar players in niche and legendary-difficulty squads.
-- **Legendary:** the next two hardest eligible recall picks in each legendary-difficulty squad, after the Ball Knowledge pick.
-- **Ball Knowledge:** the single hardest eligible recall pick in each legendary-difficulty squad.
+- **Common:** globally famous or widely recognized players (for example Messi, Mbappé, Pogba, Griezmann and Kanté).
+- **Rare:** players known to many football fans, but not universally recognized.
+- **Niche:** players mainly recognized by dedicated football fans or followers of their region/era.
+- **Legendary:** very obscure players known mostly to serious football historians and specialists.
+- **Ball Knowledge:** exceptionally obscure players known by very few people.
 
-Every squad with at least three eligible non-famous players receives one Ball Knowledge player and two Legendary players, selected as that squad's hardest-to-recall picks. The remaining players are assigned globally to the target distribution: 2,533 Common, 1,353 Rare, 1,153 Niche, 480 Legendary and 240 Ball Knowledge (5,759 players across 240 squads). The resolver uses curated recognition names, cross-tournament appearances, squad difficulty, goalkeeper depth and shirt number as a tie-breaker. It does not treat a high shirt number alone as proof that a player is obscure.
+The order from most common to rarest is **Common → Rare → Niche → Legendary → Ball Knowledge**. The target distribution is a global guideline (40% / 30% / 20% / 7% / 3%), not a per-squad quota. Assignments are player-specific and fame-based. Shirt number, position, team difficulty and number of World Cup appearances never determine rarity.
 
 ## Squad data
 
