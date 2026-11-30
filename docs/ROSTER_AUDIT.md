@@ -8,7 +8,7 @@ A team is eligible for any future ranked Normal play or Daily challenge only aft
 
 | Tournament | Primary source | Independent cross-check | Status |
 |---|---|---|---|
-| 2002 | RSSSF: https://www.rsssf.org/tables/2002full.html; FIFA roster transcription: https://www.lacancha.com/Roster.html | Contemporary Guardian squad previews and archived squad tables | 2/32 fully audited; two teams pass the complete player, position and tournament-club evidence check |
+| 2002 | RSSSF: https://www.rsssf.org/tables/2002full.html; FIFA roster transcription: https://www.lacancha.com/Roster.html | Contemporary Guardian squad previews and archived squad tables | 2/32 fully audited (England and France); both pass the complete player, position and tournament-club evidence check |
 | 2006 | FIFA squad-list PDF: https://www.fifadata.com/document/fwc/2006/PDF/FWC_2006_SquadLists.pdf | ABC News final squad list | 32/32 fully audited |
 | 2010 | FIFA squad-list PDF: https://www.fifadata.com/document/fwc/2010/PDF_BackUp_2010_06_13/FWC_2010_SquadLists.pdf | UEFA confirmed squad lists and 11v11 | 10/32 fully audited |
 | 2014 | FIFA squad-list PDF: https://www.fifadata.com/document/FWC/2014/pdf/FWC_2014_SquadLists.pdf | The Guardian final Germany squad list | 1/32 fully audited (Germany) |
@@ -39,7 +39,7 @@ The historical importer contains 192 teams and 4,511 player rows. **72 historica
 | 2018 | 32 | 736 | 6 |
 | 2022 | 32 | 831 | 21 |
 
-The audited historical editions comprise two teams from 2002, all 32 teams from 2006, 10 teams from 2010, one team from 2014, six teams from 2018 and 21 teams from 2022. The other 120 historical teams remain unverified and must stay practice-only. The separate 2002 audit matched 19 of 32 squads by player identity; two of those also passed the complete player, position and tournament-club evidence required for verified status.
+The audited historical editions comprise two teams from 2002, all 32 teams from 2006, 10 teams from 2010, one team from 2014, six teams from 2018 and 21 teams from 2022. The other 120 historical teams remain unverified and must stay practice-only. The separate 2002 audit matched 19 of 32 squads by player identity; England and France also passed the complete player, position and tournament-club evidence required for verified status.
 
 For audited historical teams, player identity, number, position and tournament-time club have been cross-checked against the listed primary and secondary sources. Club fields for unaudited historical teams remain blank; do not substitute present-day clubs.
 
