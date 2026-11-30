@@ -119,6 +119,8 @@ test("release documentation matches independently verified squad coverage and fa
  assert.match(rosterAudit,/\*\*72 historical teams are fully audited\*\*/);
  assert.match(rosterAudit,/120 of 240 squads/);
  assert.match(rosterAudit,/remaining 120 historical squads/);
+ assert.match(rosterAudit,/2\/32 fully audited \(England and France\)/);
+ assert.match(readme,/England and France also passed the complete independent player, position and tournament-club checks/);
  assert.match(dataSources,/All 48 teams have complete 26-player audits/);
  assert.match(dataSources,/does not use shirt number, position, team difficulty, squad difficulty or World Cup appearance count/);
  assert.match(setup,/All 48 teams have complete player-level review/);
