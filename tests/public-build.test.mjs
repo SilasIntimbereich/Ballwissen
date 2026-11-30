@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile,access} from "node:fs/promises";
-import {assignRosterRarities} from "../assets/js/rarity.js";
+import {assignRosterRarities,summarizeRarityDistribution,RARITY_DISTRIBUTION_TARGET,RARITY_TIERS,RARITY_DISTRIBUTION_REVIEW_TOLERANCE_PP} from "../assets/js/rarity.js";
 
 const publicData=JSON.parse(await readFile("dist/data/public-teams.json","utf8"));
 const localData=JSON.parse(await readFile("dist/data/practice-rosters.json","utf8"));
@@ -85,9 +85,7 @@ test("rarity rebuild is deterministic and does not alter unverified squads",()=>
 });
 
 
-test("verified unique-player rarity distribution stays within the review guideline",async()=>{
- const publicData=JSON.parse(await read("dist/data/public-teams.json"));
- const localData=JSON.parse(await read("dist/data/practice-rosters.json"));
+test("verified unique-player rarity distribution stays within the review guideline",()=>{
  const summary=summarizeRarityDistribution(localData,publicData);
  assert.ok(summary.uniquePlayers>0);
  assert.ok(summary.appearances>=summary.uniquePlayers);
