@@ -25,7 +25,7 @@
 
 ## Data limitations that remain visible
 
-- Historical club-at-tournament data is absent from the upstream DataHub squads CSV. Tournament-time club hints are included only for the 70 independently verified historical squads; other historical squads keep those hints blank.
+- Historical club-at-tournament data is absent from the upstream DataHub squads CSV. Tournament-time club hints are included only for the 72 independently verified historical squads; other historical squads keep those hints blank.
 - All 48 teams in the 2026 snapshot have complete player-level review against FIFA's final squad-list PDF and the independent OpenFootball-derived snapshot; the latest audit reports zero unresolved differences.
 - All local games are unranked because the answer rosters are shipped to the browser for offline play.
 - The 50-team exclusion list is curated and should be reviewed after actual gameplay feedback.
