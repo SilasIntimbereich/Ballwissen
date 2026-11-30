@@ -129,7 +129,10 @@ const RARITY_REVIEW_BATCH = [
   ["Rare", `Carlos Salcido|Granit Xhaka|Aïssa Laïdouni|Steve Mandanda`],
   ["Legendary", `Marek Hamsik|Alexander Frei|Ahn Jung-hwan|Tim Cahill|Keisuke Honda|Ali Daei|Asamoah Gyan|Papa Bouba Diop|Dwight Yorke|Harry Kewell|Landon Donovan|Clint Dempsey|Karim Ziani`],
   ["Ball Knowledge", `Aurtis Whitley|Abdallah Al-Fakhouri`],
-  ["Common", `Yaya Touré`]
+  ["Common", `Yaya Touré`],
+
+  ["Common", `Alistair Johnston|Alexis Vega|Ante Budimir|Antonee Robinson|David Raum|Jonathan David|Kevin Trapp|Luis Chávez|Nikola Vlašić|Roberto Alvarado|Thomas Meunier|Aaron Hickey|Adil Rami|Adrien Silva|Alex Telles|Anthony Gordon|Antonio Sanabria|Arda Güler|Ashley Young|Aymeric Laporte|Benedikt Höwedes|Blaise Matuidi|Borna Sosa|Callum Wilson|Carney Chukwuemeka|Ché Adams|Chris Richards|Cyle Larin|Dylan Bronn|Kamil Grosicki|Luisão|César Montes`],
+  ["Legendary", `Christian Lara|Christoph Spycher|Daniel Gygax|Danijel Ljuboja|David Jemmali|Dragoslav Jevrić|Dušan Basta|Jason Scotland|Jean-Paul Abalo|Jervis Drummond|Justo Villar|Kanga Akalé|Kelvin Jack|Luis Marín|Saša Ilić|Kurt Bernard|Mehdi Nafti|Mehrzad Madanchi|Moharram Navidkia`]
 ];
 const RARITY_REVIEW_OVERRIDES = new Map(
   RARITY_REVIEW_BATCH.flatMap(([tier, names]) => names.split("|").map(name => [normalise(name), tier]))
