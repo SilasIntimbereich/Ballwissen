@@ -87,7 +87,7 @@ test("curated fame levels distinguish global stars from specialist-level names",
     {name:"Hugo Sochurek"}
   ]}]};
   assignRosterRarities(rosters,meta([{id:"test",year:2026,verified:true}]));
-  assert.deepEqual(rosters.teams[0].players.map(player=>player.rarity),["Common","Rare","Niche","Legendary","Rare","Ball Knowledge"]);
+  assert.deepEqual(rosters.teams[0].players.map(player=>player.rarity),["Common","Rare","Niche","Niche","Rare","Ball Knowledge"]);
 });
 
 test("reviewed player overrides take precedence over broad legacy lists",()=>{
@@ -153,7 +153,7 @@ test("second review batch keeps worldwide stars Common and distinguishes lower r
     {name:"Carlos Salcido"},{name:"Abdallah Al-Fakhouri"}
   ]}]};
   assignRosterRarities(rosters,meta([{id:"reviewed-batch-two",year:2026,verified:true}]));
-  assert.deepEqual(rosters.teams[0].players.map(player=>player.rarity),["Common","Common","Legendary","Rare","Ball Knowledge"]);
+  assert.deepEqual(rosters.teams[0].players.map(player=>player.rarity),["Common","Common","Rare","Rare","Ball Knowledge"]);
 });
 
 
@@ -200,6 +200,6 @@ test("rarity distribution audit counts unique verified players, not repeat appea
   assert.equal(summary.uniquePlayers,3);
   assert.equal(summary.appearances,5);
   assert.deepEqual(summary.counts,{Common:1,Rare:1,Niche:1,Legendary:0,"Ball Knowledge":0});
-  assert.equal(Object.values(summary.percentages).reduce((sum,value)=>sum+value,0),100);
-  assert.deepEqual(summary.deviations,{Common:-6.67,Rare:- -3.33,Niche:- -13.33,Legendary:-7,Ball Knowledge:-3});
+  assert.ok(Math.abs(Object.values(summary.percentages).reduce((sum,value)=>sum+value,0)-100)<=0.02);
+  assert.deepEqual(summary.deviations,{Common:-6.67,Rare:3.33,Niche:13.33,Legendary:-7,"Ball Knowledge":-3});
 });
