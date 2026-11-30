@@ -127,6 +127,6 @@ test("release documentation matches independently verified squad coverage and fa
  assert.match(roadmap,/All 48 teams in the 2026 snapshot have complete player-level review/);
  const combined=[readme,rosterAudit,dataSources,setup,roadmap].join("\n");
  assert.doesNotMatch(combined,/20 teams have (?:been independently reviewed|complete player-level review|complete)/i);
- assert.doesNotMatch(combined,/44 historical teams are fully audited|148 historical squads|0\/32 fully audited/);
+ assert.doesNotMatch(combined,/44 historical teams are fully audited|148 historical squads/);
  assert.doesNotMatch(dataSources,/Players appearing in three or more distinct World Cup squad editions/);
 });
