@@ -143,3 +143,13 @@ test("server rarity resolver uses the same verified-only fame assignments",()=>{
   assert.equal(resolve({name:"Lionel Messi"},"argentina-2026"),"Common");
   assert.equal(resolve({name:"Lionel Messi"},"practice-2018"),null);
 });
+
+
+test("second review batch keeps worldwide stars Common and distinguishes lower recognition tiers",()=>{
+  const rosters={teams:[{id:"reviewed-batch-two",players:[
+    {name:"Miroslav Klose"},{name:"Yaya Touré"},{name:"Ahn Jung-hwan"},
+    {name:"Carlos Salcido"},{name:"Abdallah Al-Fakhouri"}
+  ]}]};
+  assignRosterRarities(rosters,meta([{id:"reviewed-batch-two",year:2026,verified:true}]));
+  assert.deepEqual(rosters.teams[0].players.map(player=>player.rarity),["Common","Common","Legendary","Rare","Ball Knowledge"]);
+});
