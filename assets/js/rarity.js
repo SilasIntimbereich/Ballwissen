@@ -104,7 +104,9 @@ const RARITY_REVIEW_BATCH = [
   ["Rare", `Carlos Salcido|Granit Xhaka|Aïssa Laïdouni|Steve Mandanda`],
   ["Legendary", `Marek Hamsik|Alexander Frei|Ahn Jung-hwan|Tim Cahill|Keisuke Honda|Ali Daei|Asamoah Gyan|Papa Bouba Diop|Dwight Yorke|Harry Kewell|Landon Donovan|Clint Dempsey`],
   ["Ball Knowledge", `Aurtis Whitley|Abdallah Al-Fakhouri`],
-  ["Common", `Yaya Touré`]
+  ["Common", `Yaya Touré`],
+  ["Rare", `Carlos Salcido`]
+
 ];
 const RARITY_REVIEW_OVERRIDES = new Map(
   RARITY_REVIEW_BATCH.flatMap(([tier, names]) => names.split("|").map(name => [normalise(name), tier]))
