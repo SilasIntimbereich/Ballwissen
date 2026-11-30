@@ -83,3 +83,17 @@ test("rarity rebuild is deterministic and does not alter unverified squads",()=>
  }
  assert.equal(france.players.find(player=>player.name==="Steve Mandanda")?.rarity,"Niche");
 });
+
+
+test("verified unique-player rarity distribution stays within the review guideline",async()=>{
+ const publicData=JSON.parse(await read("dist/data/public-teams.json"));
+ const localData=JSON.parse(await read("dist/data/practice-rosters.json"));
+ const summary=summarizeRarityDistribution(localData,publicData);
+ assert.ok(summary.uniquePlayers>0);
+ assert.ok(summary.appearances>=summary.uniquePlayers);
+ assert.equal(RARITY_TIERS.reduce((sum,tier)=>sum+RARITY_DISTRIBUTION_TARGET[tier],0),100);
+ for(const tier of RARITY_TIERS){
+  assert.ok(Math.abs(summary.deviations[tier])<=5,
+   tier+" distribution drift: "+summary.percentages[tier]+"% vs "+RARITY_DISTRIBUTION_TARGET[tier]+"% target");
+ }
+});
