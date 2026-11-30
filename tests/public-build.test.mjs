@@ -81,5 +81,5 @@ test("rarity rebuild is deterministic and does not alter unverified squads",()=>
  for(const name of famousFrancePlayers){
   assert.equal(france.players.find(player=>player.name===name)?.rarity,"Common",name+" must remain Common");
  }
- assert.equal(france.players.find(player=>player.name==="Steve Mandanda")?.rarity,"Rare");
+ assert.equal(france.players.find(player=>player.name==="Steve Mandanda")?.rarity,"Niche");
 });
