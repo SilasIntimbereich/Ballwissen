@@ -88,6 +88,14 @@ test("curated fame levels distinguish global stars from specialist-level names",
   assert.deepEqual(rosters.teams[0].players.map(player=>player.rarity),["Common","Rare","Niche","Legendary","Legendary","Ball Knowledge"]);
 });
 
+test("reviewed player overrides take precedence over broad legacy lists",()=>{
+  const rosters={teams:[{id:"reviewed",players:[
+    {name:"Bruno Fernandes"},{name:"Aïssa Laïdouni"},{name:"Alexander Frei"},{name:"Aurtis Whitley"}
+  ]}]};
+  assignRosterRarities(rosters,meta([{id:"reviewed",year:2026,verified:true}]));
+  assert.deepEqual(rosters.teams[0].players.map(player=>player.rarity),["Common","Rare","Legendary","Ball Knowledge"]);
+});
+
 test("iconic international cult players are Legendary, not generic Rare",()=>{
   const rosters={teams:[{id:"icons",players:[
     {name:"Tim Cahill"},{name:"Keisuke Honda"},{name:"Ali Daei"},
