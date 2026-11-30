@@ -93,7 +93,7 @@ test("verified unique-player rarity distribution stays within the review guideli
  assert.ok(summary.appearances>=summary.uniquePlayers);
  assert.equal(RARITY_TIERS.reduce((sum,tier)=>sum+RARITY_DISTRIBUTION_TARGET[tier],0),100);
  for(const tier of RARITY_TIERS){
-  assert.ok(Math.abs(summary.deviations[tier])<=5,
+  assert.ok(Math.abs(summary.deviations[tier])<=RARITY_DISTRIBUTION_REVIEW_TOLERANCE_PP,
    tier+" distribution drift: "+summary.percentages[tier]+"% vs "+RARITY_DISTRIBUTION_TARGET[tier]+"% target");
  }
 });
