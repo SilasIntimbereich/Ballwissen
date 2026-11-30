@@ -153,3 +153,13 @@ test("second review batch keeps worldwide stars Common and distinguishes lower r
   assignRosterRarities(rosters,meta([{id:"reviewed-batch-two",year:2026,verified:true}]));
   assert.deepEqual(rosters.teams[0].players.map(player=>player.rarity),["Common","Common","Legendary","Rare","Ball Knowledge"]);
 });
+
+
+test("final review batch matches the intended fame tiers",()=>{
+  const rosters={teams:[{id:"final-review",players:[
+    {name:"Granit Xhaka"},{name:"Alistair Johnston"},{name:"Cristian Roldan"},
+    {name:"Ludovic Magnin"},{name:"Christian Lara"},{name:"Ben Old"}
+  ]}]};
+  assignRosterRarities(rosters,meta([{id:"final-review",year:2026,verified:true}]));
+  assert.deepEqual(rosters.teams[0].players.map(player=>player.rarity),["Rare","Rare","Rare","Rare","Niche","Niche"]);
+});
