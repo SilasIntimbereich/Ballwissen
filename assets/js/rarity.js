@@ -12,6 +12,8 @@ export const RARITY_DISTRIBUTION_TARGET = Object.freeze({
   "Ball Knowledge": 3
 });
 
+export const RARITY_DISTRIBUTION_REVIEW_TOLERANCE_PP = 5;
+
 const normalise = value => String(value || "")
   .replace(/[æÆ]/g, "ae").replace(/[œŒ]/g, "oe").replace(/[øØ]/g, "o")
   .replace(/[łŁ]/g, "l").replace(/[ßẞ]/g, "ss").replace(/[đĐðÐ]/g, "d")
