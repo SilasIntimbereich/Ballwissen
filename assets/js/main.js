@@ -34,8 +34,8 @@ function cardForPlayer(id){return [...document.querySelectorAll(".player-card[da
 function setPlayerRarity(card,rarity,revealIndex=0){
  if(!card||!rarity)return;
  const className="rarity-"+rarity.toLowerCase().replaceAll(" ","-");
- card.classList.remove("rarity-common","rarity-rare","rarity-niche","rarity-legendary","rarity-ball-knowledge","rarity-reveal");
- card.classList.add(className,"rarity-reveal");
+ card.classList.remove("rarity-common","rarity-rare","rarity-niche","rarity-legendary","rarity-ball-knowledge","rarity-reveal","rarity-reveal-common","rarity-reveal-rare","rarity-reveal-niche","rarity-reveal-legendary","rarity-reveal-ball-knowledge");
+ card.classList.add(className,"rarity-reveal","rarity-reveal-"+rarity.toLowerCase().replaceAll(" ","-"));
  card.style.setProperty("--reveal-delay",Math.min(900,Math.max(0,revealIndex)*48)+"ms");
  let label=card.querySelector(".player-rarity");
  if(!label){label=document.createElement("span");label.className="player-rarity";card.querySelector(".player-info").append(label);}
@@ -49,9 +49,16 @@ function announcePlayer(player,rarity){
  alert.className="rarity-alert "+className;
  alert.replaceChildren();
  const icon=document.createElement("span");icon.className="rarity-alert-icon";
- icon.textContent=rarity==="Ball Knowledge"?"✦ ✦ ✦":"★";
+ const revealCopy={
+  "Common":{icon:"•",heading:"PLAYER FOUND"},
+  "Rare":{icon:"✦",heading:"RARE FIND"},
+  "Niche":{icon:"✦ ✦",heading:"NICHE DISCOVERY"},
+  "Legendary":{icon:"★ ★",heading:"LEGENDARY FIND"},
+  "Ball Knowledge":{icon:"✦ ✦ ✦",heading:"EXCEPTIONAL PULL"}
+ }[rarity]||{icon:"•",heading:"PLAYER FOUND"};
+ icon.textContent=revealCopy.icon;
  const copy=document.createElement("span");copy.className="rarity-alert-copy";
- const heading=document.createElement("strong");heading.textContent=rarity==="Ball Knowledge"?"EXCEPTIONAL PULL":"PLAYER FOUND";
+ const heading=document.createElement("strong");heading.textContent=revealCopy.heading;
  const name=document.createElement("b");name.textContent=player.name;
  const tier=document.createElement("small");tier.textContent=rarity.toUpperCase();
  copy.append(heading,name);alert.append(icon,copy,tier);
@@ -135,7 +142,7 @@ async function acceptDailyGuess(value){
  }
  const index=outcome.index,player=outcome.player,card=cardForPlayer(team.id+":"+index);
  if(card){
-  card.classList.add("found");setPlayerRarity(card,player.rarity,index);announcePlayer(player,player.rarity);
+  card.classList.add("found");setPlayerRarity(card,player.rarity,0);announcePlayer(player,player.rarity);
   card.querySelector(".player-name").textContent=player.name;
   card.querySelector(".player-hint").textContent=dailyState.mode==="daily-legendary"?"FOUND":formatHint(player.position,player.club);
  }
@@ -208,7 +215,7 @@ $("#guess-form").addEventListener("submit",async event=>{
    const index=outcome.index,player=outcome.player;
    const card=document.querySelector('.player-card[data-index="'+index+'"]');
    if(card){
-    card.classList.add("found");setPlayerRarity(card,player.rarity,index);announcePlayer(player,player.rarity);
+    card.classList.add("found");setPlayerRarity(card,player.rarity,0);announcePlayer(player,player.rarity);
     card.querySelector(".player-name").textContent=player.name;
     card.querySelector(".player-hint").textContent=mode==="easy"?formatHint(player.position,player.club):"FOUND";
    }

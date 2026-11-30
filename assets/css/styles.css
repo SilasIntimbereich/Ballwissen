@@ -840,3 +840,27 @@ body.reduce-motion .timer.timer-critical{animation:none!important}
  .mode-card,.mode-card:nth-child(n){backdrop-filter:blur(5px) saturate(1.08)!important;-webkit-backdrop-filter:blur(5px) saturate(1.08)!important}
  .utility-card{backdrop-filter:blur(5px) saturate(1.08);-webkit-backdrop-filter:blur(5px) saturate(1.08)}
 }
+
+/* Fame-tier reveal ladder: the less widely known the player, the bigger the discovery. */
+.player-card.rarity-reveal-common{animation:reveal-common .22s ease-out both;animation-delay:var(--reveal-delay,0ms)}
+.player-card.rarity-reveal-rare{animation:reveal-rare .34s ease-out both;animation-delay:var(--reveal-delay,0ms)}
+.player-card.rarity-reveal-niche{animation:reveal-niche .46s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--reveal-delay,0ms)}
+.player-card.rarity-reveal-legendary{animation:reveal-legendary .68s cubic-bezier(.16,.84,.3,1) both;animation-delay:var(--reveal-delay,0ms)}
+.player-card.rarity-reveal-ball-knowledge{animation:reveal-ball-knowledge .9s steps(5,end) both;animation-delay:var(--reveal-delay,0ms)}
+@keyframes reveal-common{0%{transform:scale(.99);opacity:.9}55%{transform:scale(1.008)}100%{transform:scale(1);opacity:1}}
+@keyframes reveal-rare{0%{transform:translateY(3px) scale(.98);filter:brightness(1)}55%{transform:translateY(-1px) scale(1.015);filter:brightness(1.18)}100%{transform:none;filter:none}}
+@keyframes reveal-niche{0%{transform:translateY(5px) scale(.96);filter:brightness(1)}42%{transform:translateY(-2px) scale(1.025);filter:brightness(1.35);box-shadow:0 0 12px var(--rarity-glow),inset 0 0 0 1px currentColor}100%{transform:none;filter:none}}
+@keyframes reveal-legendary{0%{transform:translateY(7px) scale(.93);filter:brightness(1)}32%{transform:translateY(-3px) scale(1.04);filter:brightness(1.75);box-shadow:0 0 25px var(--rarity-glow),inset 0 0 0 2px #ffd36e}68%{transform:scale(.99);filter:brightness(1.2)}100%{transform:none;filter:none}}
+@keyframes reveal-ball-knowledge{0%{transform:scale(.88) rotate(-1deg);filter:brightness(1)}22%{transform:scale(1.055) rotate(1deg);filter:brightness(2);box-shadow:0 0 0 2px #fff0a8,0 0 0 6px #ff8e9e,0 0 32px #ff557b}48%{transform:scale(.985) rotate(-.5deg);filter:brightness(1.45)}72%{transform:scale(1.02);filter:brightness(1.2)}100%{transform:scale(1);filter:none}}
+.rarity-alert.rarity-common.is-active{animation:player-alert-in .24s ease-out both}
+.rarity-alert.rarity-rare.is-active{animation:alert-rare .36s ease-out both}
+.rarity-alert.rarity-niche.is-active{animation:alert-niche .48s cubic-bezier(.2,.8,.2,1) both}
+.rarity-alert.rarity-legendary.is-active{animation:alert-legendary .68s cubic-bezier(.16,.84,.3,1) both}
+@keyframes alert-rare{0%{opacity:0;transform:translateY(-5px)}65%{opacity:1;transform:translateY(1px);box-shadow:0 0 10px #72c9ff55}100%{opacity:1;transform:none}}
+@keyframes alert-niche{0%{opacity:0;transform:translateY(-7px) scale(.97)}55%{opacity:1;transform:translateY(2px) scale(1.02);box-shadow:0 0 14px #c18aff66}100%{opacity:1;transform:none}}
+@keyframes alert-legendary{0%{opacity:0;transform:translateY(-10px) scale(.94)}35%{opacity:1;transform:translateY(2px) scale(1.035);box-shadow:0 0 24px #ffd36e99}70%{transform:scale(.99)}100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.player-card.rarity-reveal-common,.player-card.rarity-reveal-rare,.player-card.rarity-reveal-niche,.player-card.rarity-reveal-legendary,.player-card.rarity-reveal-ball-knowledge,.rarity-alert.is-active{animation:none!important}}
+body.reduce-motion .player-card.rarity-reveal-common,body.reduce-motion .player-card.rarity-reveal-rare,body.reduce-motion .player-card.rarity-reveal-niche,body.reduce-motion .player-card.rarity-reveal-legendary,body.reduce-motion .player-card.rarity-reveal-ball-knowledge,body.reduce-motion .rarity-alert.is-active{animation:none!important}
+
+/* Override the legacy Legendary-only reveal so the new tier ladder wins. */
+.player-card.rarity-legendary.found.rarity-reveal-legendary{animation:reveal-legendary .68s cubic-bezier(.16,.84,.3,1) both;animation-delay:var(--reveal-delay,0ms)}
