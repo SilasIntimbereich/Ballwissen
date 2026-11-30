@@ -102,10 +102,10 @@ test("release documentation matches independently verified squad coverage and fa
  for(const team of publicData.teams){
   if(team.verified)verifiedByYear.set(team.year,(verifiedByYear.get(team.year)||0)+1);
  }
- const historicalVerified=[2006,2010,2014,2018,2022].reduce((sum,year)=>sum+(verifiedByYear.get(year)||0),0);
+ const historicalVerified=[2002,2006,2010,2014,2018,2022].reduce((sum,year)=>sum+(verifiedByYear.get(year)||0),0);
  assert.equal(verifiedByYear.get(2026)||0,48,"All 48 2026 teams must remain independently verified");
- assert.equal(historicalVerified,70,"Historical 2006–2022 verified-team coverage must match the audit report");
- assert.equal(verifiedByYear.get(2002)||0,0,"The separate 2002 identity audit must not be mistaken for full verification");
+ assert.equal(historicalVerified,72,"Historical verified-team coverage must include 70 teams from 2006–2022 and two fully audited 2002 teams");
+ assert.equal(verifiedByYear.get(2002)||0,2,"Exactly two 2002 teams pass the complete player-level verification gate");
  const [readme,rosterAudit,dataSources,setup,roadmap]=await Promise.all([
   readFile("README.md","utf8"),
   readFile("docs/ROSTER_AUDIT.md","utf8"),
@@ -115,15 +115,16 @@ test("release documentation matches independently verified squad coverage and fa
  ]);
  assert.match(readme,/All 48 teams have been independently reviewed/);
  assert.match(readme,/70 of 160 teams as fully audited/);
- assert.match(rosterAudit,/\*\*70 historical teams are fully audited\*\*/);
- assert.match(rosterAudit,/118 of 240 squads/);
- assert.match(rosterAudit,/remaining 122 historical squads/);
+ assert.match(readme,/That brings the historical total to 72 fully verified squads/);
+ assert.match(rosterAudit,/\*\*72 historical teams are fully audited\*\*/);
+ assert.match(rosterAudit,/120 of 240 squads/);
+ assert.match(rosterAudit,/remaining 120 historical squads/);
  assert.match(dataSources,/All 48 teams have complete 26-player audits/);
  assert.match(dataSources,/does not use shirt number, position, team difficulty, squad difficulty or World Cup appearance count/);
  assert.match(setup,/All 48 teams have complete player-level review/);
  assert.match(roadmap,/All 48 teams in the 2026 snapshot have complete player-level review/);
  const combined=[readme,rosterAudit,dataSources,setup,roadmap].join("\n");
  assert.doesNotMatch(combined,/20 teams have (?:been independently reviewed|complete player-level review|complete)/i);
- assert.doesNotMatch(combined,/44 historical teams are fully audited|148 historical squads/);
+ assert.doesNotMatch(combined,/44 historical teams are fully audited|148 historical squads|0\/32 fully audited/);
  assert.doesNotMatch(dataSources,/Players appearing in three or more distinct World Cup squad editions/);
 });
