@@ -1,4 +1,4 @@
-import { assignRosterRarities } from "../assets/js/rarity.js";
+import { assignRosterRarities, summarizeRarityDistribution, RARITY_TIERS, RARITY_DISTRIBUTION_TARGET } from "../assets/js/rarity.js";
 import { hasIndependentHttpsSources } from "./source-url-validation.mjs";
 import { isVerifiedPlayerSourceName } from "./verified-roster-ledger.mjs";
 import { cp, mkdir, readFile, rm, writeFile, stat } from "node:fs/promises";
@@ -83,6 +83,16 @@ for (const team of publicTeams) {
 }
 
 assignRosterRarities({ teams: practiceTeams }, { teams: publicTeams });
+const raritySummary = summarizeRarityDistribution({ teams: practiceTeams }, { teams: publicTeams });
+console.log("Verified unique-player rarity distribution (" + raritySummary.uniquePlayers + " players; " + raritySummary.appearances + " squad appearances):");
+for (const tier of RARITY_TIERS) {
+  const actual = raritySummary.percentages[tier];
+  const target = RARITY_DISTRIBUTION_TARGET[tier];
+  const delta = raritySummary.deviations[tier];
+  console.log("  " + tier + ": " + raritySummary.counts[tier] + " (" + actual + "%; target " + target + "%; delta " + (delta > 0 ? "+" : "") + delta + " pp)");
+}
+const distributionDrift = RARITY_TIERS.filter(tier => Math.abs(raritySummary.deviations[tier]) > 5);
+if (distributionDrift.length) console.warn("Rarity distribution review recommended: " + distributionDrift.join(", ") + " exceed the 5 percentage-point guideline. Fame assignments remain player-specific; no quotas are applied.");
 
 await rm("dist", { recursive: true, force: true });
 await mkdir("dist/data", { recursive: true });
