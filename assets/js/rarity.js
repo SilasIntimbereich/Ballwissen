@@ -47,6 +47,18 @@ for (const name of DEMOTED_FROM_RARE) RARE_NAMES.delete(name);
 const DEMOTED_FROM_NICHE = new Set(`Hugo Sochurek|Alexandr Sojka|Denis Visinsky|Stepan Chaloupek|Achraf Abada|Melvin Mastil|Nadhir Benbouali|Fares Ghedjemis|Yacine Titraoui|Adil Boulbina|Dwight Yorke|Jared Borgetti`.split("|").map(normalise));
 for (const name of DEMOTED_FROM_NICHE) NICHE_NAMES.delete(name);
 
+// Additional player-by-player review batch. These overrides are explicit fame judgments
+// and take precedence over broad legacy lists so the final tier is unambiguous.
+const RARITY_REVIEW_BATCH = [
+  ["Common", `Bruno Fernandes|Bernardo Silva|Hakim Ziyech|Sofyan Amrabat|Yassine Bounou|Enner Valencia|Dejan Lovren|Mateo Kovacic|Edin Dzeko|Xherdan Shaqiri|Granit Xhaka|Breel Embolo|Yann Sommer|Diego Godin|Fernando Muslera|Fernando Llorente|Fabinho|Robinho|Adriano|Juninho Pernambucano|Gilberto Silva|Ze Roberto|Lucio|Maicon|Dida|Julio Cesar|Luis Fabiano|Elano|Pauleta|Nuno Gomes|Deco|Joao Moutinho|Ricardo Quaresma|Joao Felix|Andre Silva|Joao Mario|Rui Patricio|Andre Ayew|Jordan Ayew|Haris Seferovic|Ricardo Rodriguez|Remo Freuler|Denis Zakaria|Shinji Okazaki|Makoto Hasebe|Yuto Nagatomo|Takumi Minamino|Maya Yoshida|Mark Viduka|Brett Emerton|Mark Schwarzer|Mathew Leckie|Mark Bresciano|Lucas Neill|Brian McBride|DaMarcus Beasley|Carlos Bocanegra|Claudio Reyna|Andres Guardado|Hirving Lozano|Raul Jimenez|Paulo Wanchope|David Ospina|Antonio Valencia|Darwin Nunez|Gonzalo Higuain|Juan Sebastian Veron|Walter Samuel|Diego Milito|Nicolas Otamendi|Rodrigo De Paul|Emiliano Martinez|Leandro Paredes|Exequiel Palacios|Nicolas Gonzalez|Geronimo Rulli|Juan Musso|Nahuel Molina|Gonzalo Montiel|Nicolas Tagliafico|Jan Koller|Marek Jankulovski|Wahbi Khazri|Youssef Msakni|Nabil Bentaleb`],
+  ["Rare", `Aïssa Laïdouni|Aymen Hussein|Aymen Mathlouthi|Alban Lafont|Alex Rufer|Ali Abdi|Altay Bayındır|Álvaro Montero|Andrés Cubas|Bamba Dieng|Christian Bolaños|Conor Gallagher|Craig Gordon|DeAndre Yedlin|Diego Benaglio|Diego Gavilán|Diego Pozo|Dylan Bronn|Fidel Escobar|Oswaldo Sánchez|Héctor Herrera|Kolo Touré|Miroslav Klose|Rustu Recber|Tuncay Şanlı|Yaya Touré`],
+  ["Legendary", `Alexander Frei|Arouna Koné|Aruna Dindane|Carlos Gamarra|Christian Benítez|Claudio Suárez|Patrick Mboma|Joseph Yobo|Yakubu Aiyegbeni|Peter Odemwingie|Akwá|Andranik Teymourian|Ali Boumnijel|Bonaventure Kalou|Blerim Džemaili`],
+  ["Ball Knowledge", `Aurtis Whitley|Cyd Gray|David Atiba Charles|Densill Theobald|Cornell Glen|Clayton Ince|Avery John|Dennis Lawrence|Daniel Quaye|Affo Erassa|Adel Chedli|Adem Arous|Alaixys Romao|Albert Nađ|Aldo Bobadilla|Chérif Touré Mamam|Collin Samuel|Cyril Domoraud|Damián Lanza|Dante López`]
+];
+const RARITY_REVIEW_OVERRIDES = new Map(
+  RARITY_REVIEW_BATCH.flatMap(([tier, names]) => names.split("|").map(name => [normalise(name), tier]))
+);
+
 export function rarityFromEvidence({ globalRecognition = 0 } = {}) {
   const score = Number.isFinite(Number(globalRecognition))
     ? Math.max(0, Math.min(5, Number(globalRecognition))) : 0;
@@ -61,6 +73,8 @@ const playerNames = player => [player?.name, ...(Array.isArray(player?.aliases) 
   .filter(Boolean).map(normalise).filter(Boolean);
 
 function rarityForNames(names) {
+  const reviewedTier = names.map(name => RARITY_REVIEW_OVERRIDES.get(name)).find(Boolean);
+  if (reviewedTier) return reviewedTier;
   if (names.some(name => COMMON_NAMES.has(name))) return "Common";
   if (names.some(name => RARE_NAMES.has(name))) return "Rare";
   if (names.some(name => NICHE_NAMES.has(name))) return "Niche";
