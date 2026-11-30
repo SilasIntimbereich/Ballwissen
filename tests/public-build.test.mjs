@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile,access} from "node:fs/promises";
-import {assignRosterRarities} from "../assets/js/rarity.js";
+import {assignRosterRarities,summarizeRarityDistribution,RARITY_DISTRIBUTION_TARGET,RARITY_TIERS,RARITY_DISTRIBUTION_REVIEW_TOLERANCE_PP} from "../assets/js/rarity.js";
 
 const publicData=JSON.parse(await readFile("dist/data/public-teams.json","utf8"));
 const localData=JSON.parse(await readFile("dist/data/practice-rosters.json","utf8"));
@@ -81,5 +81,17 @@ test("rarity rebuild is deterministic and does not alter unverified squads",()=>
  for(const name of famousFrancePlayers){
   assert.equal(france.players.find(player=>player.name===name)?.rarity,"Common",name+" must remain Common");
  }
- assert.equal(france.players.find(player=>player.name==="Steve Mandanda")?.rarity,"Rare");
+ assert.equal(france.players.find(player=>player.name==="Steve Mandanda")?.rarity,"Niche");
+});
+
+
+test("verified unique-player rarity distribution stays within the review guideline",()=>{
+ const summary=summarizeRarityDistribution(localData,publicData);
+ assert.ok(summary.uniquePlayers>0);
+ assert.ok(summary.appearances>=summary.uniquePlayers);
+ assert.equal(RARITY_TIERS.reduce((sum,tier)=>sum+RARITY_DISTRIBUTION_TARGET[tier],0),100);
+ for(const tier of RARITY_TIERS){
+  assert.ok(Math.abs(summary.deviations[tier])<=RARITY_DISTRIBUTION_REVIEW_TOLERANCE_PP,
+   tier+" distribution drift: "+summary.percentages[tier]+"% vs "+RARITY_DISTRIBUTION_TARGET[tier]+"% target");
+ }
 });

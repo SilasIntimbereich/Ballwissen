@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {assignRosterRarities,rarityFromEvidence,RARITY_DISTRIBUTION_TARGET} from "../assets/js/rarity.js";
+import {assignRosterRarities,rarityFromEvidence,RARITY_DISTRIBUTION_TARGET,summarizeRarityDistribution,RARITY_REVIEW_OVERRIDES,RARITY_TIERS} from "../assets/js/rarity.js";
 import {createPlayerRarityResolver} from "../scripts/player-rarity.mjs";
 
 const meta = teams => ({teams});
@@ -20,6 +20,8 @@ test("evidence scale maps recognition directly to the five rarity tiers",()=>{
   assert.equal(rarityFromEvidence({globalRecognition:3}),"Niche");
   assert.equal(rarityFromEvidence({globalRecognition:2}),"Legendary");
   assert.equal(rarityFromEvidence({globalRecognition:0}),"Ball Knowledge");
+  assert.equal(rarityFromEvidence({}),"Niche");
+  assert.equal(rarityFromEvidence({globalRecognition:"unknown"}),"Niche");
 });
 
 test("repeat World Cup appearances do not make a player more famous",()=>{
@@ -85,7 +87,7 @@ test("curated fame levels distinguish global stars from specialist-level names",
     {name:"Hugo Sochurek"}
   ]}]};
   assignRosterRarities(rosters,meta([{id:"test",year:2026,verified:true}]));
-  assert.deepEqual(rosters.teams[0].players.map(player=>player.rarity),["Common","Rare","Niche","Legendary","Legendary","Ball Knowledge"]);
+  assert.deepEqual(rosters.teams[0].players.map(player=>player.rarity),["Common","Rare","Niche","Niche","Rare","Ball Knowledge"]);
 });
 
 test("reviewed player overrides take precedence over broad legacy lists",()=>{
@@ -96,13 +98,13 @@ test("reviewed player overrides take precedence over broad legacy lists",()=>{
   assert.deepEqual(rosters.teams[0].players.map(player=>player.rarity),["Common","Rare","Legendary","Ball Knowledge"]);
 });
 
-test("iconic international cult players are Legendary, not generic Rare",()=>{
+test("recognizable international cult players are not incorrectly classified as deep-cut Legendary",()=>{
   const rosters={teams:[{id:"icons",players:[
     {name:"Tim Cahill"},{name:"Keisuke Honda"},{name:"Ali Daei"},
     {name:"Asamoah Gyan"},{name:"Papa Bouba Diop"},{name:"Dwight Yorke"}
   ]}]};
   assignRosterRarities(rosters,meta([{id:"icons",year:2010,verified:true}]));
-  assert.ok(rosters.teams[0].players.every(player=>player.rarity==="Legendary"));
+  assert.deepEqual(rosters.teams[0].players.map(player=>player.rarity),["Rare","Rare","Rare","Rare","Niche","Rare"]);
 });
 
 test("unheralded Algeria 2010 squad members are not mislabeled Legendary",()=>{
@@ -110,7 +112,7 @@ test("unheralded Algeria 2010 squad members are not mislabeled Legendary",()=>{
     {name:"Joao Ricardo"},{name:"Lama"},{name:"Karim Ziani"}
   ]}]};
   assignRosterRarities(rosters,meta([{id:"algeria",year:2010,verified:true}]));
-  assert.deepEqual(rosters.teams[0].players.map(player=>player.rarity),["Niche","Niche","Legendary"]);
+  assert.deepEqual(rosters.teams[0].players.map(player=>player.rarity),["Niche","Niche","Niche"]);
 });
 
 test("unlisted names use the conservative Niche fallback, not an appearance-count bonus",()=>{
@@ -151,7 +153,7 @@ test("second review batch keeps worldwide stars Common and distinguishes lower r
     {name:"Carlos Salcido"},{name:"Abdallah Al-Fakhouri"}
   ]}]};
   assignRosterRarities(rosters,meta([{id:"reviewed-batch-two",year:2026,verified:true}]));
-  assert.deepEqual(rosters.teams[0].players.map(player=>player.rarity),["Common","Common","Legendary","Rare","Ball Knowledge"]);
+  assert.deepEqual(rosters.teams[0].players.map(player=>player.rarity),["Common","Common","Rare","Rare","Ball Knowledge"]);
 });
 
 
@@ -170,4 +172,34 @@ test("globally famous France 2018 stars are Common, not rare recall picks",()=>{
   ]}]};
   assignRosterRarities(rosters,meta([{id:"france-2018",year:2018,verified:true}]));
   assert.deepEqual(rosters.teams[0].players.map(player=>player.rarity),["Common","Common","Common"]);
+});
+
+
+test("review ledger contains one deterministic tier per normalized player identity",()=>{
+  assert.ok(RARITY_REVIEW_OVERRIDES instanceof Map);
+  assert.ok(RARITY_REVIEW_OVERRIDES.size > 1000);
+  for(const [name,tier] of RARITY_REVIEW_OVERRIDES){
+    assert.ok(name.length>0);
+    assert.ok(RARITY_TIERS.includes(tier), "invalid review tier for "+name);
+  }
+  const normalizedKeys=[...RARITY_REVIEW_OVERRIDES.keys()];
+  assert.equal(new Set(normalizedKeys).size,normalizedKeys.length);
+});
+
+test("rarity distribution audit counts unique verified players, not repeat appearances",()=>{
+  const rosters={teams:[
+    {id:"one",players:[{name:"Lionel Messi"},{name:"Marek Hamsik"},{name:"Unlisted Player"}]},
+    {id:"two",players:[{name:"Lionel Messi"},{name:"Unlisted Player"}]},
+    {id:"practice",players:[{name:"Cristiano Ronaldo"}]}
+  ]};
+  const metadata=meta([
+    {id:"one",verified:true},{id:"two",verified:true},{id:"practice",verified:false}
+  ]);
+  assignRosterRarities(rosters,metadata);
+  const summary=summarizeRarityDistribution(rosters,metadata);
+  assert.equal(summary.uniquePlayers,3);
+  assert.equal(summary.appearances,5);
+  assert.deepEqual(summary.counts,{Common:1,Rare:1,Niche:1,Legendary:0,"Ball Knowledge":0});
+  assert.ok(Math.abs(Object.values(summary.percentages).reduce((sum,value)=>sum+value,0)-100)<=0.02);
+  assert.deepEqual(summary.deviations,{Common:-6.67,Rare:3.33,Niche:13.33,Legendary:-7,"Ball Knowledge":-3});
 });
