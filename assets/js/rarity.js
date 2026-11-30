@@ -137,7 +137,9 @@ const RARITY_REVIEW_BATCH = [
   ["Rare", `Alistair Johnston|Ante Budimir|Antonee Robinson|David Raum|Jonathan David|Kevin Trapp|Luis Chávez|Nikola Vlašić|Roberto Alvarado|Thomas Meunier|Cyle Larin|Dylan Bronn|Kamil Grosicki|Luisão|César Montes|Alphonse Areola|Amadou Onana|André Ooijer|Arne Friedrich|Arthur Theate|Brenden Aaronson|Charles De Ketelaere|Edson Álvarez|Gonzalo Plata|Haji Wright|Nico Elvedi|Noussair Mazraoui|Ritsu Dōan|Rubén Vargas|Silvan Widmer|Timothy Castagne|Wout Weghorst|Youri Tielemans|Aaron Hickey|Adil Rami|Adrien Silva|Alex Telles|Anthony Lopes|Antonio Sanabria|Ashley Young|Borja Iglesias|Bruno Alves|Granit Xhaka`],
   ["Niche", `Christian Lara|Christoph Spycher|Daniel Gygax|Danijel Ljuboja|David Jemmali|Dragoslav Jevrić|Dušan Basta|Jason Scotland|Jean-Paul Abalo|Jervis Drummond|Kanga Akalé|Kelvin Jack|Luis Marín|Saša Ilić|Kurt Bernard|Mehdi Nafti|Mehrzad Madanchi|Moharram Navidkia|Ognjen Koroman|Raphaël Wicky|Rasoul Khatibi|Razak Pimpong|Riadh Bouazizi|Ricardo Cabanas|Roberto Acuña|Romaric|Saud Kariri|Seifeddine Jaziri|Néicer Reasco|Paulo da Silva`],
   ["Niche", `Ahmed Al-Ganehi|Akmal Mozgovoy|Ben Old|Ben Waine|Dawid Kownacki`],
-  ["Rare", `Cristian Roldan|Ludovic Magnin`]
+  ["Rare", `Cristian Roldan|Ludovic Magnin`],
+  ["Rare", `Alou Diarra|Luis Saritama|Mehdi Nafti`]
+
 ];
 const RARITY_REVIEW_OVERRIDES = new Map(
   RARITY_REVIEW_BATCH.flatMap(([tier, names]) => names.split("|").map(name => [normalise(name), tier]))
