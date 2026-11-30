@@ -1550,7 +1550,9 @@ const RARITY_MANUAL_OVERRIDES = new Map([
   [normalise("Carlos Salcido"), "Rare"],
   [normalise("Steve Mandanda"), "Niche"],
   [normalise("Christian Lara"), "Niche"],
-  [normalise("Ben Old"), "Niche"]
+  [normalise("Ben Old"), "Niche"],
+  [normalise("Granit Xhaka"), "Rare"],
+  [normalise("Alistair Johnston"), "Rare"]
 ]);
 
 
