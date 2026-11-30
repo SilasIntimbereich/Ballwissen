@@ -8,7 +8,7 @@ A team is eligible for any future ranked Normal play or Daily challenge only aft
 
 | Tournament | Primary source | Independent cross-check | Status |
 |---|---|---|---|
-| 2002 | RSSSF: https://www.rsssf.org/tables/2002full.html; FIFA roster transcription: https://www.lacancha.com/Roster.html | Contemporary Guardian squad previews and archived squad tables | 0/32 fully audited; no tournament-time club data approved |
+| 2002 | RSSSF: https://www.rsssf.org/tables/2002full.html; FIFA roster transcription: https://www.lacancha.com/Roster.html | Contemporary Guardian squad previews and archived squad tables | 2/32 fully audited; two teams pass the complete player, position and tournament-club evidence check |
 | 2006 | FIFA squad-list PDF: https://www.fifadata.com/document/fwc/2006/PDF/FWC_2006_SquadLists.pdf | ABC News final squad list | 32/32 fully audited |
 | 2010 | FIFA squad-list PDF: https://www.fifadata.com/document/fwc/2010/PDF_BackUp_2010_06_13/FWC_2010_SquadLists.pdf | UEFA confirmed squad lists and 11v11 | 10/32 fully audited |
 | 2014 | FIFA squad-list PDF: https://www.fifadata.com/document/FWC/2014/pdf/FWC_2014_SquadLists.pdf | The Guardian final Germany squad list | 1/32 fully audited (Germany) |
@@ -28,24 +28,24 @@ All three Daily tiers have sufficient verified 2026 squads, subject to the exist
 
 ## Historical dataset status
 
-The historical importer contains 192 teams and 4,511 player rows. **70 historical teams are fully audited**, including tournament-time clubs. The reproducible 2006–2022 audit covers 160 teams; the separate 2002 identity audit is not counted as a complete verification:
+The historical importer contains 192 teams and 4,511 player rows. **72 historical teams are fully audited**, including tournament-time clubs. This comprises 70 teams in the reproducible 2006–2022 audit and two teams from the separate 2002 audit:
 
 | Tournament | Teams | Player rows | Fully audited teams |
 |---|---:|---:|---:|
-| 2002 | 32 | 736 | 0 |
+| 2002 | 32 | 736 | 2 |
 | 2006 | 32 | 736 | 32 |
 | 2010 | 32 | 736 | 10 |
 | 2014 | 32 | 736 | 1 |
 | 2018 | 32 | 736 | 6 |
 | 2022 | 32 | 831 | 21 |
 
-The audited historical editions comprise all 32 teams from 2006, 10 teams from 2010, one team from 2014, six teams from 2018 and 21 teams from 2022. The other 122 historical teams remain unverified and must stay practice-only. The separate 2002 audit matched 19 of 32 squads by player identity, but none passed the complete player, position and tournament-club evidence required for verified status.
+The audited historical editions comprise two teams from 2002, all 32 teams from 2006, 10 teams from 2010, one team from 2014, six teams from 2018 and 21 teams from 2022. The other 120 historical teams remain unverified and must stay practice-only. The separate 2002 audit matched 19 of 32 squads by player identity; two of those also passed the complete player, position and tournament-club evidence required for verified status.
 
 For audited historical teams, player identity, number, position and tournament-time club have been cross-checked against the listed primary and secondary sources. Club fields for unaudited historical teams remain blank; do not substitute present-day clubs.
 
 The 2022 total of 831 matches FIFA published squad total. That total alone does not prove every player row. A repeated romanized display name appears in Korea DPR 2010: “Nam-Chol Pak” at shirt numbers 4 and 14. FIFA 2010 list identifies two distinct people with different birthdates, positions and clubs (April 25 and Amrokgang). Keep both records; do not deduplicate by display name alone.
 
-**Current overall audit count: 118 of 240 squads** (48 from 2026 and 70 historical from 2006–2022). The remaining 122 historical squads, including all 32 teams from 2002 for the full verification standard, remain practice-only.
+**Current overall audit count: 120 of 240 squads** (48 from 2026 and 72 historical). The remaining 120 historical squads remain practice-only, including 30 from 2002 and 90 from 2006–2022.
 
 ## Audit ledger requirements
 
