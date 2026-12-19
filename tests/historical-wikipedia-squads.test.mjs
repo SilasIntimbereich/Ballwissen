@@ -127,7 +127,13 @@ test("normalizes documented historical club aliases without merging ambiguous Ol
     ["Guimarães","Vitória de Guimarães"],
     ["Monarcas Morella","Morelia"],
     ["Aalborg","AaB"],
-    ["Universidad Tecnica","UTC"]
+    ["Universidad Tecnica","UTC"],
+    ["Vitesse","Vitesse Arnhem"],
+    ["Club Tijuana","Tijuana"],
+    ["PAOK","PAOK Salonika"],
+    ["Kardemir Karabükspor","Karabükspor"],
+    ["Newcastle Jets","Newcastle Utd Jets"],
+    ["JEF United","JEF United Ichihara"]
   ];
   for(const [a,b] of equivalent)assert.equal(normalizeHistoricalClub(a),normalizeHistoricalClub(b),a+" / "+b);
   assert.notEqual(normalizeHistoricalClub("Olimpia Tegucigalpa"),normalizeHistoricalClub("Olimpia Asuncion"));
