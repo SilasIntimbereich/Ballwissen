@@ -1,3 +1,5 @@
+import { normalizeHistoricalDate } from "./historical-player-name-match.mjs";
+
 export async function decodePlanetWorldCupResponse(response) {
   const contentType = response.headers?.get("content-type") || "";
   const charset = contentType.match(/charset\s*=\s*["']?([^;"'\s]+)/i)?.[1] || "windows-1252";
@@ -34,6 +36,7 @@ export function parsePlanetWorldCupSquad(html) {
       number: Number(match[1]),
       position: match[2].toUpperCase() === "MD" ? "MF" : match[2].toUpperCase(),
       name: match[3].trim(),
+      dob: normalizeHistoricalDate(match[4]),
       club
     });
   }
