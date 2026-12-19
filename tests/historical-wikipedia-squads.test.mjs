@@ -3,20 +3,20 @@ import assert from "node:assert/strict";
 import { parseWikipediaSquads, normalizeHistoricalClub, normalizeHistoricalPosition, displayHistoricalClub } from "../scripts/historical-wikipedia-squads.mjs";
 
 test("parses team headings, squad numbers, positions, names and tournament clubs", () => {
-  const teams = [{ id: "denmark-2002", name: "Denmark" }, { id: "china-2002", name: "China" }];
+  const teams = [{ id: "germany-2010", name: "Denmark" }, { id: "algeria-2010", name: "China" }];
   const html = `
-    <h3><span class="mw-headline">Denmark</span></h3>
+    <h3><span class="mw-headline">Germany</span></h3>
     <table class="wikitable">
       <tr><th>No.</th><th>Pos.</th><th>Player</th><th>DOB</th><th>Caps</th><th>Club</th></tr>
-      <tr><td>1</td><td>1<sup>GK</sup></td><td><a>Thomas Sørensen</a> (c)<sup>[1]</sup></td><td>date</td><td>14</td><td><a>Sunderland</a></td></tr>
+      <tr><td>1</td><td>1<sup>GK</sup></td><td><a>Manuel Neuer</a> (c)<sup>[1]</sup></td><td>date</td><td>14</td><td><a>Schalke 04</a></td></tr>
     </table>
-    <h3><span class="mw-headline">China PR</span></h3>
+    <h3><span class="mw-headline">Algeria</span></h3>
     <table class="wikitable">
-      <tr><td>1</td><td>1 GK</td><td>Jiang Jin</td><td>date</td><td>0</td><td>Shandong Luneng</td></tr>
+      <tr><td>1</td><td>1 GK</td><td>Rais M'Bolhi</td><td>date</td><td>0</td><td>CSKA Sofia</td></tr>
     </table>`;
   const parsed = parseWikipediaSquads(html, teams);
-  assert.deepEqual(parsed.get("denmark-2002"), [{ number: 1, position: "GK", name: "Thomas Sørensen", club: "Sunderland" }]);
-  assert.deepEqual(parsed.get("china-2002"), [{ number: 1, position: "GK", name: "Jiang Jin", club: "Shandong Luneng" }]);
+  assert.deepEqual(parsed.get("germany-2010"), [{ number: 1, position: "GK", name: "Manuel Neuer", club: "Schalke 04" }]);
+  assert.deepEqual(parsed.get("algeria-2010"), [{ number: 1, position: "GK", name: "Rais M'Bolhi", club: "CSKA Sofia" }]);
 });
 
 test("normalizes club prefixes and suffixes without merging distinct clubs", () => {
