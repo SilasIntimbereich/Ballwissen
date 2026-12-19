@@ -14,7 +14,8 @@
 - [x] Shirt numbers, player rarity labels and position/club hints where source data exists
 - [x] Local statistics, reset, compact interface and reduced-motion settings
 - [x] Offline service-worker cache for app shell and all local squad data
-- [x] Historical data: 128 teams / 3,039 player records (2010–2022)
+- [x] Active historical data: 128 teams / 3,039 player records (2010–2022)
+- [x] Archive 2002/2006 source squads and audit evidence outside the active game build
 - [x] 2026 data: 48 teams / 1,248 player records
 - [x] All 176 teams bundled for local, unranked gameplay
 - [x] 31 squad-edition Daily exclusions applied to all local Daily tiers
