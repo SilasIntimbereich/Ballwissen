@@ -10,9 +10,9 @@ test("parses Planet World Cup player rows, positions and tournament clubs", () =
       8 MD Mesut Özil                 15 Oct 1988   Werder Bremen             2010
     </pre>`;
   assert.deepEqual(parsePlanetWorldCupSquad(html), [
-    { number: 1, position: "GK", name: "Manuel Neuer", club: "Schalke 04" },
-    { number: 6, position: "MF", name: "Sami Khedira", club: "VfB Stuttgart" },
-    { number: 8, position: "MF", name: "Mesut Özil", club: "Werder Bremen" }
+    { number: 1, position: "GK", name: "Manuel Neuer", dob: "1986-03-27", club: "Schalke 04" },
+    { number: 6, position: "MF", name: "Sami Khedira", dob: "1987-04-04", club: "VfB Stuttgart" },
+    { number: 8, position: "MF", name: "Mesut Özil", dob: "1988-10-15", club: "Werder Bremen" }
   ]);
 });
 
@@ -29,6 +29,6 @@ test("decodes archive response using its declared charset", async () => {
 test("does not append prior World Cup years to a club name when the archive omits a separator", () => {
   const html = `<pre>1 DF Mats Hummels 16 Dec 1988 Borussia Dortmund (GER)2010</pre>`;
   assert.deepEqual(parsePlanetWorldCupSquad(html), [
-    { number: 1, position: "DF", name: "Mats Hummels", club: "Borussia Dortmund" }
+    { number: 1, position: "DF", name: "Mats Hummels", dob: "1988-12-16", club: "Borussia Dortmund" }
   ]);
 });
