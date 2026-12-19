@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { parseWikipediaSquads, normalizeHistoricalClub, normalizeHistoricalPosition, displayHistoricalClub } from "../scripts/historical-wikipedia-squads.mjs";
 
 test("parses team headings, squad numbers, positions, names and tournament clubs", () => {
-  const teams = [{ id: "germany-2010", name: "Denmark" }, { id: "algeria-2010", name: "China" }];
+  const teams = [{ id: "germany-2010", name: "Germany" }, { id: "algeria-2010", name: "Algeria" }];
   const html = `
     <h3><span class="mw-headline">Germany</span></h3>
     <table class="wikitable">
