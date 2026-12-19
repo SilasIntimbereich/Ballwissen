@@ -1,9 +1,10 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { namesMatch } from "./historical-player-name-match.mjs";
+import { parseWikipediaSquads } from "./historical-wikipedia-squads.mjs";
 import { isCompleteIndependentPlayerComparison } from "./independent-player-comparison.mjs";
 
-const SOURCE_INDEX="https://www.goal.com/en/lists/world-cup-2022-squads/blt5286b592f720ce72";
-const normalize=value=>String(value||"").replace(/\u0000/g,"ffi").replace(/[æÆ]/g,"ae").replace(/[øØ]/g,"o").replace(/[åÅ]/g,"a").replace(/[łŁ]/g,"l").replace(/[ß]/g,"ss").replace(/[œŒ]/g,"oe").replace(/[đĐ]/g,"dj").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+const SOURCE_INDEX="https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_squads";
+const normalize=value=>String(value||"").replace(/\u0000/g,"fi").replace(/[æÆ]/g,"ae").replace(/[øØ]/g,"o").replace(/[åÅ]/g,"a").replace(/[łŁ]/g,"l").replace(/[ß]/g,"ss").replace(/[œŒ]/g,"oe").replace(/[đĐ]/g,"dj").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
 const teamAliases={iriran:"iran",korearepublic:"southkorea",republicofkorea:"southkorea",usa:"unitedstates",usmnt:"unitedstates",koreadpr:"northkorea",chinapr:"china",repofireland:"republicofireland"};
 const clubPrefixes=new Set(["1","1fc","fc","cf","ca","cr","se","sl","rsc","bsc","rc","rcd","vfl","sfc","ac","cd","afc","sc","club","as","ss","ssc","gd","kmsr","es","sd","ad","us","usc","uc","ud","gnk","tsg","ogc","fsv","sv","fk","aj","acf","vfb","stade","al","hnk","nk","kv","kas","if","bk","vv"]);
 const clubSuffixes=new Set(["fc","cf","sc","sfc","afc","calcio","bsc","jk","as","if","bk","vv","sk","hsc","osc","sco"]);
@@ -127,7 +128,7 @@ async function fetchText(url){
 const historical=JSON.parse(await readFile("data/historical-squads.json","utf8"));
 const fifaAudit=JSON.parse(await readFile("artifacts/historical-fifa-audit.json","utf8"));
 const teams=historical.tournaments["2022"]||[];
-const report={year:2022,primarySource:"https://fdp.fifa.org/assetspublic/ce44/pdf/SquadLists-English.pdf",secondarySource:SOURCE_INDEX,sourceDescription:"GOAL's World Cup 2022 squad tables, updated 24 November 2022, listing player, position and club for all national teams",generatedAt:new Date().toISOString(),sourceStatus:"available",teams:[],summary:{}};
+const report={year:2022,primarySource:"https://fdp.fifa.org/assetspublic/ce44/pdf/SquadLists-English.pdf",secondarySource:SOURCE_INDEX,sourceDescription:"Wikipedia 2022 World Cup squad tables, independently compared with FIFA final squad lists",generatedAt:new Date().toISOString(),sourceStatus:"available",teams:[],summary:{}};
 let indexHtml;
 try{indexHtml=await fetchText(SOURCE_INDEX);}catch(error){
  report.sourceStatus="unavailable";report.sourceError=String(error);
@@ -135,9 +136,9 @@ try{indexHtml=await fetchText(SOURCE_INDEX);}catch(error){
  await mkdir("artifacts",{recursive:true});await writeFile("artifacts/2022-independent-club-audit.json",JSON.stringify(report,null,2)+String.fromCharCode(10));
  console.log(JSON.stringify(report.summary,null,2));process.exit(0);
 }
-const squadsByTeam=parseGoalSquads(indexHtml);
-const squadById=new Map(teams.map(team=>[team.id,squadsByTeam.get(teamKey(team.name))||[]]));
-const resolvedTeamCount=[...squadById.values()].filter(rows=>rows.length>=23).length;
+const squadsByTeam=parseWikipediaSquads(indexHtml,teams);
+const squadById=new Map(teams.map(team=>[team.id,squadsByTeam.get(team.id)||[]]));
+const resolvedTeamCount=teams.filter(team=>(squadById.get(team.id)||[]).length===team.players.length).length;
 if(resolvedTeamCount!==32){
  report.sourceStatus="partial";
  report.sourceError="GOAL squad parser resolved "+resolvedTeamCount+" of 32 team tables.";
@@ -171,18 +172,10 @@ for(const team of teams){
  const fifaCandidates=new Map((fifaTeam?.candidates||[]).map(row=>[row.number,row]));
  const matchedNumbers=new Set();
  for(const row of rows){
-  const possible=team.players.filter(player=>{
-   const number=Number(player.number);
-   const fifa=fifaCandidates.get(number);
-   const aliases=manualNameAliases[team.id]?.[number]||[];
-   return namesMatch(player.name,row.name)||namesMatch(fifa?.sourceName,row.name)||aliases.some(alias=>namesMatch(alias,row.name));
-  });
-  if(possible.length!==1){
-   item.mismatches.push({field:possible.length?"ambiguous_source_name":"unmatched_source_name",sourceName:row.name,matchCount:possible.length});
-   continue;
-  }
-  const player=possible[0],number=Number(player.number),fifa=fifaCandidates.get(number);
-  if(!fifa||matchedNumbers.has(number)){
+  const number=Number(row.number);
+  const player=team.players.find(candidate=>Number(candidate.number)===number);
+  const fifa=fifaCandidates.get(number);
+  if(!player||!fifa||matchedNumbers.has(number)){
    item.mismatches.push({number,field:"duplicate_or_missing_fifa_candidate",sourceName:row.name});
    continue;
   }
