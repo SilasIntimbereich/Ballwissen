@@ -16,6 +16,8 @@ test("home menu exposes every offline mode and utility screen", async () => {
   assert.match(html, /id="settings" class="screen"/);
   assert.match(html, /Fjelstul World Cup Database via DataHub/);
   assert.match(html, /48 of 48 teams/);
+  const years = [...html.matchAll(/<option(?: selected)?>(\\d{4})<\\/option>/g)].map(match => Number(match[1]));
+  assert.deepEqual(years, [2010, 2014, 2018, 2022, 2026]);
   assert.match(html, /Play offline after the first load/);
   assert.doesNotMatch(html, /assets\/js\/config\.js/);
   assert.match(html, /assets\/js\/menu\.js/);
