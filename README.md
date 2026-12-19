@@ -17,7 +17,7 @@ All games are local and unranked. Answers are bundled for offline play, so playe
 
 | Data | Coverage | Status |
 |---|---:|---|
-| Historical World Cups, 2010–2022 | 128 teams / 3,039 player records | 49 teams have complete player-level, position, tournament-club and independent-source audits. The other 79 remain unverified and practice-only for future ranked play. |
+| Historical World Cups, 2010–2022 | 128 teams / 3,039 player records | 60 teams have complete player-level, position, tournament-club and independent-source audits. The other 68 remain unverified and practice-only for future ranked play. |
 | World Cup 2026 | 48 teams / 1,248 player records | All 48 squads were reviewed player-by-player against FIFA's final squad-list PDF and the independent OpenFootball-derived snapshot. |
 | Daily exclusions | 31 squad editions | Exact team-edition IDs are excluded from all Daily tiers. |
 
@@ -26,10 +26,10 @@ The historical audit covers 128 squads across 2010, 2014, 2018 and 2022. It pars
 | Tournament | Teams roster-clean / ledger-verified | Fully audited teams | Remaining roster mismatches |
 |---|---:|---:|---:|
 | 2010 | 15 / 32 | 11 | 31 |
-| 2014 | 11 / 32 | 5 | 61 |
-| 2018 | 10 / 32 | 12 | 108 |
+| 2014 | 11 / 32 | 9 | 61 |
+| 2018 | 10 / 32 | 19 | 108 |
 | 2022 | 32 / 32 | 21 | 0 |
-| **Total** | **68 / 128** | **49 / 128** | **200** |
+| **Total** | **68 / 128** | **60 / 128** | **200** |
 
 The 2022 Iran source squad contains 25 players and is not padded with an invented player. Unverified squads remain practice-only for any future ranked or Daily backend.
 
