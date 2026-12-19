@@ -18,7 +18,7 @@ on:
       - "scripts/verified-roster-ledger.mjs"
       - ".github/workflows/audit-historical-squads.yml"
   pull_request:
-    branches: [main]
+    branches: [main, chore/drop-world-cups-2002-2006]
     paths:
       - "data/historical-squads.json"
       - "scripts/audit-historical-fifa-pdfs.mjs"
