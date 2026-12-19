@@ -97,9 +97,12 @@ function applyTeam(year, teamId, candidatePlayers, sources, evidencePlayers, fif
     const candidateAliasMatches = Boolean(candidateSourceName && matchedNameVariant &&
       namesMatch(matchedNameVariant, candidateSourceName) && isHttpsUrl(candidate.aliasEvidenceUrl));
     const independentSourceName = [planetName, wikiName].find(value => value && namesMatch(player.name, value));
+    const dobVerifiedSourceName = evidence.identityMatchMethod === "date-of-birth-and-shirt-number"
+      ? planetName || wikiName
+      : null;
     const sourceName = candidateNameMatches || candidateAliasMatches
       ? candidateSourceName
-      : independentSourceName;
+      : independentSourceName || dobVerifiedSourceName;
     if (!sourceName) {
       report.skippedTeams.push({ year, teamId, teamName: dataTeam.name, reason: "No source display name could be reconciled to the player or a documented alias" });
       return;
@@ -108,7 +111,8 @@ function applyTeam(year, teamId, candidatePlayers, sources, evidencePlayers, fif
       player,
       number,
       sourceName,
-      sourceNameAliases: [...new Set([player.name, ...(candidateAliasMatches ? [matchedNameVariant] : []), sourceName])],
+      sourceNameAliases: [...new Set([player.name, wikiName, planetName,
+        ...(candidateAliasMatches ? [matchedNameVariant] : []), sourceName].filter(Boolean))],
       sourceNameAliasEvidenceUrl: candidateAliasMatches ? candidate.aliasEvidenceUrl : null,
       club: club.trim(),
       position: normalizePosition(position),
@@ -216,7 +220,9 @@ for (const teamAudit of audit2022.teams || []) {
     }));
   const evidencePlayers = (teamAudit.comparisons || []).map(comparison => ({
     ...comparison,
-    identityMatches: comparison.identityMatches === true,
+    identityMatches: comparison.identityMatches === true ||
+      comparison.identityMatchMethod === "date-of-birth-and-shirt-number",
+    identityMatchMethod: comparison.identityMatchMethod,
     sourceName: fifaTeam.candidates?.find(player => Number(player.number) === Number(comparison.number))?.sourceName
   }));
   applyTeam(2022, teamAudit.teamId, candidatePlayers, [
