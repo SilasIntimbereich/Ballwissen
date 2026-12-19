@@ -2,17 +2,17 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { parsePlanetWorldCupSquad, decodePlanetWorldCupResponse } from "../scripts/planet-world-cup-squad.mjs";
 
-test("parses Planet World Cup 2002 players, positions and tournament clubs", () => {
+test("parses Planet World Cup player rows, positions and tournament clubs", () => {
   const html = `
     <pre>
-      1 GK Oliver Kahn               05 Nov 1980   Bayern Munich           1994,98
-      6 MD Christian Ziege            01 Feb 1972   Tottenham Hotspur (GER) 1998
-      8 MD Dietmar Hamann             27 Aug 1973   Liverpool (ENG)         1998
+      1 GK Manuel Neuer              27 Mar 1986   Schalke 04               2010
+      6 MD Sami Khedira               04 Apr 1987   VfB Stuttgart            2010
+      8 MD Mesut Özil                 15 Oct 1988   Werder Bremen             2010
     </pre>`;
   assert.deepEqual(parsePlanetWorldCupSquad(html), [
-    { number: 1, position: "GK", name: "Oliver Kahn", club: "Bayern Munich" },
-    { number: 6, position: "MF", name: "Christian Ziege", club: "Tottenham Hotspur" },
-    { number: 8, position: "MF", name: "Dietmar Hamann", club: "Liverpool" }
+    { number: 1, position: "GK", name: "Manuel Neuer", club: "Schalke 04" },
+    { number: 6, position: "MF", name: "Sami Khedira", club: "VfB Stuttgart" },
+    { number: 8, position: "MF", name: "Mesut Özil", club: "Werder Bremen" }
   ]);
 });
 
