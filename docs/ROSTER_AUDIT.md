@@ -45,3 +45,8 @@ Every verified team record must contain tournament, team name, review date, exac
 The current curated exclusion list is stored in `data/daily-exclusions.json`. IDs refer to a specific country-and-tournament edition. The database migration applies the same exclusions and installs a trigger to reject excluded or unverified Daily squads. The secure-roster migrations keep verified Normal-mode answer names server-side until a correct guess or game completion.
 
 The current V4 static build publishes all 176 local rosters in `dist/data/practice-rosters.json` for offline play. This is intentionally unranked; answer names are inspectable in the browser. The private-answer protections in the Supabase migrations are reserved for a later online release and are not active in the current browser app.
+
+
+## Archived tournament editions
+
+The 2002 and 2006 editions are no longer supported for active gameplay, Daily selection or future ranked play. Their 64 source squads are preserved in `data/archive/world-cup-2002-2006.json`; 34 corresponding verified audit-ledger entries are preserved in `data/archive/roster-audit-2002-2006.json`. The three 2002 audit reports are preserved under `reports/archive/`. Archive files are deliberately excluded from the public build and service-worker cache.
