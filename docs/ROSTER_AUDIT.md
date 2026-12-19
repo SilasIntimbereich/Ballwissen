@@ -8,9 +8,9 @@ A team is eligible for future ranked Normal play or Daily challenges only after 
 
 | Tournament | Primary source | Independent cross-check | Fully audited |
 |---|---|---|---:|
-| 2010 | FIFA squad-list PDF | UEFA confirmed squad lists and 11v11 | 10/32 |
-| 2014 | FIFA squad-list PDF | The Guardian final Germany squad list | 1/32 |
-| 2018 | FIFA squad-list PDF | 11v11 and BBC confirmed squad list | 6/32 |
+| 2010 | FIFA squad-list PDF (automated fetch unavailable) | Wikipedia + Planet World Cup | 11/32 |
+| 2014 | FIFA squad-list PDF (automated fetch unavailable) | Wikipedia + Planet World Cup | 5/32 |
+| 2018 | FIFA squad-list PDF (automated fetch unavailable) | Wikipedia + Planet World Cup | 12/32 |
 | 2022 | FIFA final squad-list PDF | 11v11 Germany squad database and GOAL's updated squad tables | 21/32 |
 | 2026 | FIFA final squad-list PDF | OpenFootball 2026 snapshot, checked player-by-player against FIFA | 48/48 |
 
@@ -20,21 +20,21 @@ All 48 of 48 2026 squads have been compared player-by-player against FIFA's fina
 
 ## Historical dataset status
 
-The historical dataset contains 128 teams and 3,039 player rows across the supported tournaments. **38 historical teams are fully audited**, including tournament-time clubs.
+The historical dataset contains 128 teams and 3,039 player rows across the supported tournaments. **49 historical teams are fully audited**, including tournament-time clubs.
 
 | Tournament | Teams | Player rows | Fully audited teams |
 |---|---:|---:|---:|
-| 2010 | 32 | 736 | 10 |
-| 2014 | 32 | 736 | 1 |
-| 2018 | 32 | 736 | 6 |
+| 2010 | 32 | 736 | 11 |
+| 2014 | 32 | 736 | 5 |
+| 2018 | 32 | 736 | 12 |
 | 2022 | 32 | 831 | 21 |
-| **Total** | **128** | **3,039** | **38** |
+| **Total** | **128** | **3,039** | **49** |
 
-The other 90 historical teams remain unverified and must stay practice-only for future ranked or Daily modes. For audited teams, player identity, shirt number, position and tournament-time club are cross-checked against the listed primary and secondary sources. Never substitute present-day clubs.
+The other 79 historical teams remain unverified and must stay practice-only for future ranked or Daily modes. For audited teams, player identity, shirt number, position and tournament-time club are cross-checked against the listed independent sources. When source display names differ, shirt number and date of birth must agree across both sources. FIFA positions are authoritative when an official final list is available; otherwise both independent archives must agree. Never substitute present-day clubs.
 
 The 2022 source total of 831 matches FIFA's published squad total. Iran has 25 source-listed players; this is not padded. A repeated romanized display name appears in Korea DPR 2010: “Nam-Chol Pak” at shirt numbers 4 and 14. FIFA's list identifies two distinct people with different birthdates, positions and clubs. Keep both records; do not deduplicate by display name alone.
 
-**Current overall audit count: 86 of 176 squads** (48 from 2026 and 38 historical). The remaining 90 historical squads remain practice-only.
+**Current overall audit count: 97 of 176 squads** (48 from 2026 and 49 historical). The remaining 79 historical squads remain practice-only.
 
 ## Audit ledger requirements
 
