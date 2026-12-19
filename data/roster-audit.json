@@ -6775,7 +6775,7 @@
       "tournament": 2018,
       "teamNameInDataset": "Germany",
       "teamNameInFifaPdf": "Germany",
-      "reviewedAt": "2026-11-25",
+      "reviewedAt": "2026-12-19",
       "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_ger18.html",
       "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads",
       "notes": "All 23 roster rows were checked by shirt number, player identity and club against FIFA's final 2018 squad PDF and independently cross-checked against 11v11's Germany 2018 squad database. BBC Sport's confirmed squad article was used as a further check of squad membership and clubs. Normalized club display names are used in the game data.",
@@ -9026,7 +9026,7 @@
       "tournament": 2010,
       "teamNameInDataset": "England",
       "teamNameInFifaPdf": "England",
-      "reviewedAt": "2026-11-25",
+      "reviewedAt": "2026-12-19",
       "primarySource": "https://www.planetworldcup.com/CUPS/2010/squad_eng10.html",
       "secondarySource": "https://en.wikipedia.org/wiki/2010_FIFA_World_Cup_squads",
       "notes": "All 23 players were checked by shirt number, identity and club against FIFA's final squad PDF and MyFootballFacts' complete England 2010 squad record. 11v11 and The Soccer World Cups were used as further checks. Joe Hart's loan is explicitly resolved: Manchester City was his parent club, but FIFA and the contemporary season record list Birmingham City, where he played during the 2009-10 season and at the tournament.",
@@ -9603,7 +9603,7 @@
       "tournament": 2010,
       "teamNameInDataset": "Italy",
       "teamNameInFifaPdf": "Italy",
-      "reviewedAt": "2026-11-25",
+      "reviewedAt": "2026-12-19",
       "primarySource": "https://www.planetworldcup.com/CUPS/2010/squad_ita10.html",
       "secondarySource": "https://en.wikipedia.org/wiki/2010_FIFA_World_Cup_squads",
       "notes": "All 23 players were checked by shirt number, identity and club against FIFA's final 2010 squad PDF and The Guardian's 1 June 2010 final 23-player Italy squad list. UEFA, Planet World Cup and 11v11 were used as further checks. The audit uses the tournament-time club affiliation, not subsequent transfers.",
@@ -9954,9 +9954,7 @@
           "secondarySource": "https://en.wikipedia.org/wiki/2010_FIFA_World_Cup_squads"
         }
       ],
-      "additionalSources": [
-        "https://web.archive.org/web/20100616010702id_/http://www.fifa.com/mm/document/tournament/competition/01/22/85/78/fwc_2010_squadlists.pdf"
-      ]
+      "additionalSources": []
     },
     "bosnia-and-herzegovina-2026": {
       "status": "verified",
@@ -19118,7 +19116,7 @@
       "tournament": 2018,
       "teamNameInDataset": "England",
       "teamNameInPrimarySource": "England",
-      "reviewedAt": "2026-11-18",
+      "reviewedAt": "2026-12-19",
       "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_eng18.html",
       "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads",
       "additionalSources": [],
@@ -19452,12 +19450,10 @@
       "tournament": 2018,
       "teamNameInDataset": "France",
       "teamNameInPrimarySource": "France",
-      "reviewedAt": "2026-11-25",
+      "reviewedAt": "2026-12-19",
       "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_fra18.html",
       "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads",
-      "additionalSources": [
-        "https://web.archive.org/web/20190611000407id_/https://tournament.fifadata.com/documents/FWC/2018/pdf/FWC_2018_SQUADLISTS.PDF"
-      ],
+      "additionalSources": [],
       "players": [
         {
           "number": 1,
@@ -19793,7 +19789,7 @@
       "tournament": 2018,
       "teamNameInDataset": "Portugal",
       "teamNameInPrimarySource": "Portugal",
-      "reviewedAt": "2026-11-25",
+      "reviewedAt": "2026-12-19",
       "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_por18.html",
       "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads",
       "additionalSources": [],
@@ -20150,7 +20146,7 @@
       "tournament": 2018,
       "teamNameInDataset": "Croatia",
       "teamNameInPrimarySource": "Croatia",
-      "reviewedAt": "2026-11-18",
+      "reviewedAt": "2026-12-19",
       "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_cro18.html",
       "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads",
       "additionalSources": [],
@@ -20502,7 +20498,7 @@
       "tournament": 2018,
       "teamNameInDataset": "Poland",
       "teamNameInPrimarySource": "Poland",
-      "reviewedAt": "2026-11-18",
+      "reviewedAt": "2026-12-19",
       "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_pol18.html",
       "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads",
       "additionalSources": [],
@@ -26067,7 +26063,7 @@
       "tournament": 2022,
       "teamNameInDataset": "Poland",
       "teamNameInFifaPdf": "Poland (POL)",
-      "reviewedAt": "2026-11-25",
+      "reviewedAt": "2026-12-19",
       "primarySource": "https://fdp.fifa.org/assetspublic/ce44/pdf/SquadLists-English.pdf",
       "secondarySource": "https://www.goal.com/en/lists/world-cup-2022-squads/blt5286b592f720ce72",
       "additionalSources": [],
@@ -27681,7 +27677,7 @@
       "tournament": 2022,
       "teamNameInDataset": "Switzerland",
       "teamNameInFifaPdf": "Switzerland (SUI)",
-      "reviewedAt": "2026-11-25",
+      "reviewedAt": "2026-12-19",
       "primarySource": "https://fdp.fifa.org/assetspublic/ce44/pdf/SquadLists-English.pdf",
       "secondarySource": "https://www.goal.com/en/lists/world-cup-2022-squads/blt5286b592f720ce72",
       "additionalSources": [],
