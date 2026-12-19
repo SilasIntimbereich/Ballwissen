@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { parseWikipediaSquads, normalizeHistoricalClub, normalizeHistoricalPosition, displayHistoricalClub } from "../scripts/historical-wikipedia-squads.mjs";
+import { normalizeHistoricalDate } from "../scripts/historical-player-name-match.mjs";
 
 test("parses team headings, squad numbers, positions, names and tournament clubs", () => {
   const teams = [{ id: "germany-2010", name: "Germany" }, { id: "algeria-2010", name: "Algeria" }];
@@ -15,8 +16,8 @@ test("parses team headings, squad numbers, positions, names and tournament clubs
       <tr><td>1</td><td>1 GK</td><td>Rais M'Bolhi</td><td>date</td><td>0</td><td>CSKA Sofia</td></tr>
     </table>`;
   const parsed = parseWikipediaSquads(html, teams);
-  assert.deepEqual(parsed.get("germany-2010"), [{ number: 1, position: "GK", name: "Manuel Neuer", club: "Schalke 04" }]);
-  assert.deepEqual(parsed.get("algeria-2010"), [{ number: 1, position: "GK", name: "Rais M'Bolhi", club: "CSKA Sofia" }]);
+  assert.deepEqual(parsed.get("germany-2010"), [{ number: 1, position: "GK", name: "Manuel Neuer", dob: null, club: "Schalke 04" }]);
+  assert.deepEqual(parsed.get("algeria-2010"), [{ number: 1, position: "GK", name: "Rais M'Bolhi", dob: null, club: "CSKA Sofia" }]);
 });
 
 test("normalizes club prefixes and suffixes without merging distinct clubs", () => {
@@ -119,4 +120,12 @@ test("strips Wikipedia citation numbers even when whitespace remains inside brac
   const html = `<h3>Algeria</h3><table><tr><td>1</td><td>1 GK</td><td>Rais M'Bolhi</td><td>date</td><td>0</td><td>CSKA Sofia [ 143 ]</td></tr></table>`;
   const parsed = parseWikipediaSquads(html, teams);
   assert.equal(parsed.get("algeria-2014")[0].club, "CSKA Sofia");
+});
+
+
+test("normalizes historical dates of birth across archive formats", () => {
+  assert.equal(normalizeHistoricalDate("27 Mar 1986"), "1986-03-27");
+  assert.equal(normalizeHistoricalDate("March 27, 1986 (aged 30)"), "1986-03-27");
+  assert.equal(normalizeHistoricalDate("1986-03-27"), "1986-03-27");
+  assert.equal(normalizeHistoricalDate("not a date"), null);
 });
