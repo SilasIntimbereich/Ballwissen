@@ -33130,6 +33130,3797 @@
           "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
         }
       ]
+    },
+    "brazil-2014": {
+      "status": "verified",
+      "tournament": 2014,
+      "teamNameInDataset": "Brazil",
+      "teamNameInPrimarySource": "Brazil",
+      "reviewedAt": "2026-12-19",
+      "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_bra14.html",
+      "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads",
+      "additionalSources": [],
+      "players": [
+        {
+          "number": 1,
+          "playerName": "Jefferson",
+          "sourceName": "JEFFERSON de Oliveira",
+          "sourceNameAliases": [
+            "Jefferson",
+            "JEFFERSON de Oliveira"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "GK",
+          "clubAtTournament": "Botafogo",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_bra14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 2,
+          "playerName": "Dani Alves",
+          "sourceName": "Dani Alves",
+          "sourceNameAliases": [
+            "Dani Alves",
+            "DANIel ALVES da Silva"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Barcelona",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_bra14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 3,
+          "playerName": "Thiago Silva",
+          "sourceName": "THIAGO Emiliano da SILVA",
+          "sourceNameAliases": [
+            "Thiago Silva",
+            "Thiago Silva ( c )",
+            "THIAGO Emiliano da SILVA"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "DF",
+          "clubAtTournament": "Paris St Germain",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_bra14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 4,
+          "playerName": "David Luiz",
+          "sourceName": "DAVID LUIZ Moreira Marinho",
+          "sourceNameAliases": [
+            "David Luiz",
+            "DAVID LUIZ Moreira Marinho"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "DF",
+          "clubAtTournament": "Chelsea",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_bra14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 5,
+          "playerName": "Fernandinho",
+          "sourceName": "FERNANDINHO Luiz Roza",
+          "sourceNameAliases": [
+            "Fernandinho",
+            "FERNANDINHO Luiz Roza"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "MF",
+          "clubAtTournament": "Manchester City",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_bra14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 6,
+          "playerName": "Marcelo",
+          "sourceName": "MARCELO Vieira da Silva",
+          "sourceNameAliases": [
+            "Marcelo",
+            "MARCELO Vieira da Silva"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "DF",
+          "clubAtTournament": "Real Madrid",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_bra14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 7,
+          "playerName": "Hulk",
+          "sourceName": "HULK Vieira de Souza",
+          "sourceNameAliases": [
+            "Hulk",
+            "HULK Vieira de Souza"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "FW",
+          "clubAtTournament": "Zenit St Petersburg",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_bra14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 8,
+          "playerName": "Paulinho",
+          "sourceName": "Jose PAULINHO Bezerra",
+          "sourceNameAliases": [
+            "Paulinho",
+            "Jose PAULINHO Bezerra"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "MF",
+          "clubAtTournament": "Tottenham H.",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_bra14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 9,
+          "playerName": "Fred",
+          "sourceName": "Fred",
+          "sourceNameAliases": [
+            "Fred",
+            "FREDerico Chaves Guedes"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Fluminense",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_bra14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 10,
+          "playerName": "Neymar",
+          "sourceName": "NEYMAR da Silva Santos",
+          "sourceNameAliases": [
+            "Neymar",
+            "NEYMAR da Silva Santos"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "FW",
+          "clubAtTournament": "Barcelona",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_bra14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 11,
+          "playerName": "Oscar",
+          "sourceName": "OSCAR dos Santos Emboaba",
+          "sourceNameAliases": [
+            "Oscar",
+            "OSCAR dos Santos Emboaba"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "MF",
+          "clubAtTournament": "Chelsea",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_bra14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 12,
+          "playerName": "Júlio César",
+          "sourceName": "JULIO CESAR Espindola",
+          "sourceNameAliases": [
+            "Júlio César",
+            "JULIO CESAR Espindola"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "GK",
+          "clubAtTournament": "Toronto FC",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_bra14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 13,
+          "playerName": "Dante",
+          "sourceName": "DANTE Bonfim Costa Santos",
+          "sourceNameAliases": [
+            "Dante",
+            "DANTE Bonfim Costa Santos"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "DF",
+          "clubAtTournament": "Bayern Munich",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_bra14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 14,
+          "playerName": "Maxwell",
+          "sourceName": "MAXWELL Cabelino Andrade",
+          "sourceNameAliases": [
+            "Maxwell",
+            "MAXWELL Cabelino Andrade"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "DF",
+          "clubAtTournament": "Paris St Germain",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_bra14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 15,
+          "playerName": "Henrique",
+          "sourceName": "HENRIQUE Adriano Buss",
+          "sourceNameAliases": [
+            "Henrique",
+            "HENRIQUE Adriano Buss"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "DF",
+          "clubAtTournament": "Napoli",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_bra14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 16,
+          "playerName": "Ramires",
+          "sourceName": "RAMIRES do Nascimento",
+          "sourceNameAliases": [
+            "Ramires",
+            "RAMIRES do Nascimento"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "MF",
+          "clubAtTournament": "Chelsea",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_bra14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 17,
+          "playerName": "Luiz Gustavo",
+          "sourceName": "LUIZ GUSTAVO Dias",
+          "sourceNameAliases": [
+            "Luiz Gustavo",
+            "LUIZ GUSTAVO Dias"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "MF",
+          "clubAtTournament": "VfL Wolfsburg",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_bra14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 18,
+          "playerName": "Hernanes",
+          "sourceName": "HERNANES de Carvalho Viana",
+          "sourceNameAliases": [
+            "Hernanes",
+            "HERNANES de Carvalho Viana"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "MF",
+          "clubAtTournament": "Internazionale",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_bra14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 19,
+          "playerName": "Willian",
+          "sourceName": "WILLIAN Borges da Silva",
+          "sourceNameAliases": [
+            "Willian",
+            "WILLIAN Borges da Silva"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "MF",
+          "clubAtTournament": "Chelsea",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_bra14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 20,
+          "playerName": "Bernard",
+          "sourceName": "BERNARD Anicio Caldeira",
+          "sourceNameAliases": [
+            "Bernard",
+            "BERNARD Anicio Caldeira"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "FW",
+          "clubAtTournament": "Shakhtar Donetsk",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_bra14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 21,
+          "playerName": "Jô",
+          "sourceName": "Jô",
+          "sourceNameAliases": [
+            "Jô",
+            "JOao Alves de Assis Silva"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Atletico Mineiro",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_bra14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 22,
+          "playerName": "Victor",
+          "sourceName": "VICTOR Leandro Bagy",
+          "sourceNameAliases": [
+            "Victor",
+            "VICTOR Leandro Bagy"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "GK",
+          "clubAtTournament": "Atletico Mineiro",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_bra14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 23,
+          "playerName": "Maicon",
+          "sourceName": "MAICON Douglas Sisenando",
+          "sourceNameAliases": [
+            "Maicon",
+            "MAICON Douglas Sisenando"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "DF",
+          "clubAtTournament": "AS Roma",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_bra14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        }
+      ]
+    },
+    "cameroon-2014": {
+      "status": "verified",
+      "tournament": 2014,
+      "teamNameInDataset": "Cameroon",
+      "teamNameInPrimarySource": "Cameroon",
+      "reviewedAt": "2026-12-19",
+      "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_cmr14.html",
+      "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads",
+      "additionalSources": [],
+      "players": [
+        {
+          "number": 1,
+          "playerName": "Loïc Feudjou",
+          "sourceName": "Loïc Feudjou",
+          "sourceNameAliases": [
+            "Loïc Feudjou"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "GK",
+          "clubAtTournament": "Coton Sport",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_cmr14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 2,
+          "playerName": "Benoît Assou-Ekotto",
+          "sourceName": "Benoit Assou-Ekotto",
+          "sourceNameAliases": [
+            "Benoît Assou-Ekotto",
+            "Benoit Assou-Ekotto"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Queens Park R.",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_cmr14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 3,
+          "playerName": "Nicolas Nkoulou",
+          "sourceName": "Nicolas Nkoulou",
+          "sourceNameAliases": [
+            "Nicolas Nkoulou"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Oly. Marseille",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_cmr14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 4,
+          "playerName": "Cédric Djeugoué",
+          "sourceName": "Cedric Djeugoue",
+          "sourceNameAliases": [
+            "Cédric Djeugoué",
+            "Cedric Djeugoue"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Coton Sport",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_cmr14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 5,
+          "playerName": "Dany Nounkeu",
+          "sourceName": "Dany Nounkeu",
+          "sourceNameAliases": [
+            "Dany Nounkeu"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Besiktas",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_cmr14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 6,
+          "playerName": "Alex Song",
+          "sourceName": "Alex Song",
+          "sourceNameAliases": [
+            "Alex Song",
+            "Alexandre Song"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Barcelona",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_cmr14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 7,
+          "playerName": "Landry N'Guémo",
+          "sourceName": "Landry Nguemo",
+          "sourceNameAliases": [
+            "Landry N'Guémo",
+            "Landry Nguemo"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Bordeaux",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_cmr14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 8,
+          "playerName": "Benjamin Moukandjo",
+          "sourceName": "Benjamin Moukandjo",
+          "sourceNameAliases": [
+            "Benjamin Moukandjo"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Nancy",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_cmr14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 9,
+          "playerName": "Samuel Eto'o",
+          "sourceName": "Samuel Eto'o",
+          "sourceNameAliases": [
+            "Samuel Eto'o",
+            "Samuel Eto'o ( c )"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Chelsea",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_cmr14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 10,
+          "playerName": "Vincent Aboubakar",
+          "sourceName": "Vincent Aboubakar",
+          "sourceNameAliases": [
+            "Vincent Aboubakar"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Lorient",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_cmr14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 11,
+          "playerName": "Jean Makoun",
+          "sourceName": "Jean Makoun",
+          "sourceNameAliases": [
+            "Jean Makoun"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Rennes",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_cmr14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 12,
+          "playerName": "Henri Bedimo",
+          "sourceName": "Henri Bedimo",
+          "sourceNameAliases": [
+            "Henri Bedimo"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Lyon",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_cmr14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 13,
+          "playerName": "Eric Maxim Choupo-Moting",
+          "sourceName": "Eric Maxim Choupo-Moting",
+          "sourceNameAliases": [
+            "Eric Maxim Choupo-Moting",
+            "Eric Choupo-Moting"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "FSV Mainz 05",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_cmr14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 14,
+          "playerName": "Aurélien Chedjou",
+          "sourceName": "Aurelien Chedjou",
+          "sourceNameAliases": [
+            "Aurélien Chedjou",
+            "Aurelien Chedjou"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Galatasaray",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_cmr14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 15,
+          "playerName": "Pierre Webó",
+          "sourceName": "Pierre Webo",
+          "sourceNameAliases": [
+            "Pierre Webó",
+            "Pierre Webo"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Fenerbahce",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_cmr14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 16,
+          "playerName": "Charles Itandje",
+          "sourceName": "Charles Itandje",
+          "sourceNameAliases": [
+            "Charles Itandje"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "GK",
+          "clubAtTournament": "Konyaspor",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_cmr14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 17,
+          "playerName": "Stéphane Mbia",
+          "sourceName": "Stephane Mbia",
+          "sourceNameAliases": [
+            "Stéphane Mbia",
+            "Stephane Mbia"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Sevilla",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_cmr14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 18,
+          "playerName": "Eyong Enoh",
+          "sourceName": "Eyong Enoh",
+          "sourceNameAliases": [
+            "Eyong Enoh"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Antalyaspor",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_cmr14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 19,
+          "playerName": "Fabrice Olinga",
+          "sourceName": "Fabrice Olinga",
+          "sourceNameAliases": [
+            "Fabrice Olinga"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Zulte Waregem",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_cmr14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 20,
+          "playerName": "Edgar Salli",
+          "sourceName": "Edgar Salli",
+          "sourceNameAliases": [
+            "Edgar Salli"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Lens",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_cmr14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 21,
+          "playerName": "Joël Matip",
+          "sourceName": "Joel Matip",
+          "sourceNameAliases": [
+            "Joël Matip",
+            "Joel Matip"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Schalke 04",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_cmr14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 22,
+          "playerName": "Allan Nyom",
+          "sourceName": "Allan Nyom",
+          "sourceNameAliases": [
+            "Allan Nyom"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Granada",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_cmr14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 23,
+          "playerName": "Sammy Ndjock",
+          "sourceName": "Sammy Ndjock",
+          "sourceNameAliases": [
+            "Sammy Ndjock"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "GK",
+          "clubAtTournament": "Fethiyespor",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_cmr14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        }
+      ]
+    },
+    "costa-rica-2014": {
+      "status": "verified",
+      "tournament": 2014,
+      "teamNameInDataset": "Costa Rica",
+      "teamNameInPrimarySource": "Costa Rica",
+      "reviewedAt": "2026-12-19",
+      "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_crc14.html",
+      "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads",
+      "additionalSources": [],
+      "players": [
+        {
+          "number": 1,
+          "playerName": "Keylor Navas",
+          "sourceName": "Keylor Navas",
+          "sourceNameAliases": [
+            "Keylor Navas"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "GK",
+          "clubAtTournament": "Levante",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_crc14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 2,
+          "playerName": "Jhonny Acosta",
+          "sourceName": "Jhonny Acosta",
+          "sourceNameAliases": [
+            "Jhonny Acosta",
+            "Johnny Acosta"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Alajuelense",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_crc14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 3,
+          "playerName": "Giancarlo González",
+          "sourceName": "Giancarlo Gonzalez",
+          "sourceNameAliases": [
+            "Giancarlo González",
+            "Giancarlo Gonzalez"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Columbus Crew",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_crc14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 4,
+          "playerName": "Michael Umaña",
+          "sourceName": "Michael Umaña",
+          "sourceNameAliases": [
+            "Michael Umaña"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Deportivo Saprissa",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_crc14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 5,
+          "playerName": "Celso Borges",
+          "sourceName": "Celso Borges",
+          "sourceNameAliases": [
+            "Celso Borges"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "AIK Stockholm",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_crc14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 6,
+          "playerName": "Óscar Duarte",
+          "sourceName": "Oscar Duarte",
+          "sourceNameAliases": [
+            "Óscar Duarte",
+            "Oscar Duarte"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Club Brügge",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_crc14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 7,
+          "playerName": "Christian Bolaños",
+          "sourceName": "Christian Bolaños",
+          "sourceNameAliases": [
+            "Christian Bolaños"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "FC Copenhagen",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_crc14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 8,
+          "playerName": "David Myrie",
+          "sourceName": "David Myrie",
+          "sourceNameAliases": [
+            "David Myrie",
+            "Dave Myrie"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Herediano",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_crc14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 9,
+          "playerName": "Joel Campbell",
+          "sourceName": "Joel Campbell",
+          "sourceNameAliases": [
+            "Joel Campbell"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Olympiacos",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_crc14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 10,
+          "playerName": "Bryan Ruiz",
+          "sourceName": "Bryan Ruiz",
+          "sourceNameAliases": [
+            "Bryan Ruiz",
+            "Bryan Ruiz ( c )"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "PSV Eindhoven",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_crc14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 11,
+          "playerName": "Michael Barrantes",
+          "sourceName": "Michael Barrantes",
+          "sourceNameAliases": [
+            "Michael Barrantes"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Aalesund FK",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_crc14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 12,
+          "playerName": "Waylon Francis",
+          "sourceName": "Waylon Francis",
+          "sourceNameAliases": [
+            "Waylon Francis"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Columbus Crew",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_crc14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 13,
+          "playerName": "Óscar Granados",
+          "sourceName": "Oscar Granados",
+          "sourceNameAliases": [
+            "Óscar Granados",
+            "Oscar Granados"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Herediano",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_crc14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 14,
+          "playerName": "Randall Brenes",
+          "sourceName": "Randall Brenes",
+          "sourceNameAliases": [
+            "Randall Brenes"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Cartagines",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_crc14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 15,
+          "playerName": "Júnior Díaz",
+          "sourceName": "Junior Diaz",
+          "sourceNameAliases": [
+            "Júnior Díaz",
+            "Junior Diaz"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "FSV Mainz 05",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_crc14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 16,
+          "playerName": "Cristian Gamboa",
+          "sourceName": "Cristian Gamboa",
+          "sourceNameAliases": [
+            "Cristian Gamboa"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Rosenborg BK",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_crc14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 17,
+          "playerName": "Yeltsin Tejeda",
+          "sourceName": "Yeltsin Tejeda",
+          "sourceNameAliases": [
+            "Yeltsin Tejeda"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Deportivo Saprissa",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_crc14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 18,
+          "playerName": "Patrick Pemberton",
+          "sourceName": "Patrick Pemberton",
+          "sourceNameAliases": [
+            "Patrick Pemberton"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "GK",
+          "clubAtTournament": "Alajuelense",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_crc14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 19,
+          "playerName": "Roy Miller",
+          "sourceName": "Roy Miller",
+          "sourceNameAliases": [
+            "Roy Miller"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "N.Y. Red Bulls",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_crc14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 20,
+          "playerName": "Diego Calvo",
+          "sourceName": "Diego Calvo",
+          "sourceNameAliases": [
+            "Diego Calvo"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Vålerenga",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_crc14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 21,
+          "playerName": "Marco Ureña",
+          "sourceName": "Marco Ureña",
+          "sourceNameAliases": [
+            "Marco Ureña",
+            "Marcos Ureña"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Kuban Krasnodar",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_crc14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 22,
+          "playerName": "José Miguel Cubero",
+          "sourceName": "José Miguel Cubero",
+          "sourceNameAliases": [
+            "José Miguel Cubero",
+            "Jose Cubero"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Herediano",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_crc14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 23,
+          "playerName": "Daniel Cambronero",
+          "sourceName": "Daniel Cambronero",
+          "sourceNameAliases": [
+            "Daniel Cambronero"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "GK",
+          "clubAtTournament": "Herediano",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_crc14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        }
+      ]
+    },
+    "switzerland-2014": {
+      "status": "verified",
+      "tournament": 2014,
+      "teamNameInDataset": "Switzerland",
+      "teamNameInPrimarySource": "Switzerland",
+      "reviewedAt": "2026-12-19",
+      "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_swi14.html",
+      "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads",
+      "additionalSources": [],
+      "players": [
+        {
+          "number": 1,
+          "playerName": "Diego Benaglio",
+          "sourceName": "Diego Benaglio",
+          "sourceNameAliases": [
+            "Diego Benaglio"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "GK",
+          "clubAtTournament": "VfL Wolfsburg",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_swi14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 2,
+          "playerName": "Stephan Lichtsteiner",
+          "sourceName": "Stephan Lichtsteiner",
+          "sourceNameAliases": [
+            "Stephan Lichtsteiner"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Juventus",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_swi14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 3,
+          "playerName": "Reto Ziegler",
+          "sourceName": "Reto Ziegler",
+          "sourceNameAliases": [
+            "Reto Ziegler"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Sassuolo",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_swi14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 4,
+          "playerName": "Philippe Senderos",
+          "sourceName": "Philippe Senderos",
+          "sourceNameAliases": [
+            "Philippe Senderos"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Valencia",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_swi14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 5,
+          "playerName": "Steve von Bergen",
+          "sourceName": "Steve von Bergen",
+          "sourceNameAliases": [
+            "Steve von Bergen"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Young Boys Bern",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_swi14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 6,
+          "playerName": "Michael Lang",
+          "sourceName": "Michael Lang",
+          "sourceNameAliases": [
+            "Michael Lang"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Grasshopper",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_swi14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 7,
+          "playerName": "Tranquillo Barnetta",
+          "sourceName": "Tranquillo Barnetta",
+          "sourceNameAliases": [
+            "Tranquillo Barnetta"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Eintracht Frankfurt",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_swi14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 8,
+          "playerName": "Gökhan Inler",
+          "sourceName": "Gökhan Inler",
+          "sourceNameAliases": [
+            "Gökhan Inler",
+            "Gökhan Inler ( c )"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Napoli",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_swi14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 9,
+          "playerName": "Haris Seferovic",
+          "sourceName": "Haris Seferovic",
+          "sourceNameAliases": [
+            "Haris Seferovic"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Real Sociedad",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_swi14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 10,
+          "playerName": "Granit Xhaka",
+          "sourceName": "Granit Xhaka",
+          "sourceNameAliases": [
+            "Granit Xhaka"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Borussia M'gladbach",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_swi14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 11,
+          "playerName": "Valon Behrami",
+          "sourceName": "Valon Behrami",
+          "sourceNameAliases": [
+            "Valon Behrami"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Napoli",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_swi14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 12,
+          "playerName": "Yann Sommer",
+          "sourceName": "Yann Sommer",
+          "sourceNameAliases": [
+            "Yann Sommer"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "GK",
+          "clubAtTournament": "Basel",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_swi14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 13,
+          "playerName": "Ricardo Rodríguez",
+          "sourceName": "Ricardo Rodriguez",
+          "sourceNameAliases": [
+            "Ricardo Rodríguez",
+            "Ricardo Rodriguez"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "VfL Wolfsburg",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_swi14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 14,
+          "playerName": "Valentin Stocker",
+          "sourceName": "Valentin Stocker",
+          "sourceNameAliases": [
+            "Valentin Stocker"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Basel",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_swi14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 15,
+          "playerName": "Blerim Džemaili",
+          "sourceName": "Blerim Dzemaili",
+          "sourceNameAliases": [
+            "Blerim Džemaili",
+            "Blerim Dzemaili"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Napoli",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_swi14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 16,
+          "playerName": "Gélson Fernandes",
+          "sourceName": "Gelson Fernandes",
+          "sourceNameAliases": [
+            "Gélson Fernandes",
+            "Gelson Fernandes"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "SC Freiburg",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_swi14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 17,
+          "playerName": "Mario Gavranović",
+          "sourceName": "Mario Gavranovic",
+          "sourceNameAliases": [
+            "Mario Gavranović",
+            "Mario Gavranovic"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Zürich",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_swi14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 18,
+          "playerName": "Admir Mehmedi",
+          "sourceName": "Admir Mehmedi",
+          "sourceNameAliases": [
+            "Admir Mehmedi"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "SC Freiburg",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_swi14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 19,
+          "playerName": "Josip Drmić",
+          "sourceName": "Josip Drmic",
+          "sourceNameAliases": [
+            "Josip Drmić",
+            "Josip Drmic"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Nürnberg",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_swi14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 20,
+          "playerName": "Johan Djourou",
+          "sourceName": "Johan Djourou",
+          "sourceNameAliases": [
+            "Johan Djourou"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Hamburger SV",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_swi14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 21,
+          "playerName": "Roman Bürki",
+          "sourceName": "Roman Bürki",
+          "sourceNameAliases": [
+            "Roman Bürki"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "GK",
+          "clubAtTournament": "Grasshopper",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_swi14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 22,
+          "playerName": "Fabian Schär",
+          "sourceName": "Fabian Schär",
+          "sourceNameAliases": [
+            "Fabian Schär"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Basel",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_swi14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 23,
+          "playerName": "Xherdan Shaqiri",
+          "sourceName": "Xherdan Shaqiri",
+          "sourceNameAliases": [
+            "Xherdan Shaqiri"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Bayern Munich",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2014/squad_swi14.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup_squads"
+        }
+      ]
+    },
+    "australia-2018": {
+      "status": "verified",
+      "tournament": 2018,
+      "teamNameInDataset": "Australia",
+      "teamNameInPrimarySource": "Australia",
+      "reviewedAt": "2026-12-19",
+      "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_aus18.html",
+      "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads",
+      "additionalSources": [],
+      "players": [
+        {
+          "number": 1,
+          "playerName": "Mathew Ryan",
+          "sourceName": "Mathew Ryan",
+          "sourceNameAliases": [
+            "Mathew Ryan"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "GK",
+          "clubAtTournament": "Brighton HA",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_aus18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 2,
+          "playerName": "Miloš Degenek",
+          "sourceName": "Milos Degenek",
+          "sourceNameAliases": [
+            "Miloš Degenek",
+            "Milos Degenek"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Yokohama F-Marinos",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_aus18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 3,
+          "playerName": "James Meredith",
+          "sourceName": "James Meredith",
+          "sourceNameAliases": [
+            "James Meredith"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Millwall",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_aus18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 4,
+          "playerName": "Tim Cahill",
+          "sourceName": "Tim Cahill",
+          "sourceNameAliases": [
+            "Tim Cahill"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Millwall",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_aus18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 5,
+          "playerName": "Mark Milligan",
+          "sourceName": "Mark Milligan",
+          "sourceNameAliases": [
+            "Mark Milligan"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Al-Ahli",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_aus18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 6,
+          "playerName": "Matthew Jurman",
+          "sourceName": "Matthew Jurman",
+          "sourceNameAliases": [
+            "Matthew Jurman"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Suwon Bluewings",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_aus18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 7,
+          "playerName": "Mathew Leckie",
+          "sourceName": "Mathew Leckie",
+          "sourceNameAliases": [
+            "Mathew Leckie"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Hertha BSC Berlin",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_aus18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 8,
+          "playerName": "Massimo Luongo",
+          "sourceName": "Massimo Luongo",
+          "sourceNameAliases": [
+            "Massimo Luongo"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Queens Park Rangers",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_aus18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 9,
+          "playerName": "Tomi Juric",
+          "sourceName": "Tomi Juric",
+          "sourceNameAliases": [
+            "Tomi Juric"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "FC Luzern",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_aus18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 10,
+          "playerName": "Robbie Kruse",
+          "sourceName": "Robbie Kruse",
+          "sourceNameAliases": [
+            "Robbie Kruse"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "VfL Bochum",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_aus18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 11,
+          "playerName": "Andrew Nabbout",
+          "sourceName": "Andrew Nabbout",
+          "sourceNameAliases": [
+            "Andrew Nabbout"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Urawa Reds",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_aus18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 12,
+          "playerName": "Brad Jones",
+          "sourceName": "Brad Jones",
+          "sourceNameAliases": [
+            "Brad Jones"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "GK",
+          "clubAtTournament": "Feyenoord",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_aus18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 13,
+          "playerName": "Aaron Mooy",
+          "sourceName": "Aaron Mooy",
+          "sourceNameAliases": [
+            "Aaron Mooy"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Huddersfield Town",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_aus18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 14,
+          "playerName": "Jamie Maclaren",
+          "sourceName": "Jamie MacLaren",
+          "sourceNameAliases": [
+            "Jamie Maclaren",
+            "Jamie MacLaren"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Hibernian",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_aus18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 15,
+          "playerName": "Mile Jedinak",
+          "sourceName": "Mile Jedinak",
+          "sourceNameAliases": [
+            "Mile Jedinak",
+            "Mile Jedinak ( captain )"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Aston Villa",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_aus18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 16,
+          "playerName": "Aziz Behich",
+          "sourceName": "Aziz Behich",
+          "sourceNameAliases": [
+            "Aziz Behich"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Bursaspor",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_aus18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 17,
+          "playerName": "Daniel Arzani",
+          "sourceName": "Daniel Arzani",
+          "sourceNameAliases": [
+            "Daniel Arzani"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Melbourne City",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_aus18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 18,
+          "playerName": "Danny Vukovic",
+          "sourceName": "Danny Vukovic",
+          "sourceNameAliases": [
+            "Danny Vukovic"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "GK",
+          "clubAtTournament": "Racing Genk",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_aus18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 19,
+          "playerName": "Josh Risdon",
+          "sourceName": "Josh Risdon",
+          "sourceNameAliases": [
+            "Josh Risdon",
+            "Joshua Risdon"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Western Sydney Wanderers",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_aus18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 20,
+          "playerName": "Trent Sainsbury",
+          "sourceName": "Trent Sainsbury",
+          "sourceNameAliases": [
+            "Trent Sainsbury"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Grasshoppers",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_aus18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 21,
+          "playerName": "Dimitri Petratos",
+          "sourceName": "Dimitri Petratos",
+          "sourceNameAliases": [
+            "Dimitri Petratos",
+            "Dimitrios Petratos"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Newcastle Jets",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_aus18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 22,
+          "playerName": "Jackson Irvine",
+          "sourceName": "Jackson Irvine",
+          "sourceNameAliases": [
+            "Jackson Irvine"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Hull City",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_aus18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 23,
+          "playerName": "Tom Rogic",
+          "sourceName": "Tom Rogic",
+          "sourceNameAliases": [
+            "Tom Rogic"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Glasgow Celtic",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_aus18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        }
+      ]
+    },
+    "brazil-2018": {
+      "status": "verified",
+      "tournament": 2018,
+      "teamNameInDataset": "Brazil",
+      "teamNameInPrimarySource": "Brazil",
+      "reviewedAt": "2026-12-19",
+      "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_bra18.html",
+      "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads",
+      "additionalSources": [],
+      "players": [
+        {
+          "number": 1,
+          "playerName": "Alisson",
+          "sourceName": "ALISSON Becker",
+          "sourceNameAliases": [
+            "Alisson",
+            "Alisson Becker",
+            "ALISSON Becker"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "GK",
+          "clubAtTournament": "AS Roma",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_bra18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 2,
+          "playerName": "Thiago Silva",
+          "sourceName": "THIAGO Emiliano da SILVA",
+          "sourceNameAliases": [
+            "Thiago Silva",
+            "Thiago Silva ( captain )",
+            "THIAGO Emiliano da SILVA"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "DF",
+          "clubAtTournament": "Paris St Germain",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_bra18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 3,
+          "playerName": "Miranda",
+          "sourceName": "MIRANDA de Souza Filho",
+          "sourceNameAliases": [
+            "Miranda",
+            "MIRANDA de Souza Filho"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "DF",
+          "clubAtTournament": "Internazionale",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_bra18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 4,
+          "playerName": "Pedro Geromel",
+          "sourceName": "PEDRO GEROMEL",
+          "sourceNameAliases": [
+            "Pedro Geromel",
+            "PEDRO GEROMEL"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Gremio",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_bra18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 5,
+          "playerName": "Casemiro",
+          "sourceName": "Carlos CASEMIRO",
+          "sourceNameAliases": [
+            "Casemiro",
+            "Carlos CASEMIRO"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "MF",
+          "clubAtTournament": "Real Madrid",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_bra18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 6,
+          "playerName": "Filipe Luís",
+          "sourceName": "FILIPE LUIS Kasmirski",
+          "sourceNameAliases": [
+            "Filipe Luís",
+            "FILIPE LUIS Kasmirski"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "DF",
+          "clubAtTournament": "Atletico Madrid",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_bra18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 7,
+          "playerName": "Douglas Costa",
+          "sourceName": "DOUGLAS COSTA de Souza",
+          "sourceNameAliases": [
+            "Douglas Costa",
+            "DOUGLAS COSTA de Souza"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "FW",
+          "clubAtTournament": "Juventus",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_bra18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 8,
+          "playerName": "Renato Augusto",
+          "sourceName": "RENATO AUGUSTO",
+          "sourceNameAliases": [
+            "Renato Augusto",
+            "RENATO AUGUSTO"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Beijing Guoan",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_bra18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 9,
+          "playerName": "Gabriel Jesus",
+          "sourceName": "GABRIEL JESUS",
+          "sourceNameAliases": [
+            "Gabriel Jesus",
+            "GABRIEL JESUS"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Manchester City",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_bra18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 10,
+          "playerName": "Neymar",
+          "sourceName": "NEYMAR da Silva Santos",
+          "sourceNameAliases": [
+            "Neymar",
+            "NEYMAR da Silva Santos"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "FW",
+          "clubAtTournament": "Paris St Germain",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_bra18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 11,
+          "playerName": "Philippe Coutinho",
+          "sourceName": "PHILIPPE COUTINHO Correia",
+          "sourceNameAliases": [
+            "Philippe Coutinho",
+            "PHILIPPE COUTINHO Correia"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "MF",
+          "clubAtTournament": "Barcelona",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_bra18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 12,
+          "playerName": "Marcelo",
+          "sourceName": "MARCELO Vieira da Silva",
+          "sourceNameAliases": [
+            "Marcelo",
+            "MARCELO Vieira da Silva"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "DF",
+          "clubAtTournament": "Real Madrid",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_bra18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 13,
+          "playerName": "Marquinhos",
+          "sourceName": "MARQUINHOS Aoas Correa",
+          "sourceNameAliases": [
+            "Marquinhos",
+            "MARQUINHOS Aoas Correa"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "DF",
+          "clubAtTournament": "Paris St Germain",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_bra18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 14,
+          "playerName": "Danilo",
+          "sourceName": "DANILO Da Silva",
+          "sourceNameAliases": [
+            "Danilo",
+            "DANILO Da Silva"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "DF",
+          "clubAtTournament": "Manchester City",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_bra18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 15,
+          "playerName": "Paulinho",
+          "sourceName": "Jose PAULINHO Bezerra",
+          "sourceNameAliases": [
+            "Paulinho",
+            "Jose PAULINHO Bezerra"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "MF",
+          "clubAtTournament": "Barcelona",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_bra18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 16,
+          "playerName": "Cássio",
+          "sourceName": "CASSIO Ramos",
+          "sourceNameAliases": [
+            "Cássio",
+            "CASSIO Ramos"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "GK",
+          "clubAtTournament": "Corinthians",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_bra18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 17,
+          "playerName": "Fernandinho",
+          "sourceName": "FERNANDINHO Luiz Roza",
+          "sourceNameAliases": [
+            "Fernandinho",
+            "FERNANDINHO Luiz Roza"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "MF",
+          "clubAtTournament": "Manchester City",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_bra18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 18,
+          "playerName": "Fred",
+          "sourceName": "FRED de Paula Santos",
+          "sourceNameAliases": [
+            "Fred",
+            "FRED de Paula Santos"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "MF",
+          "clubAtTournament": "Shakhtar Donetsk",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_bra18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 19,
+          "playerName": "Willian",
+          "sourceName": "WILLIAN Borges da Silva",
+          "sourceNameAliases": [
+            "Willian",
+            "WILLIAN Borges da Silva"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "MF",
+          "clubAtTournament": "Chelsea",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_bra18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 20,
+          "playerName": "Roberto Firmino",
+          "sourceName": "ROBERTO FIRMINO Barbosa",
+          "sourceNameAliases": [
+            "Roberto Firmino",
+            "ROBERTO FIRMINO Barbosa"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "FW",
+          "clubAtTournament": "Liverpool",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_bra18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 21,
+          "playerName": "Taison",
+          "sourceName": "TAISON Barcellos Freda",
+          "sourceNameAliases": [
+            "Taison",
+            "TAISON Barcellos Freda"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "FW",
+          "clubAtTournament": "Shakhtar Donetsk",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_bra18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 22,
+          "playerName": "Fagner",
+          "sourceName": "FAGNER Conserva Lemos",
+          "sourceNameAliases": [
+            "Fagner",
+            "FAGNER Conserva Lemos"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "DF",
+          "clubAtTournament": "Corinthians",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_bra18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 23,
+          "playerName": "Ederson",
+          "sourceName": "EDERSON Santana de Moraes",
+          "sourceNameAliases": [
+            "Ederson",
+            "EDERSON Santana de Moraes"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "GK",
+          "clubAtTournament": "Manchester City",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_bra18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        }
+      ]
+    },
+    "colombia-2018": {
+      "status": "verified",
+      "tournament": 2018,
+      "teamNameInDataset": "Colombia",
+      "teamNameInPrimarySource": "Colombia",
+      "reviewedAt": "2026-12-19",
+      "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_col18.html",
+      "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads",
+      "additionalSources": [],
+      "players": [
+        {
+          "number": 1,
+          "playerName": "David Ospina",
+          "sourceName": "David Ospina",
+          "sourceNameAliases": [
+            "David Ospina"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "GK",
+          "clubAtTournament": "Arsenal",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_col18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 2,
+          "playerName": "Cristián Zapata",
+          "sourceName": "Cristian Zapata",
+          "sourceNameAliases": [
+            "Cristián Zapata",
+            "Cristian Zapata"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "AC Milan",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_col18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 3,
+          "playerName": "Óscar Murillo",
+          "sourceName": "Oscar Murillo",
+          "sourceNameAliases": [
+            "Óscar Murillo",
+            "Oscar Murillo"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "CF Pachuca",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_col18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 4,
+          "playerName": "Santiago Arias",
+          "sourceName": "Santiago Arias",
+          "sourceNameAliases": [
+            "Santiago Arias"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "PSV Eindhoven",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_col18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 5,
+          "playerName": "Wilmar Barrios",
+          "sourceName": "Wilmar Barrios",
+          "sourceNameAliases": [
+            "Wilmar Barrios"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Boca Juniors",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_col18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 6,
+          "playerName": "Carlos Sánchez",
+          "sourceName": "Carlos Sanchez",
+          "sourceNameAliases": [
+            "Carlos Sánchez",
+            "Carlos Sanchez"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Espanyol",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_col18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 7,
+          "playerName": "Carlos Bacca",
+          "sourceName": "Carlos Bacca",
+          "sourceNameAliases": [
+            "Carlos Bacca"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Villarreal",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_col18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 8,
+          "playerName": "Abel Aguilar",
+          "sourceName": "Abel Aguilar",
+          "sourceNameAliases": [
+            "Abel Aguilar"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Deportivo Cali",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_col18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 9,
+          "playerName": "Radamel Falcao",
+          "sourceName": "Radamel Falcao",
+          "sourceNameAliases": [
+            "Radamel Falcao",
+            "Radamel Falcao ( captain )"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "AS Monaco",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_col18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 10,
+          "playerName": "James Rodríguez",
+          "sourceName": "James Rodriguez",
+          "sourceNameAliases": [
+            "James Rodríguez",
+            "James Rodriguez"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Bayern Munich",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_col18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 11,
+          "playerName": "Juan Cuadrado",
+          "sourceName": "Juan Cuadrado",
+          "sourceNameAliases": [
+            "Juan Cuadrado"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Juventus",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_col18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 12,
+          "playerName": "Camilo Vargas",
+          "sourceName": "Camilo Vargas",
+          "sourceNameAliases": [
+            "Camilo Vargas"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "GK",
+          "clubAtTournament": "Deportivo Cali",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_col18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 13,
+          "playerName": "Yerry Mina",
+          "sourceName": "Yerry Mina",
+          "sourceNameAliases": [
+            "Yerry Mina"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Barcelona",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_col18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 14,
+          "playerName": "Luis Muriel",
+          "sourceName": "Luis Muriel",
+          "sourceNameAliases": [
+            "Luis Muriel"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Sevilla",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_col18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 15,
+          "playerName": "Mateus Uribe",
+          "sourceName": "Mateus Uribe",
+          "sourceNameAliases": [
+            "Mateus Uribe"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Club America",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_col18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 16,
+          "playerName": "Jefferson Lerma",
+          "sourceName": "Jefferson Lerma",
+          "sourceNameAliases": [
+            "Jefferson Lerma"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Levante",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_col18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 17,
+          "playerName": "Johan Mojica",
+          "sourceName": "Johan Mojica",
+          "sourceNameAliases": [
+            "Johan Mojica"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Girona",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_col18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 18,
+          "playerName": "Farid Díaz",
+          "sourceName": "Farid Diaz",
+          "sourceNameAliases": [
+            "Farid Díaz",
+            "Farid Diaz"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Olimpia",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_col18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 19,
+          "playerName": "Miguel Borja",
+          "sourceName": "Miguel Borja",
+          "sourceNameAliases": [
+            "Miguel Borja"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Palmeiras",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_col18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 20,
+          "playerName": "Juan Fernando Quintero",
+          "sourceName": "Juan Fernando Quintero",
+          "sourceNameAliases": [
+            "Juan Fernando Quintero",
+            "Juan Quintero"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "River Plate",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_col18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 21,
+          "playerName": "José Izquierdo",
+          "sourceName": "Jose Izquierdo",
+          "sourceNameAliases": [
+            "José Izquierdo",
+            "Jose Izquierdo"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Brighton HA",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_col18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 22,
+          "playerName": "José Fernando Cuadrado",
+          "sourceName": "José Fernando Cuadrado",
+          "sourceNameAliases": [
+            "José Fernando Cuadrado",
+            "Jose Cuadrado"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "GK",
+          "clubAtTournament": "Once Caldas",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_col18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 23,
+          "playerName": "Davinson Sánchez",
+          "sourceName": "Davinson Sanchez",
+          "sourceNameAliases": [
+            "Davinson Sánchez",
+            "Davinson Sanchez"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Tottenham Hotspur",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_col18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        }
+      ]
+    },
+    "costa-rica-2018": {
+      "status": "verified",
+      "tournament": 2018,
+      "teamNameInDataset": "Costa Rica",
+      "teamNameInPrimarySource": "Costa Rica",
+      "reviewedAt": "2026-12-19",
+      "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_crc18.html",
+      "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads",
+      "additionalSources": [],
+      "players": [
+        {
+          "number": 1,
+          "playerName": "Keylor Navas",
+          "sourceName": "Keylor Navas",
+          "sourceNameAliases": [
+            "Keylor Navas"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "GK",
+          "clubAtTournament": "Real Madrid",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_crc18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 2,
+          "playerName": "Jhonny Acosta",
+          "sourceName": "Jhonny Acosta",
+          "sourceNameAliases": [
+            "Jhonny Acosta",
+            "Johnny Acosta"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Rionegro Aguilas",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_crc18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 3,
+          "playerName": "Giancarlo González",
+          "sourceName": "Giancarlo Gonzalez",
+          "sourceNameAliases": [
+            "Giancarlo González",
+            "Giancarlo Gonzalez"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Bologna",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_crc18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 4,
+          "playerName": "Ian Smith",
+          "sourceName": "Ian Smith",
+          "sourceNameAliases": [
+            "Ian Smith"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "IFK Norrköping",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_crc18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 5,
+          "playerName": "Celso Borges",
+          "sourceName": "Celso Borges",
+          "sourceNameAliases": [
+            "Celso Borges"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Deportivo La Coruña",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_crc18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 6,
+          "playerName": "Óscar Duarte",
+          "sourceName": "Oscar Duarte",
+          "sourceNameAliases": [
+            "Óscar Duarte",
+            "Oscar Duarte"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Espanyol",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_crc18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 7,
+          "playerName": "Christian Bolaños",
+          "sourceName": "Christian Bolaños",
+          "sourceNameAliases": [
+            "Christian Bolaños"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Deportivo Saprissa",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_crc18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 8,
+          "playerName": "Bryan Oviedo",
+          "sourceName": "Bryan Oviedo",
+          "sourceNameAliases": [
+            "Bryan Oviedo"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Sunderland",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_crc18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 9,
+          "playerName": "Daniel Colindres",
+          "sourceName": "Daniel Colindres",
+          "sourceNameAliases": [
+            "Daniel Colindres"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Deportivo Saprissa",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_crc18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 10,
+          "playerName": "Bryan Ruiz",
+          "sourceName": "Bryan Ruiz",
+          "sourceNameAliases": [
+            "Bryan Ruiz",
+            "Bryan Ruiz ( captain )"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Sporting Lisbon",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_crc18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 11,
+          "playerName": "Johan Venegas",
+          "sourceName": "Johan Venegas",
+          "sourceNameAliases": [
+            "Johan Venegas"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Deportivo Saprissa",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_crc18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 12,
+          "playerName": "Joel Campbell",
+          "sourceName": "Joel Campbell",
+          "sourceNameAliases": [
+            "Joel Campbell"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Real Betis",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_crc18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 13,
+          "playerName": "Rodney Wallace",
+          "sourceName": "Rodney Wallace",
+          "sourceNameAliases": [
+            "Rodney Wallace"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "New York City",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_crc18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 14,
+          "playerName": "Randall Azofeifa",
+          "sourceName": "Randall Azofeifa",
+          "sourceNameAliases": [
+            "Randall Azofeifa"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Herediano",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_crc18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 15,
+          "playerName": "Francisco Calvo",
+          "sourceName": "Francisco Calvo",
+          "sourceNameAliases": [
+            "Francisco Calvo"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Minnesota United",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_crc18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 16,
+          "playerName": "Cristian Gamboa",
+          "sourceName": "Cristian Gamboa",
+          "sourceNameAliases": [
+            "Cristian Gamboa"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Glasgow Celtic",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_crc18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 17,
+          "playerName": "Yeltsin Tejeda",
+          "sourceName": "Yeltsin Tejeda",
+          "sourceNameAliases": [
+            "Yeltsin Tejeda"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Lausanne",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_crc18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 18,
+          "playerName": "Patrick Pemberton",
+          "sourceName": "Patrick Pemberton",
+          "sourceNameAliases": [
+            "Patrick Pemberton"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "GK",
+          "clubAtTournament": "Alajuelense",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_crc18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 19,
+          "playerName": "Kendall Waston",
+          "sourceName": "Kendall Waston",
+          "sourceNameAliases": [
+            "Kendall Waston"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Vancouver Whitecaps",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_crc18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 20,
+          "playerName": "David Guzmán",
+          "sourceName": "David Guzman",
+          "sourceNameAliases": [
+            "David Guzmán",
+            "David Guzman"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Portland Timbers",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_crc18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 21,
+          "playerName": "Marco Ureña",
+          "sourceName": "Marco Ureña",
+          "sourceNameAliases": [
+            "Marco Ureña",
+            "Marcos Ureña"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Los Angeles FC",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_crc18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 22,
+          "playerName": "Kenner Gutiérrez",
+          "sourceName": "Kenner Gutierrez",
+          "sourceNameAliases": [
+            "Kenner Gutiérrez",
+            "Kenner Gutierrez"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Alajuelense",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_crc18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 23,
+          "playerName": "Leonel Moreira",
+          "sourceName": "Leonel Moreira",
+          "sourceNameAliases": [
+            "Leonel Moreira"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "GK",
+          "clubAtTournament": "Herediano",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_crc18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        }
+      ]
+    },
+    "denmark-2018": {
+      "status": "verified",
+      "tournament": 2018,
+      "teamNameInDataset": "Denmark",
+      "teamNameInPrimarySource": "Denmark",
+      "reviewedAt": "2026-12-19",
+      "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_den18.html",
+      "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads",
+      "additionalSources": [],
+      "players": [
+        {
+          "number": 1,
+          "playerName": "Kasper Schmeichel",
+          "sourceName": "Kasper Schmeichel",
+          "sourceNameAliases": [
+            "Kasper Schmeichel"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "GK",
+          "clubAtTournament": "Leicester City",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_den18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 2,
+          "playerName": "Michael Krohn-Dehli",
+          "sourceName": "Michael Krohn-Dehli",
+          "sourceNameAliases": [
+            "Michael Krohn-Dehli"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Deportivo La Coruña",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_den18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 3,
+          "playerName": "Jannik Vestergaard",
+          "sourceName": "Jannik Vestergaard",
+          "sourceNameAliases": [
+            "Jannik Vestergaard"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Bor. Mönchengladbach",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_den18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 4,
+          "playerName": "Simon Kjær",
+          "sourceName": "Simon Kjær",
+          "sourceNameAliases": [
+            "Simon Kjær",
+            "Simon Kjær ( captain )"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Sevilla",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_den18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 5,
+          "playerName": "Jonas Knudsen",
+          "sourceName": "Jonas Knudsen",
+          "sourceNameAliases": [
+            "Jonas Knudsen"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Ipswich Town",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_den18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 6,
+          "playerName": "Andreas Christensen",
+          "sourceName": "Andreas Christensen",
+          "sourceNameAliases": [
+            "Andreas Christensen"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Chelsea",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_den18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 7,
+          "playerName": "William Kvist",
+          "sourceName": "William Kvist",
+          "sourceNameAliases": [
+            "William Kvist"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "FC Copenhagen",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_den18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 8,
+          "playerName": "Thomas Delaney",
+          "sourceName": "Thomas Delaney",
+          "sourceNameAliases": [
+            "Thomas Delaney"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Werder Bremen",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_den18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 9,
+          "playerName": "Nicolai Jørgensen",
+          "sourceName": "Nicolai Jørgensen",
+          "sourceNameAliases": [
+            "Nicolai Jørgensen"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Feyenoord",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_den18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 10,
+          "playerName": "Christian Eriksen",
+          "sourceName": "Christian Eriksen",
+          "sourceNameAliases": [
+            "Christian Eriksen"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Tottenham Hotspur",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_den18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 11,
+          "playerName": "Martin Braithwaite",
+          "sourceName": "Martin Braithwaite",
+          "sourceNameAliases": [
+            "Martin Braithwaite"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Girondins Bordeaux",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_den18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 12,
+          "playerName": "Kasper Dolberg",
+          "sourceName": "Kasper Dolberg",
+          "sourceNameAliases": [
+            "Kasper Dolberg"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Ajax",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_den18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 13,
+          "playerName": "Mathias Jørgensen",
+          "sourceName": "Mathias Jørgensen",
+          "sourceNameAliases": [
+            "Mathias Jørgensen"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Huddersfield Town",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_den18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 14,
+          "playerName": "Henrik Dalsgaard",
+          "sourceName": "Henrik Dalsgaard",
+          "sourceNameAliases": [
+            "Henrik Dalsgaard"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Brentford",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_den18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 15,
+          "playerName": "Viktor Fischer",
+          "sourceName": "Viktor Fischer",
+          "sourceNameAliases": [
+            "Viktor Fischer"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "FC Copenhagen",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_den18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 16,
+          "playerName": "Jonas Lössl",
+          "sourceName": "Jonas Lossl",
+          "sourceNameAliases": [
+            "Jonas Lössl",
+            "Jonas Lossl"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "GK",
+          "clubAtTournament": "Huddersfield Town",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_den18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 17,
+          "playerName": "Jens Stryger Larsen",
+          "sourceName": "Jens Stryger Larsen",
+          "sourceNameAliases": [
+            "Jens Stryger Larsen"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Udinese",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_den18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 18,
+          "playerName": "Lukas Lerager",
+          "sourceName": "Lukas Lerager",
+          "sourceNameAliases": [
+            "Lukas Lerager"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Girondins Bordeaux",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_den18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 19,
+          "playerName": "Lasse Schöne",
+          "sourceName": "Lasse Schöne",
+          "sourceNameAliases": [
+            "Lasse Schöne"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Ajax",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_den18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 20,
+          "playerName": "Yussuf Poulsen",
+          "sourceName": "Yussuf Yurary Poulsen",
+          "sourceNameAliases": [
+            "Yussuf Poulsen",
+            "Yussuf Yurary Poulsen"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "corrected",
+          "position": "FW",
+          "clubAtTournament": "RB Leipzig",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_den18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 21,
+          "playerName": "Andreas Cornelius",
+          "sourceName": "Andreas Cornelius",
+          "sourceNameAliases": [
+            "Andreas Cornelius"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Atalanta Bergamo",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_den18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 22,
+          "playerName": "Frederik Rønnow",
+          "sourceName": "Frederik Rønnow",
+          "sourceNameAliases": [
+            "Frederik Rønnow"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "GK",
+          "clubAtTournament": "Brøndby",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_den18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 23,
+          "playerName": "Pione Sisto",
+          "sourceName": "Pione Sisto",
+          "sourceNameAliases": [
+            "Pione Sisto"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Celta Vigo",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_den18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        }
+      ]
+    },
+    "peru-2018": {
+      "status": "verified",
+      "tournament": 2018,
+      "teamNameInDataset": "Peru",
+      "teamNameInPrimarySource": "Peru",
+      "reviewedAt": "2026-12-19",
+      "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_per18.html",
+      "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads",
+      "additionalSources": [],
+      "players": [
+        {
+          "number": 1,
+          "playerName": "Pedro Gallese",
+          "sourceName": "Pedro Gallese",
+          "sourceNameAliases": [
+            "Pedro Gallese"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "GK",
+          "clubAtTournament": "Veracruz",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_per18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 2,
+          "playerName": "Alberto Rodríguez",
+          "sourceName": "Alberto Rodriguez",
+          "sourceNameAliases": [
+            "Alberto Rodríguez",
+            "Alberto Rodriguez"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Atletico Junior",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_per18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 3,
+          "playerName": "Aldo Corzo",
+          "sourceName": "Aldo Corzo",
+          "sourceNameAliases": [
+            "Aldo Corzo"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Universitario",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_per18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 4,
+          "playerName": "Anderson Santamaría",
+          "sourceName": "Anderson Santamaria",
+          "sourceNameAliases": [
+            "Anderson Santamaría",
+            "Anderson Santamaria"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Puebla FC",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_per18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 5,
+          "playerName": "Miguel Araujo",
+          "sourceName": "Miguel Araujo",
+          "sourceNameAliases": [
+            "Miguel Araujo"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Alianza Lima",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_per18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 6,
+          "playerName": "Miguel Trauco",
+          "sourceName": "Miguel Trauco",
+          "sourceNameAliases": [
+            "Miguel Trauco"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Flamengo",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_per18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 7,
+          "playerName": "Paolo Hurtado",
+          "sourceName": "Paolo Hurtado",
+          "sourceNameAliases": [
+            "Paolo Hurtado"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Guimaraes",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_per18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 8,
+          "playerName": "Christian Cueva",
+          "sourceName": "Christian Cueva",
+          "sourceNameAliases": [
+            "Christian Cueva"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Sao Paulo",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_per18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 9,
+          "playerName": "Paolo Guerrero",
+          "sourceName": "Paolo Guerrero",
+          "sourceNameAliases": [
+            "Paolo Guerrero",
+            "Paolo Guerrero ( captain )"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Flamengo",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_per18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 10,
+          "playerName": "Jefferson Farfán",
+          "sourceName": "Jefferson Farfan",
+          "sourceNameAliases": [
+            "Jefferson Farfán",
+            "Jefferson Farfan"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Lokomotiv Moscow",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_per18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 11,
+          "playerName": "Raúl Ruidíaz",
+          "sourceName": "Raul Ruidiaz",
+          "sourceNameAliases": [
+            "Raúl Ruidíaz",
+            "Raul Ruidiaz"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Monarcas Morella",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_per18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 12,
+          "playerName": "Carlos Cáceda",
+          "sourceName": "Carlos Caceda",
+          "sourceNameAliases": [
+            "Carlos Cáceda",
+            "Carlos Caceda"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "GK",
+          "clubAtTournament": "Deportivo Municipal",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_per18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 13,
+          "playerName": "Renato Tapia",
+          "sourceName": "Renato Tapia",
+          "sourceNameAliases": [
+            "Renato Tapia"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Feyenoord",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_per18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 14,
+          "playerName": "Andy Polo",
+          "sourceName": "Andy Polo",
+          "sourceNameAliases": [
+            "Andy Polo"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Portland Timbers",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_per18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 15,
+          "playerName": "Christian Ramos",
+          "sourceName": "Christian Ramos",
+          "sourceNameAliases": [
+            "Christian Ramos"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Veracruz",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_per18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 16,
+          "playerName": "Wilder Cartagena",
+          "sourceName": "Wilder Cartagena",
+          "sourceNameAliases": [
+            "Wilder Cartagena"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Veracruz",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_per18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 17,
+          "playerName": "Luis Advíncula",
+          "sourceName": "Luis Advincula",
+          "sourceNameAliases": [
+            "Luis Advíncula",
+            "Luis Advincula"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Lobos BUAP",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_per18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 18,
+          "playerName": "André Carrillo",
+          "sourceName": "Andre Carrillo",
+          "sourceNameAliases": [
+            "André Carrillo",
+            "Andre Carrillo"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Watford",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_per18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 19,
+          "playerName": "Yoshimar Yotún",
+          "sourceName": "Yoshimar Yotun",
+          "sourceNameAliases": [
+            "Yoshimar Yotún",
+            "Yoshimar Yotun"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Orlando City",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_per18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 20,
+          "playerName": "Edison Flores",
+          "sourceName": "Edison Flores",
+          "sourceNameAliases": [
+            "Edison Flores"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Aalborg BK",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_per18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 21,
+          "playerName": "José Carvallo",
+          "sourceName": "Jose Carvallo",
+          "sourceNameAliases": [
+            "José Carvallo",
+            "Jose Carvallo"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "GK",
+          "clubAtTournament": "Universidad Tecnica",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_per18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 22,
+          "playerName": "Nilson Loyola",
+          "sourceName": "Nilson Loyola",
+          "sourceNameAliases": [
+            "Nilson Loyola"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "FC Melgar",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_per18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 23,
+          "playerName": "Pedro Aquino",
+          "sourceName": "Pedro Aquino",
+          "sourceNameAliases": [
+            "Pedro Aquino"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Lobos BUAP",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_per18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        }
+      ]
+    },
+    "tunisia-2018": {
+      "status": "verified",
+      "tournament": 2018,
+      "teamNameInDataset": "Tunisia",
+      "teamNameInPrimarySource": "Tunisia",
+      "reviewedAt": "2026-12-19",
+      "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_tun18.html",
+      "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads",
+      "additionalSources": [],
+      "players": [
+        {
+          "number": 1,
+          "playerName": "Farouk Ben Mustapha",
+          "sourceName": "Farouk Ben Mustapha",
+          "sourceNameAliases": [
+            "Farouk Ben Mustapha"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "GK",
+          "clubAtTournament": "Al-Shabab",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_tun18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 2,
+          "playerName": "Syam Ben Youssef",
+          "sourceName": "Syam Ben Youssef",
+          "sourceNameAliases": [
+            "Syam Ben Youssef"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Kasimpasa",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_tun18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 3,
+          "playerName": "Yohan Benalouane",
+          "sourceName": "Yohan Ben Alouane",
+          "sourceNameAliases": [
+            "Yohan Benalouane",
+            "Yohan Ben Alouane"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Leicester City",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_tun18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 4,
+          "playerName": "Yassine Meriah",
+          "sourceName": "Yassine Meriah",
+          "sourceNameAliases": [
+            "Yassine Meriah"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "CS Sfaxien",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_tun18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 5,
+          "playerName": "Oussama Haddadi",
+          "sourceName": "Oussama Haddadi",
+          "sourceNameAliases": [
+            "Oussama Haddadi"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Dijon",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_tun18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 6,
+          "playerName": "Rami Bedoui",
+          "sourceName": "Rami Bedoui",
+          "sourceNameAliases": [
+            "Rami Bedoui"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Etoile du Sahel",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_tun18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 7,
+          "playerName": "Saîf-Eddine Khaoui",
+          "sourceName": "Saifeddine Khaoui",
+          "sourceNameAliases": [
+            "Saîf-Eddine Khaoui",
+            "Saifeddine Khaoui"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Troyes",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_tun18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 8,
+          "playerName": "Fakhreddine Ben Youssef",
+          "sourceName": "Fakhreddine Ben Youssef",
+          "sourceNameAliases": [
+            "Fakhreddine Ben Youssef"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Al-Ettifaq",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_tun18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 9,
+          "playerName": "Anice Badri",
+          "sourceName": "Anice Badri",
+          "sourceNameAliases": [
+            "Anice Badri"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Esperance",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_tun18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 10,
+          "playerName": "Wahbi Khazri",
+          "sourceName": "Wahbi Khazri",
+          "sourceNameAliases": [
+            "Wahbi Khazri"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Rennes",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_tun18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 11,
+          "playerName": "Dylan Bronn",
+          "sourceName": "Dylan Bronn",
+          "sourceNameAliases": [
+            "Dylan Bronn"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "AA Gent",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_tun18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 12,
+          "playerName": "Ali Maâloul",
+          "sourceName": "Ali Maaloul",
+          "sourceNameAliases": [
+            "Ali Maâloul",
+            "Ali Maaloul"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Al-Ahly Cairo",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_tun18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 13,
+          "playerName": "Ferjani Sassi",
+          "sourceName": "Ferjani Sassi",
+          "sourceNameAliases": [
+            "Ferjani Sassi"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Al-Nasr",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_tun18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 14,
+          "playerName": "Mohamed Amine Ben Amor",
+          "sourceName": "Mohamed Amine Ben Amor",
+          "sourceNameAliases": [
+            "Mohamed Amine Ben Amor",
+            "Mohamed Ben Amor"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Al-Ahli",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_tun18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 15,
+          "playerName": "Ahmed Khalil",
+          "sourceName": "Ahmed Khalil",
+          "sourceNameAliases": [
+            "Ahmed Khalil"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Club Africain",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_tun18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 16,
+          "playerName": "Aymen Mathlouthi",
+          "sourceName": "Aymen Mathlouthi",
+          "sourceNameAliases": [
+            "Aymen Mathlouthi",
+            "Aymen Mathlouthi ( captain )"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "GK",
+          "clubAtTournament": "Al-Batin",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_tun18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 17,
+          "playerName": "Ellyes Skhiri",
+          "sourceName": "Ellyes Skhiri",
+          "sourceNameAliases": [
+            "Ellyes Skhiri"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "MF",
+          "clubAtTournament": "Montpellier",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_tun18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 18,
+          "playerName": "Bassem Srarfi",
+          "sourceName": "Bassem Srarfi",
+          "sourceNameAliases": [
+            "Bassem Srarfi"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "OGC Nice",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_tun18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 19,
+          "playerName": "Saber Khalifa",
+          "sourceName": "Saber Khalifa",
+          "sourceNameAliases": [
+            "Saber Khalifa"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Club Africain",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_tun18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 20,
+          "playerName": "Ghailene Chaalali",
+          "sourceName": "Ghailene Chaalali",
+          "sourceNameAliases": [
+            "Ghailene Chaalali",
+            "Ghaylen Chaaleli"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Esperance",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_tun18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 21,
+          "playerName": "Hamdi Nagguez",
+          "sourceName": "Hamdi Nagguez",
+          "sourceNameAliases": [
+            "Hamdi Nagguez",
+            "Hamdi Naguez"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "DF",
+          "clubAtTournament": "Zamalek",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_tun18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 22,
+          "playerName": "Mouez Hassen",
+          "sourceName": "Mouez Hassen",
+          "sourceNameAliases": [
+            "Mouez Hassen"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "GK",
+          "clubAtTournament": "Chateauroux",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_tun18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        },
+        {
+          "number": 23,
+          "playerName": "Naïm Sliti",
+          "sourceName": "Naim Sliti",
+          "sourceNameAliases": [
+            "Naïm Sliti",
+            "Naim Sliti"
+          ],
+          "sourceNameAliasEvidenceUrl": null,
+          "status": "matched",
+          "position": "FW",
+          "clubAtTournament": "Dijon",
+          "primarySource": "https://www.planetworldcup.com/CUPS/2018/squad_tun18.html",
+          "secondarySource": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup_squads"
+        }
+      ]
     }
   }
 }
