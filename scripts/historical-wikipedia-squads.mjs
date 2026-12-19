@@ -31,7 +31,7 @@ function plainText(value) {
     .replace(/&#x([\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
     .replace(/\s+/g, " ")
     .trim()
-    .replace(/\s*\[\d+\]$/g, "")
+    .replace(/\s*\[\s*\d+\s*\]$/g, "")
     .replace(/\s*\(c\)$/i, "")
     .replace(/\s*\[edit\]$/i, "")
     .trim();
