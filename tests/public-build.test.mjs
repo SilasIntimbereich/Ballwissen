@@ -11,6 +11,7 @@ const allowed=new Set(["Common","Rare","Niche","Legendary","Ball Knowledge"]);
 test("public build contains metadata for all 176 tournament squads",()=>{
  assert.equal(publicData.teams.length,176);
  assert.equal(new Set(publicData.teams.map(team=>team.id)).size,176);
+ assert.deepEqual([...new Set(publicData.teams.map(team=>team.year))].sort((a,b)=>a-b),[2010,2014,2018,2022,2026]);
 });
 
 test("all 176 squads have complete local rosters for unranked offline gameplay",()=>{
