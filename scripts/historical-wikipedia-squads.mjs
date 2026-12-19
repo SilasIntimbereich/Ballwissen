@@ -278,7 +278,13 @@ export function normalizeHistoricalClub(value) {
     guimaraes: "vitoriadeguimaraes",
     monarcasmorella: "morelia",
     aalborg: "aab",
-    universidadtecnica: "utc"
+    universidadtecnica: "utc",
+    vitessearnhem: "vitesse",
+    clubtijuana: "tijuana",
+    paoksalonika: "paok",
+    karabukspor: "kardemirkarabukspor",
+    newcastleutdjets: "newcastlejets",
+    jefunited: "jefunitedichihara"
   };
   return aliases[key] || key;
 }
