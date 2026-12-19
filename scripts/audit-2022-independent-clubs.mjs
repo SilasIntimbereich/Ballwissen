@@ -148,6 +148,7 @@ const manualNameAliases={
  "argentina-2022":{17:["Alejandro Gomez"]},
  "australia-2022":{1:["Mat Ryan"],7:["Matthew Leckie"]},
  "cameroon-2022":{21:["Jean-Charles Castelleto"]},
+ "ecuador-2022":{6:["Willian Pacho"]},
  "ghana-2022":{7:["Abdul Fatawu"]},
  "mexico-2022":{10:["Ernesto Vega"]},
  "morocco-2022":{12:["Munir"],19:["Yousseff En-Nesyri"]},
