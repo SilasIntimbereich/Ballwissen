@@ -97,12 +97,12 @@ function applyTeam(year, teamId, candidatePlayers, sources, evidencePlayers, fif
     const candidateAliasMatches = Boolean(candidateSourceName && matchedNameVariant &&
       namesMatch(matchedNameVariant, candidateSourceName) && isHttpsUrl(candidate.aliasEvidenceUrl));
     const independentSourceName = [planetName, wikiName].find(value => value && namesMatch(player.name, value));
-    const dobVerifiedSourceName = evidence.identityMatchMethod === "date-of-birth-and-shirt-number"
+    const independentlyVerifiedSourceName = evidence.identityMatches === true
       ? planetName || wikiName
       : null;
     const sourceName = candidateNameMatches || candidateAliasMatches
       ? candidateSourceName
-      : independentSourceName || dobVerifiedSourceName;
+      : independentSourceName || independentlyVerifiedSourceName;
     if (!sourceName) {
       report.skippedTeams.push({ year, teamId, teamName: dataTeam.name, reason: "No source display name could be reconciled to the player or a documented alias" });
       return;
