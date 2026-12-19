@@ -80,5 +80,7 @@ jobs:
             artifacts/2022-independent-club-audit.json
             artifacts/historical-secondary-squad-audit.json
             artifacts/verified-historical-club-application.json
+            data/historical-squads.json
+            data/roster-audit.json
           if-no-files-found: warn
           retention-days: 30
