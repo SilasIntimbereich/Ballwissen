@@ -29,6 +29,9 @@ where exists (
     and t.tournament_year not in (2010,2014,2018,2022,2026)
 );
 
+delete from public.daily_excluded_teams
+where tournament_year not in (2010,2014,2018,2022,2026);
+
 delete from public.daily_excluded_squads
 where tournament_year not in (2010,2014,2018,2022,2026);
 
