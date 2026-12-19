@@ -100,7 +100,7 @@ for (const [year, config] of Object.entries(sources)) {
         datasetPlayerCount: players.length, matchedPlayers: 0,
         clubMatches: 0, clubMismatches: [], positionMatches: 0, positionMismatches: [],
         fifaPdfCandidatePlayers: 0, fifaPdfCandidateMatches: 0, fifaPdfCandidateMismatches: [],
-        mismatches: [], playerChecks: [], clubsAssigned: 0
+        mismatches: [], nameVariantMismatches: [], playerChecks: [], clubsAssigned: 0
       };
       const assignments = [];
 
@@ -115,10 +115,21 @@ for (const [year, config] of Object.entries(sources)) {
         }
         const wikiNameMatch = namesMatch(player.name, wiki.name) || namesMatch(wiki.name, player.name);
         const planetNameMatch = namesMatch(player.name, planet.name) || namesMatch(planet.name, player.name);
-        if (!wikiNameMatch || !planetNameMatch) {
-          item.mismatches.push({ number, field: "name", datasetName: player.name,
-            wikipediaName: wiki.name, planetName: planet.name });
+        const dateOfBirthMatches = Boolean(wiki.dob && planet.dob && wiki.dob === planet.dob);
+        const dateOfBirthConflict = Boolean(wiki.dob && planet.dob && wiki.dob !== planet.dob);
+        const identityMatches = !dateOfBirthConflict && ((wikiNameMatch && planetNameMatch) || dateOfBirthMatches);
+        if (!identityMatches) {
+          item.mismatches.push({ number, field: "identity", datasetName: player.name,
+            wikipediaName: wiki.name, planetName: planet.name, wikipediaDob: wiki.dob,
+            planetDob: planet.dob, reason: dateOfBirthConflict ? "Independent sources disagree on date of birth" :
+              "Names do not reconcile and matching dates of birth are unavailable" });
           continue;
+        }
+        const identityMatchMethod = wikiNameMatch && planetNameMatch
+          ? "name-and-shirt-number" : "date-of-birth-and-shirt-number";
+        if (identityMatchMethod === "date-of-birth-and-shirt-number") {
+          item.nameVariantMismatches.push({ number, player: player.name, wikipediaName: wiki.name,
+            planetName: planet.name, verifiedBy: "matching date of birth and shirt number" });
         }
         item.matchedPlayers++;
         const wikiClub = normalizeHistoricalClub(wiki.club);
@@ -144,6 +155,8 @@ for (const [year, config] of Object.entries(sources)) {
         item.playerChecks.push({
           number, playerName: player.name,
           wikipediaName: wiki.name, planetName: planet.name,
+          wikipediaDob: wiki.dob, planetDob: planet.dob,
+          identityMatches: true, identityMatchMethod,
           wikipediaClub: wiki.club, planetClub: planet.club,
           wikipediaPosition: wiki.position, planetPosition, fifaPosition,
           clubMatches, positionMatches
@@ -212,6 +225,7 @@ for (const [year, config] of Object.entries(sources)) {
       fullyCrossCheckedTeams: yearReport.teams.filter(team => team.fullyCrossChecked).length,
       teamsWithCompleteFifaPdfComparison: yearReport.teams.filter(team => team.fifaPdfAgreement === "complete").length,
       matchedPlayers: yearReport.teams.reduce((sum, team) => sum + team.matchedPlayers, 0),
+      nameVariantMismatches: yearReport.teams.reduce((sum, team) => sum + team.nameVariantMismatches.length, 0),
       clubMatches: yearReport.teams.reduce((sum, team) => sum + team.clubMatches, 0),
       clubMismatches: yearReport.teams.reduce((sum, team) => sum + team.clubMismatches.length, 0),
       positionMismatches: yearReport.teams.reduce((sum, team) => sum + team.positionMismatches.length, 0),
