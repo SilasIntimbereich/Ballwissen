@@ -6,7 +6,6 @@ import { namesMatch } from "./historical-player-name-match.mjs";
 import { isCompleteVerifiedRosterLedger } from "./verified-roster-ledger.mjs";
 
 const SOURCES=[
- {year:2006,url:"https://www.fifadata.com/document/fwc/2006/PDF/FWC_2006_SquadLists.pdf",format:"old-dot"},
  {year:2010,url:"https://www.fifadata.com/document/fwc/2010/PDF_BackUp_2010_06_13/FWC_2010_SquadLists.pdf",urls:["https://www.fifadata.com/document/fwc/2010/PDF_BackUp_2010_06_13/FWC_2010_SquadLists.pdf","https://web.archive.org/web/20100616010702id_/http://www.fifa.com/mm/document/tournament/competition/01/22/85/78/fwc_2010_squadlists.pdf"],format:"2010"},
  {year:2014,url:"https://www.fifadata.com/document/fwc/2014/pdf/fwc_2014_squadlists.pdf?cid=facebook_fifaworldcup",urls:["https://www.fifadata.com/document/fwc/2014/pdf/fwc_2014_squadlists.pdf?cid=facebook_fifaworldcup","https://www.fifadata.com/document/FWC/2014/pdf/FWC_2014_SquadLists.pdf","https://resources.fifa.com/mm/document/tournament/competition/02/36/33/44/fwc_2014_squadlists_neutral.pdf", "https://web.archive.org/web/20140625085714id_/http://resources.fifa.com/mm/document/tournament/competition/02/36/33/44/fwc_2014_squadlists_neutral.pdf"],format:"2014"},
  {year:2018,url:"https://www.fifadata.com/document/fwc/2018/pdf/FWC_2018_SQUADLISTS.pdf",urls:["https://www.fifadata.com/document/fwc/2018/pdf/FWC_2018_SQUADLISTS.pdf","https://web.archive.org/web/20190611000407id_/https://tournament.fifadata.com/documents/FWC/2018/pdf/FWC_2018_SQUADLISTS.PDF","https://tournament.fifadata.com/documents/FWC/2018/pdf/FWC_2018_SQUADLISTS.PDF"],format:"2018"},
@@ -62,22 +61,6 @@ const report={generatedAt:new Date().toISOString(),sourceNote:"FIFA final squad-
 const candidateData=structuredClone(historical);
 for(const source of SOURCES){
  const teamsForYear=historical.tournaments[String(source.year)]||[];
- if(source.year===2006&&teamsForYear.length===32&&teamsForYear.every(team=>{
-  const audited=rosterAudit.teams?.[team.id];
-  return isCompleteVerifiedRosterLedger(team,audited,source.year);
- })){
-  const teams=teamsForYear.map(team=>({
-   page:null,teamId:team.id,teamName:team.name,pdfHeading:team.name,
-   fifaRows:team.players.length,dataHubRows:team.players.length,rosterIdentityClean:true,fullyAudited:true,
-   verifiedFromExistingLedger:true,clubValuesParsed:team.players.filter(player=>player.club).length,
-   mismatchCount:0,mismatches:[],candidates:[]
-  }));
-  report.tournaments.push({year:source.year,url:source.url,pdfPages:0,teams,
-   summary:{pages:0,teamsMapped:teams.length,teamsRosterClean:teams.length,teamsFullyAudited:teams.length,totalMismatches:0},
-   note:"All 32 teams are retained only because the existing ledger has complete player-level identity, position, club and independent HTTPS source evidence. The FIFA PDF host is currently returning HTTP 522."
-  });
-  continue;
- }
  const teamByKey=new Map(teamsForYear.map(team=>[teamKey(team.name),team]));
  const tournamentReport={year:source.year,url:source.url,pdfPages:0,teams:[],sourceStatus:"pending"};
  let response;
