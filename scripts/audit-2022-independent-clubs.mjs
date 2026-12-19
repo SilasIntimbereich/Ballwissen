@@ -141,7 +141,7 @@ const squadById=new Map(teams.map(team=>[team.id,squadsByTeam.get(team.id)||[]])
 const resolvedTeamCount=teams.filter(team=>(squadById.get(team.id)||[]).length===team.players.length).length;
 if(resolvedTeamCount!==32){
  report.sourceStatus="partial";
- report.sourceError="GOAL squad parser resolved "+resolvedTeamCount+" of 32 team tables.";
+ report.sourceError="Wikipedia squad parser resolved "+resolvedTeamCount+" of 32 team tables.";
  report.parserDebug={teamHeadings:[...squadsByTeam.keys()],rowCounts:Object.fromEntries(teams.map(team=>[team.id,squadById.get(team.id)?.length||0])),htmlLength:indexHtml.length,htmlPrefix:indexHtml.slice(0,1200),headingTags:(indexHtml.match(/<h[1-6]\\b/gi)||[]).length};
 }
 const manualNameAliases={
