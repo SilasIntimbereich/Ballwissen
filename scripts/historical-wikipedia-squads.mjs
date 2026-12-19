@@ -1,7 +1,7 @@
 import { normalizeHistoricalDate } from "./historical-player-name-match.mjs";
 
 const normalize = value => String(value || "")
-  .replace(/[ıİ]/g, "i").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+  .replace(/\u0000/g, "fi").replace(/[ıİ]/g, "i").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
   .toLowerCase().replace(/[^a-z0-9]/g, "");
 
 export function normalizeHistoricalPosition(value) {
@@ -284,7 +284,12 @@ export function normalizeHistoricalClub(value) {
     paoksalonika: "paok",
     karabukspor: "kardemirkarabukspor",
     newcastleutdjets: "newcastlejets",
-    jefunited: "jefunitedichihara"
+    jefunited: "jefunitedichihara",
+    sheeldunited: "sheffieldunited",
+    shefieldunited: "sheffieldunited",
+    ahlidoha: "ahli",
+    zenitsaintpetersburg: "zenitstpetersburg",
+    miltonkeynesdons: "mkdons"
   };
   return aliases[key] || key;
 }
