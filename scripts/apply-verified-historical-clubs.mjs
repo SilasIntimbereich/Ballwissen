@@ -14,7 +14,7 @@ rosterAudit.teams ||= {};
 
 const report = {
   generatedAt: new Date().toISOString(),
-  rule: "Player identity and tournament clubs must agree across at least two independent HTTPS sources. Official FIFA final-squad positions are authoritative when present; otherwise independent archive positions must agree. Secondary position differences are retained in audit reports and never overwrite FIFA classifications.",
+  rule: "Player identity and the active club at tournament start must be supported by at least two independent HTTPS sources. Loan and contract changes after tournament start may be adjudicated only with dated official club evidence. Official FIFA final-squad positions are authoritative when present; otherwise independent archive positions must agree. Secondary position differences are retained in audit reports and never overwrite FIFA classifications.",
   appliedTeams: [],
   skippedTeams: [],
   clearedTeams: [],
