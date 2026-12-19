@@ -33,7 +33,7 @@ test("repeat World Cup appearances do not make a player more famous",()=>{
     {id:"five",players:[{name:"Global Star",number:8,position:"MF"}]}
   ]};
   assignRosterRarities(rosters,meta([
-    {id:"one",year:2006,verified:true,teamDifficulty:"legendary"},
+    {id:"one",year:2010,verified:true,teamDifficulty:"legendary"},
     {id:"two",year:2010,verified:true,teamDifficulty:"common"},
     {id:"three",year:2014,verified:true,teamDifficulty:"niche"},
     {id:"four",year:2018,verified:true,teamDifficulty:"legendary"},
@@ -117,13 +117,13 @@ test("unheralded Algeria 2010 squad members are not mislabeled Legendary",()=>{
 
 test("unlisted names use the conservative Niche fallback, not an appearance-count bonus",()=>{
   const rosters={teams:[{id:"one",players:[{name:"Unlisted Squad Player"}]},{id:"two",players:[{name:"Unlisted Squad Player"}]}]};
-  assignRosterRarities(rosters,meta([{id:"one",year:2006,verified:true},{id:"two",year:2010,verified:true}]));
+  assignRosterRarities(rosters,meta([{id:"one",year:2010,verified:true},{id:"two",year:2010,verified:true}]));
   assert.ok(rosters.teams.every(team=>team.players[0].rarity==="Niche"));
 });
 
 test("transliterated aliases do not affect a player's manually curated fame tier",()=>{
   const rosters={teams:[{id:"a",players:[{name:"Kjær"}]},{id:"b",players:[{name:"Kjaer"}]}]};
-  assignRosterRarities(rosters,meta([{id:"a",year:2006,verified:true},{id:"b",year:2010,verified:true}]));
+  assignRosterRarities(rosters,meta([{id:"a",year:2010,verified:true},{id:"b",year:2010,verified:true}]));
   assert.ok(rosters.teams.every(team=>team.players[0].rarity==="Niche"));
 });
 

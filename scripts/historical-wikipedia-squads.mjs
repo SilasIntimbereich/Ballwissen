@@ -1,3 +1,5 @@
+import { normalizeHistoricalDate } from "./historical-player-name-match.mjs";
+
 const normalize = value => String(value || "")
   .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
   .toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -31,7 +33,7 @@ function plainText(value) {
     .replace(/&#x([\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
     .replace(/\s+/g, " ")
     .trim()
-    .replace(/\s*\[\d+\]$/g, "")
+    .replace(/\s*\[\s*\d+\s*\]$/g, "")
     .replace(/\s*\(c\)$/i, "")
     .replace(/\s*\[edit\]$/i, "")
     .trim();
@@ -70,7 +72,7 @@ export function parseWikipediaSquads(html, teams) {
       const name = cells[2].replace(/\s*\(c\)$/i, "").trim();
       const club = cells[cells.length - 1].trim();
       if (!name) continue;
-      rows.push({ number: Number(cells[0]), position, name, club });
+      rows.push({ number: Number(cells[0]), position, name, dob: normalizeHistoricalDate(cells[3]), club });
     }
     parsed.set(team.id, rows);
   }

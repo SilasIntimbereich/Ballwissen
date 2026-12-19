@@ -10,7 +10,6 @@ const rosterAudit = JSON.parse(await readFile("data/roster-audit.json", "utf8"))
 const fifaAudit = JSON.parse(await readFile("artifacts/historical-fifa-audit.json", "utf8"));
 const secondaryAudit = JSON.parse(await readFile("artifacts/historical-secondary-squad-audit.json", "utf8"));
 const audit2022 = JSON.parse(await readFile("artifacts/2022-independent-club-audit.json", "utf8"));
-const audit2002Clubs = JSON.parse(await readFile("artifacts/2002-club-audit.json", "utf8"));
 rosterAudit.teams ||= {};
 
 const report = {
@@ -98,9 +97,12 @@ function applyTeam(year, teamId, candidatePlayers, sources, evidencePlayers, fif
     const candidateAliasMatches = Boolean(candidateSourceName && matchedNameVariant &&
       namesMatch(matchedNameVariant, candidateSourceName) && isHttpsUrl(candidate.aliasEvidenceUrl));
     const independentSourceName = [planetName, wikiName].find(value => value && namesMatch(player.name, value));
+    const dobVerifiedSourceName = evidence.identityMatchMethod === "date-of-birth-and-shirt-number"
+      ? planetName || wikiName
+      : null;
     const sourceName = candidateNameMatches || candidateAliasMatches
       ? candidateSourceName
-      : independentSourceName;
+      : independentSourceName || dobVerifiedSourceName;
     if (!sourceName) {
       report.skippedTeams.push({ year, teamId, teamName: dataTeam.name, reason: "No source display name could be reconciled to the player or a documented alias" });
       return;
@@ -109,7 +111,8 @@ function applyTeam(year, teamId, candidatePlayers, sources, evidencePlayers, fif
       player,
       number,
       sourceName,
-      sourceNameAliases: [...new Set([player.name, ...(candidateAliasMatches ? [matchedNameVariant] : []), sourceName])],
+      sourceNameAliases: [...new Set([player.name, wikiName, planetName,
+        ...(candidateAliasMatches ? [matchedNameVariant] : []), sourceName].filter(Boolean))],
       sourceNameAliasEvidenceUrl: candidateAliasMatches ? candidate.aliasEvidenceUrl : null,
       club: club.trim(),
       position: normalizePosition(position),
@@ -192,22 +195,6 @@ for (const year of ["2010", "2014", "2018"]) {
   }
 }
 
-for (const teamAudit of audit2002Clubs.teams || []) {
-  if (!teamAudit.clubCandidatesComplete) {
-    report.skippedTeams.push({ year: 2002, teamId: teamAudit.teamId, teamName: teamAudit.teamName,
-      reason: "Final RSSSF roster, Planet World Cup and Wikipedia club/position checks did not all agree" });
-    continue;
-  }
-  const candidateTeam = candidates.tournaments?.["2002"]?.find(team => team.id === teamAudit.teamId);
-  if (!candidateTeam) {
-    report.skippedTeams.push({ year: 2002, teamId: teamAudit.teamId, reason: "Verified 2002 club candidate team missing" });
-    continue;
-  }
-  applyTeam(2002, teamAudit.teamId, candidateTeam.players || [],
-    [teamAudit.planetSource, "https://en.wikipedia.org/wiki/2002_FIFA_World_Cup_squads", "https://raw.githubusercontent.com/rsssf/tables/master/tables/2002full.txt"],
-    teamAudit.playerChecks || [], null, teamAudit.teamName);
-}
-
 const fifa2022 = fifaAudit.tournaments?.find(tournament => Number(tournament.year) === 2022);
 for (const teamAudit of audit2022.teams || []) {
   if (!teamAudit.fullyCrossChecked) {
@@ -233,7 +220,9 @@ for (const teamAudit of audit2022.teams || []) {
     }));
   const evidencePlayers = (teamAudit.comparisons || []).map(comparison => ({
     ...comparison,
-    identityMatches: comparison.identityMatches === true,
+    identityMatches: comparison.identityMatches === true ||
+      comparison.identityMatchMethod === "date-of-birth-and-shirt-number",
+    identityMatchMethod: comparison.identityMatchMethod,
     sourceName: fifaTeam.candidates?.find(player => Number(player.number) === Number(comparison.number))?.sourceName
   }));
   applyTeam(2022, teamAudit.teamId, candidatePlayers, [

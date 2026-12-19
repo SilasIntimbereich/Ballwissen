@@ -1,22 +1,23 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { parseWikipediaSquads, normalizeHistoricalClub, normalizeHistoricalPosition, displayHistoricalClub } from "../scripts/historical-wikipedia-squads.mjs";
+import { normalizeHistoricalDate } from "../scripts/historical-player-name-match.mjs";
 
 test("parses team headings, squad numbers, positions, names and tournament clubs", () => {
-  const teams = [{ id: "denmark-2002", name: "Denmark" }, { id: "china-2002", name: "China" }];
+  const teams = [{ id: "germany-2010", name: "Germany" }, { id: "algeria-2010", name: "Algeria" }];
   const html = `
-    <h3><span class="mw-headline">Denmark</span></h3>
+    <h3><span class="mw-headline">Germany</span></h3>
     <table class="wikitable">
       <tr><th>No.</th><th>Pos.</th><th>Player</th><th>DOB</th><th>Caps</th><th>Club</th></tr>
-      <tr><td>1</td><td>1<sup>GK</sup></td><td><a>Thomas Sørensen</a> (c)<sup>[1]</sup></td><td>date</td><td>14</td><td><a>Sunderland</a></td></tr>
+      <tr><td>1</td><td>1<sup>GK</sup></td><td><a>Manuel Neuer</a> (c)<sup>[1]</sup></td><td>date</td><td>14</td><td><a>Schalke 04</a></td></tr>
     </table>
-    <h3><span class="mw-headline">China PR</span></h3>
+    <h3><span class="mw-headline">Algeria</span></h3>
     <table class="wikitable">
-      <tr><td>1</td><td>1 GK</td><td>Jiang Jin</td><td>date</td><td>0</td><td>Shandong Luneng</td></tr>
+      <tr><td>1</td><td>1 GK</td><td>Rais M'Bolhi</td><td>date</td><td>0</td><td>CSKA Sofia</td></tr>
     </table>`;
   const parsed = parseWikipediaSquads(html, teams);
-  assert.deepEqual(parsed.get("denmark-2002"), [{ number: 1, position: "GK", name: "Thomas Sørensen", club: "Sunderland" }]);
-  assert.deepEqual(parsed.get("china-2002"), [{ number: 1, position: "GK", name: "Jiang Jin", club: "Shandong Luneng" }]);
+  assert.deepEqual(parsed.get("germany-2010"), [{ number: 1, position: "GK", name: "Manuel Neuer", dob: null, club: "Schalke 04" }]);
+  assert.deepEqual(parsed.get("algeria-2010"), [{ number: 1, position: "GK", name: "Rais M'Bolhi", dob: null, club: "CSKA Sofia" }]);
 });
 
 test("normalizes club prefixes and suffixes without merging distinct clubs", () => {
@@ -51,8 +52,8 @@ test("parses country squads nested beneath World Cup group headings",()=>{
   <h2><span class="mw-headline">Group B</span></h2>
  `;
  const parsed=parseWikipediaSquads(html,teams);
- assert.deepEqual(parsed.get("egypt-2018"),[{number:1,position:"GK",name:"Essam El Hadary",club:"Al Taawoun"}]);
- assert.deepEqual(parsed.get("russia-2018"),[{number:1,position:"GK",name:"Igor Akinfeev",club:"CSKA Moscow"}]);
+ assert.deepEqual(parsed.get("egypt-2018"),[{number:1,position:"GK",name:"Essam El Hadary",dob:null,club:"Al Taawoun"}]);
+ assert.deepEqual(parsed.get("russia-2018"),[{number:1,position:"GK",name:"Igor Akinfeev",dob:null,club:"CSKA Moscow"}]);
 });
 
 
@@ -111,4 +112,20 @@ test("normalizes historical position codes consistently", () => {
 test("corrects a documented Planet World Cup spelling error in club display names", () => {
   assert.equal(displayHistoricalClub("Kawazaki Frontale"), "Kawasaki Frontale");
   assert.equal(displayHistoricalClub("Kawasaki Frontale"), "Kawasaki Frontale");
+});
+
+
+test("strips Wikipedia citation numbers even when whitespace remains inside brackets", () => {
+  const teams = [{ id: "algeria-2014", name: "Algeria" }];
+  const html = `<h3>Algeria</h3><table><tr><td>1</td><td>1 GK</td><td>Rais M'Bolhi</td><td>date</td><td>0</td><td>CSKA Sofia [ 143 ]</td></tr></table>`;
+  const parsed = parseWikipediaSquads(html, teams);
+  assert.equal(parsed.get("algeria-2014")[0].club, "CSKA Sofia");
+});
+
+
+test("normalizes historical dates of birth across archive formats", () => {
+  assert.equal(normalizeHistoricalDate("27 Mar 1986"), "1986-03-27");
+  assert.equal(normalizeHistoricalDate("March 27, 1986 (aged 30)"), "1986-03-27");
+  assert.equal(normalizeHistoricalDate("1986-03-27"), "1986-03-27");
+  assert.equal(normalizeHistoricalDate("not a date"), null);
 });
