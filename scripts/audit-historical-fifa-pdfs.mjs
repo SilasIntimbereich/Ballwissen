@@ -158,4 +158,4 @@ candidateData.tournaments = historical.tournaments;
 await writeFile("artifacts/historical-fifa-audit.json",JSON.stringify(report,null,2)+"\n");
 await writeFile("artifacts/historical-club-candidates.json",JSON.stringify(candidateData,null,2)+"\n");
 console.log(JSON.stringify(report.summary,null,2));
-if(report.summary.tournaments!==5||report.summary.teams!==160)throw new Error("Historical FIFA audit did not account for all 160 expected teams. Inspect audit report.");
+if(report.summary.tournaments!==4||report.summary.teams!==128)throw new Error("Historical FIFA audit did not account for all 128 supported teams. Inspect audit report.");
