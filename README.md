@@ -33,6 +33,8 @@ The historical audit covers 128 squads across 2010, 2014, 2018 and 2022. It pars
 
 The 2022 Iran source squad contains 25 players and is not padded with an invented player. Unverified squads remain practice-only for any future ranked or Daily backend.
 
+The 2002 and 2006 source squads are **archived, not deleted**. Their 64 team rosters are retained in `data/archive/world-cup-2002-2006.json`, with the corresponding audit ledger in `data/archive/roster-audit-2002-2006.json`. The 2002 audit reports are retained under `reports/archive/`. These archive files are not loaded by the app, copied into the public build or included in the supported tournament selector.
+
 ## Player rarity
 
 Rarity represents how widely a player is known, not player quality or squad difficulty. The order from most common to rarest is Common → Rare → Niche → Legendary → Ball Knowledge. The target distribution (40% / 30% / 20% / 7% / 3%) is a global review guideline, not a per-squad quota.
