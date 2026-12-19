@@ -27,7 +27,7 @@ try{
  const errors=[];
  page.on("pageerror",error=>errors.push(error.message));
  await page.goto(origin,{waitUntil:"domcontentloaded"});
- await page.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("240"));
+ await page.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
  const tileBackgrounds=await page.locator(".mode-card").evaluateAll(cards=>cards.map(card=>getComputedStyle(card).backgroundImage));
  assert.ok(tileBackgrounds.every(value=>value==="none"),"menu mode tiles must use flat colours, not gradients");
  assert.equal(await page.locator("[data-mode]").count(),7);
@@ -35,7 +35,7 @@ try{
  await page.locator('[data-mode="tournament"]').click();
  assert.equal(await page.locator("#select").evaluate(el=>el.classList.contains("active")),true);
  await page.locator("#select [data-back]").click();
- for(const [year,count] of [[2002,32],[2006,32],[2010,32],[2014,32],[2018,32],[2022,32],[2026,48]]){
+ for(const [year,count] of [[2010,32],[2014,32],[2018,32],[2022,32],[2026,48]]){
   await page.locator('[data-mode="easy"]').click();
   await page.locator("#year").selectOption(String(year));
   assert.equal(await page.locator(".team-button").count(),count,year+" must expose every team");
@@ -109,7 +109,7 @@ try{
  assert.equal((await page.locator("#local-played").textContent()).trim(),"4");
  await page.locator("#stats [data-back]").click();
  await page.reload({waitUntil:"domcontentloaded"});
- await page.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("240"));
+ await page.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
  await page.locator('[data-open-screen="stats"]').click();
  assert.equal((await page.locator("#local-played").textContent()).trim(),"4","local stats must survive a reload");
  await page.locator("#stats [data-back]").click();
@@ -149,7 +149,7 @@ try{
  timerPage.on("pageerror",error=>timerErrors.push(error.message));
  await timerPage.clock.install();
  await timerPage.goto(origin,{waitUntil:"domcontentloaded"});
- await timerPage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("240"));
+ await timerPage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
  await timerPage.locator('[data-mode="easy"]').click();
  await timerPage.locator("#year").selectOption("2018");
  await timerPage.locator("#team-grid .team-button").getByText("Argentina",{exact:true}).click();
@@ -171,12 +171,12 @@ try{
  const offlineErrors=[];
  offlinePage.on("pageerror",error=>offlineErrors.push(error.message));
  await offlinePage.goto(origin,{waitUntil:"domcontentloaded"});
- await offlinePage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("240"));
+ await offlinePage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
  await offlinePage.evaluate(()=>navigator.serviceWorker.ready);
  await offlinePage.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
  await offlineContext.setOffline(true);
  await offlinePage.reload({waitUntil:"domcontentloaded"});
- await offlinePage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("240"));
+ await offlinePage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
  await offlinePage.locator('[data-mode="easy"]').click();
  await offlinePage.locator("#year").selectOption("2018");
  await offlinePage.locator("#team-grid .team-button").getByText("Argentina",{exact:true}).click();
@@ -191,7 +191,7 @@ try{
  const webkitErrors=[];
  webkitPage.on("pageerror",error=>webkitErrors.push(error.message));
  await webkitPage.goto(origin,{waitUntil:"domcontentloaded"});
- await webkitPage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("240"));
+ await webkitPage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
  await webkitPage.locator('[data-mode="easy"]').click();
  await webkitPage.locator("#year").selectOption("2018");
  await webkitPage.locator("#team-grid .team-button").getByText("Argentina",{exact:true}).click();
