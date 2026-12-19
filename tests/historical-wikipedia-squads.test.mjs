@@ -133,7 +133,12 @@ test("normalizes documented historical club aliases without merging ambiguous Ol
     ["PAOK","PAOK Salonika"],
     ["Kardemir Karabükspor","Karabükspor"],
     ["Newcastle Jets","Newcastle Utd Jets"],
-    ["JEF United","JEF United Ichihara"]
+    ["JEF United","JEF United Ichihara"],
+    ["Al Ahli","Al-Ahli Doha"],
+    ["Sheffield United","Sheeld United"],
+    ["Sheffield United","Shefield United"],
+    ["Zenit St Petersburg","Zenit Saint Petersburg"],
+    ["MK Dons","Milton Keynes Dons"]
   ];
   for(const [a,b] of equivalent)assert.equal(normalizeHistoricalClub(a),normalizeHistoricalClub(b),a+" / "+b);
   assert.notEqual(normalizeHistoricalClub("Olimpia Tegucigalpa"),normalizeHistoricalClub("Olimpia Asuncion"));
@@ -167,4 +172,10 @@ test("normalizes historical dates of birth across archive formats", () => {
   assert.equal(normalizeHistoricalDate("March 27, 1986 (aged 30)"), "1986-03-27");
   assert.equal(normalizeHistoricalDate("1986-03-27"), "1986-03-27");
   assert.equal(normalizeHistoricalDate("not a date"), null);
+});
+
+
+test("repairs FIFA PDF fi ligature extraction in club names", () => {
+  assert.equal(normalizeHistoricalClub("SL Ben\\u0000ca"), "benfica");
+  assert.equal(normalizeHistoricalClub("VfB Stuttgart"), "stuttgart");
 });
