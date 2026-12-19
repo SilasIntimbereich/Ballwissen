@@ -37,7 +37,7 @@ The current imported snapshot matches FIFA's published overall total and team co
 - 2022: FIFA official final squad-list PDF https://fdp.fifa.org/assetspublic/ce44/pdf/SquadLists-English.pdf
 - 2026: FIFA official final squad-list PDF https://fdp.fifa.org/assetspublic/ce281/pdf/SquadLists-English.pdf
 
-For 2010–2018, the located FIFA Data PDFs are mirrored on the FIFA Data domain; verify provenance and use RSSSF or another independent source for cross-checks. For 2002, the sources located so far do not yet provide a complete, authoritative club-at-tournament table for all 32 teams.
+For 2010–2018, the located FIFA Data PDFs are mirrored on the FIFA Data domain; verify provenance and use an independent source for cross-checks.
 
 ## Player rarity categories
 
