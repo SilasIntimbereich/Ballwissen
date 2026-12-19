@@ -82,7 +82,7 @@ function applyTeam(year, teamId, candidatePlayers, sources, evidencePlayers, fif
     const positionB = normalizePosition(evidence.planetPosition || evidence.secondaryPosition);
     const positionMatches = Boolean(officialFifaPosition) || evidence.positionMatches === true ||
       Boolean(positionA && positionB && positionA === positionB);
-    const club = displayHistoricalClub(evidence.planetClub || evidence.secondaryClub || candidate.clubAtTournament || candidate.club);
+    const club = displayHistoricalClub(evidence.clubAtTournamentOverride || evidence.planetClub || evidence.secondaryClub || candidate.clubAtTournament || candidate.club);
     const position = officialFifaPosition || evidence.planetPosition || evidence.secondaryPosition || candidate.position;
     if (!hasIndependentIdentity || !clubMatches || !positionMatches ||
         typeof club !== "string" || !club.trim() ||
@@ -225,9 +225,13 @@ for (const teamAudit of audit2022.teams || []) {
     identityMatchMethod: comparison.identityMatchMethod,
     sourceName: fifaTeam.candidates?.find(player => Number(player.number) === Number(comparison.number))?.sourceName
   }));
+  const manualOverrideSources = (teamAudit.comparisons || [])
+    .map(comparison => comparison.clubOverrideSource)
+    .filter(Boolean);
   applyTeam(2022, teamAudit.teamId, candidatePlayers, [
     fifaTournamentSource(fifaAudit),
-    audit2022.secondarySource || "https://www.goal.com/en/lists/world-cup-2022-squads/blt5286b592f720ce72"
+    audit2022.secondarySource,
+    ...manualOverrideSources
   ], evidencePlayers, fifaTeam.pdfHeading || null, teamAudit.teamName);
 }
 
