@@ -23,14 +23,14 @@ const MONTHS = {
 };
 
 export function normalizeHistoricalDate(value) {
-  const text = String(value || "").replace(/\\([^)]*\\)/g, " ").replace(/,/g, " ").replace(/\\s+/g, " ").trim();
+  const text = String(value || "").replace(/\([^)]*\)/g, " ").replace(/,/g, " ").replace(/\s+/g, " ").trim();
   if (!text) return null;
-  let match = text.match(/\\b(\\d{4})[-/.](\\d{1,2})[-/.](\\d{1,2})\\b/);
+  let match = text.match(/\b(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})\b/);
   if (match) return match[1] + "-" + match[2].padStart(2, "0") + "-" + match[3].padStart(2, "0");
-  match = text.match(/\\b(\\d{1,2})\\s+([A-Za-z]+)\\s+(\\d{4})\\b/);
-  if (!match) match = text.match(/\\b([A-Za-z]+)\\s+(\\d{1,2})\\s+(\\d{4})\\b/);
+  match = text.match(/\b(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})\b/);
+  if (!match) match = text.match(/\b([A-Za-z]+)\s+(\d{1,2})\s+(\d{4})\b/);
   if (!match) return null;
-  const dayFirst = /^\\d/.test(match[1]);
+  const dayFirst = /^\d/.test(match[1]);
   const day = dayFirst ? match[1] : match[2];
   const monthName = dayFirst ? match[2] : match[1];
   const month = MONTHS[monthName.toLowerCase()];
