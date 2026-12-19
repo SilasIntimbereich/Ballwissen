@@ -242,7 +242,7 @@ export function normalizeHistoricalClub(value) {
     istanbulbbsk: "istanbulbasaksehir",
     tottenhamh: "tottenhamhotspur",
     queensparkr: "queensparkrangers",
-    independient esantafe: "santafe",
+    independientesantafe: "santafe",
     sanlorenzodealma: "sanlorenzo",
     aalesundfk: "aalesund",
     esperancedetunis: "esperance",
