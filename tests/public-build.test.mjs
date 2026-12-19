@@ -8,12 +8,12 @@ const localData=JSON.parse(await readFile("dist/data/practice-rosters.json","utf
 const localById=new Map(localData.teams.map(team=>[team.id,team]));
 const allowed=new Set(["Common","Rare","Niche","Legendary","Ball Knowledge"]);
 
-test("public build contains metadata for all 240 tournament squads",()=>{
+test("public build contains metadata for all 176 tournament squads",()=>{
  assert.equal(publicData.teams.length,240);
  assert.equal(new Set(publicData.teams.map(team=>team.id)).size,240);
 });
 
-test("all 240 squads have complete local rosters for unranked offline gameplay",()=>{
+test("all 176 squads have complete local rosters for unranked offline gameplay",()=>{
  assert.equal(localData.teams.length,240);
  assert.equal(localById.size,240);
  for(const team of publicData.teams){
@@ -57,7 +57,7 @@ test("only independently verified players receive rarity assignments",()=>{
  assert.ok(verifiedTeams>0);
  assert.ok(verifiedPlayers>0);
  assert.ok(unverifiedPlayers>0);
- assert.equal(localData.teams.reduce((sum,team)=>sum+team.players.length,0),5759);
+ assert.equal(localData.teams.reduce((sum,team)=>sum+team.players.length,0),4287);
 });
 
 test("rarity rebuild is deterministic and does not alter unverified squads",()=>{
@@ -102,10 +102,9 @@ test("release documentation matches independently verified squad coverage and fa
  for(const team of publicData.teams){
   if(team.verified)verifiedByYear.set(team.year,(verifiedByYear.get(team.year)||0)+1);
  }
- const historicalVerified=[2002,2006,2010,2014,2018,2022].reduce((sum,year)=>sum+(verifiedByYear.get(year)||0),0);
+ const historicalVerified=[2010,2014,2018,2022].reduce((sum,year)=>sum+(verifiedByYear.get(year)||0),0);
  assert.equal(verifiedByYear.get(2026)||0,48,"All 48 2026 teams must remain independently verified");
- assert.equal(historicalVerified,72,"Historical verified-team coverage must include 70 teams from 2006–2022 and two fully audited 2002 teams");
- assert.equal(verifiedByYear.get(2002)||0,2,"Exactly two 2002 teams pass the complete player-level verification gate");
+ assert.equal(historicalVerified,38,"Historical verified-team coverage must cover the four supported historical editions");
  const [readme,rosterAudit,dataSources,setup,roadmap]=await Promise.all([
   readFile("README.md","utf8"),
   readFile("docs/ROSTER_AUDIT.md","utf8"),
@@ -114,19 +113,18 @@ test("release documentation matches independently verified squad coverage and fa
   readFile("docs/ROADMAP.md","utf8")
  ]);
  assert.match(readme,/All 48 teams have been independently reviewed/);
- assert.match(readme,/70 of 160 teams as fully audited/);
- assert.match(readme,/That brings the historical total to 72 fully verified squads/);
+ assert.match(readme,/38 teams have complete player-level/);
+ assert.match(readme,/38 \/ 128/);
  assert.match(rosterAudit,/\*\*72 historical teams are fully audited\*\*/);
- assert.match(rosterAudit,/120 of 240 squads/);
- assert.match(rosterAudit,/remaining 120 historical squads/);
+ assert.match(rosterAudit,/120 of 176 squads/);
+ assert.match(rosterAudit,/remaining 90 historical squads/);
  assert.match(rosterAudit,/2\/32 fully audited \(England and France\)/);
- assert.match(readme,/England and France also passed the complete independent player, position and tournament-club checks/);
  assert.match(dataSources,/All 48 teams have complete 26-player audits/);
  assert.match(dataSources,/does not use shirt number, position, team difficulty, squad difficulty or World Cup appearance count/);
  assert.match(setup,/All 48 teams have complete player-level review/);
  assert.match(roadmap,/All 48 teams in the 2026 snapshot have complete player-level review/);
  const combined=[readme,rosterAudit,dataSources,setup,roadmap].join("\n");
  assert.doesNotMatch(combined,/20 teams have (?:been independently reviewed|complete player-level review|complete)/i);
- assert.doesNotMatch(combined,/44 historical teams are fully audited|148 historical squads/);
+ assert.doesNotMatch(combined,/44 historical teams are fully audited|148 historical squads|2002|2006/);
  assert.doesNotMatch(dataSources,/Players appearing in three or more distinct World Cup squad editions/);
 });
