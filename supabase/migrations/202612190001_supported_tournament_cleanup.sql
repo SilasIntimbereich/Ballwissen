@@ -35,5 +35,14 @@ where tournament_year not in (2010,2014,2018,2022,2026);
 delete from public.daily_excluded_squads
 where tournament_year not in (2010,2014,2018,2022,2026);
 
+do $
+begin
+  if to_regclass('public.game_results') is not null then
+    delete from public.game_results
+    where tournament_year not in (2010,2014,2018,2022,2026);
+  end if;
+end;
+$;
+
 delete from public.arcade_teams
 where tournament_year not in (2010,2014,2018,2022,2026);
