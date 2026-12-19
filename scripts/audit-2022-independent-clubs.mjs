@@ -38,7 +38,7 @@ const clubAliases={
  minnesotau:"minnesotaunited",atlantau:"atlantaunited",swanseac:"swanseacity",shandonglunengtaishan:"shandongtaishan",esteghlaltehran:"esteghlal",sportingcharleroi:"charleroi",shababalahliclub:"shababalahlidubai",wydadac:"wydadcasablanca",ferencvarositc:"ferencvaros",smcaen:"caen",lququito:"lduquito",
  schalke04:"schalke",paoksaloniki:"paok",omonianicosia:"omonia",
  coventryc:"coventrycity",ipswicht:"ipswichtown",blackburnr:"blackburnrovers",charltona:"charltonathletic",
- alahlisaudi:"ahli",alkuwait:"kuwait",qpr:"qpr",unam:"unam",velezsarsfield:"velezsarsfield",psg:"parissaintgermain",river:"riverplate",tottenham:"tottenhamhotspur",brighton:"brightonhovealbion",wolves:"wolverhamptonwanderers",psv:"psveindhoven",westham:"westhamunited",antwerp:"royalantwerp",ob:"odense",herediano:"csherediano",alajuelense:"ldalajuelense",genk:"krcgenk",redstarbelgrade:"crvenazvezda",esperancedetunis:"esperance",leicester:"leicestercity",hannover:"hannover96",cotonsportdegaroua:"cotonsport",stgellen:"stgallen",gent:"kaagent",sepahann:"sepahan",shababalahli:"shababalahlidubai",sporting:"sportinglisbon",manutd:"manchesterunited",zenit:"zenitstpetersburg",salzburg:"redbullsalzburg",daejoncitizen:"daejeonhanacitizen",abha:"abhaclub",newyorkredbills:"newyorkredbulls",aprissa:"deportivosaprissa"
+ alahlisaudi:"ahli",alkuwait:"kuwait",qpr:"qpr",unam:"unam",velezsarsfield:"velezsarsfield",psg:"parissaintgermain",river:"riverplate",tottenham:"tottenhamhotspur",brighton:"brightonhovealbion",wolves:"wolverhamptonwanderers",psv:"psveindhoven",westham:"westhamunited",antwerp:"royalantwerp",ob:"odense",herediano:"csherediano",alajuelense:"ldalajuelense",genk:"krcgenk",redstarbelgrade:"crvenazvezda",esperancedetunis:"esperance",leicester:"leicestercity",hannover:"hannover96",cotonsportdegaroua:"cotonsport",stgellen:"stgallen",gent:"kaagent",sepahann:"sepahan",shababalahli:"shababalahlidubai",sporting:"sportinglisbon",manutd:"manchesterunited",zenit:"zenitstpetersburg",salzburg:"redbullsalzburg",daejoncitizen:"daejeonhanacitizen",abha:"abhaclub",newyorkredbills:"newyorkredbulls",aprissa:"deportivosaprissa",intermilan:"internazionale",zenitsaintpetersburg:"zenitstpetersburg",ahlidoha:"ahli",miltonkeynesdons:"mkdons"
 };
 
 function decode(value){
@@ -71,7 +71,7 @@ function linksFrom(html,pattern){
 }
 function teamKey(value){const key=normalize(value);return teamAliases[key]||key;}
 export function clubKey(value){
- const raw=String(value||"").replace(/\u0000/g,"ffi").replace(/\[[^\]]*\]/g,"").replace(/\([^)]*\)/g,"")
+ const raw=String(value||"").replace(/\u0000/g,"fi").replace(/\[[^\]]*\]/g,"").replace(/\([^)]*\)/g,"")
   .replace(/[æÆ]/g,"ae").replace(/[øØ]/g,"o").replace(/[åÅ]/g,"a").replace(/[łŁ]/g,"l")
   .replace(/[ß]/g,"ss").replace(/[œŒ]/g,"oe").replace(/[đĐ]/g,"dj")
   .normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
@@ -152,7 +152,7 @@ const manualNameAliases={
  "mexico-2022":{10:["Ernesto Vega"]},
  "morocco-2022":{12:["Munir"],19:["Yousseff En-Nesyri"]},
  "portugal-2022":{22:["Diego Costa"]},
- "qatar-2022":{26:["Mostafa Tarek"]},
+ "qatar-2022":{2:["Pedro Miguel"],26:["Mostafa Tarek"]},
  "saudi-arabia-2022":{5:["Ali Al-Bulayhi"],6:["Mohammed Al-Burayk"],8:["Abdulelah Al-Malki"],9:["Feras Al-Brikan"],13:["Yasir Al-Shahrani"],17:["Hassan Tambakti"],18:["Nawaf Al-Abid"],19:["Hatan Bahbri"],20:["Abdulrahman Al-Obud"]},
  "serbia-2022":{15:["Srdjan Babic"],21:["Filip Djuričić"]},
  "south-korea-2022":{10:["Lee Jae-Song"]},
