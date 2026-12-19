@@ -115,7 +115,7 @@ test("release documentation matches independently verified squad coverage and fa
  assert.match(readme,/All 48 squads were reviewed player-by-player/);
  assert.match(readme,/49 teams have complete player-level/);
  assert.match(readme,/49 \/ 128/);
- assert.match(rosterAudit,/\*\*38 historical teams are fully audited\*\*/);
+ assert.match(rosterAudit,/\*\*49 historical teams are fully audited\*\*/);
  assert.match(rosterAudit,/97 of 176 squads/);
  assert.match(rosterAudit,/remaining 79 historical squads/);
  assert.match(dataSources,/All 48 teams have complete 26-player audits/);
