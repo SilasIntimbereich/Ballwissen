@@ -104,7 +104,7 @@ test("release documentation matches independently verified squad coverage and fa
  }
  const historicalVerified=[2010,2014,2018,2022].reduce((sum,year)=>sum+(verifiedByYear.get(year)||0),0);
  assert.equal(verifiedByYear.get(2026)||0,48,"All 48 2026 teams must remain independently verified");
- assert.equal(historicalVerified,49,"Historical verified-team coverage must cover the four supported historical editions");
+ assert.equal(historicalVerified,60,"Historical verified-team coverage must cover the four supported historical editions");
  const [readme,rosterAudit,dataSources,setup,roadmap]=await Promise.all([
   readFile("README.md","utf8"),
   readFile("docs/ROSTER_AUDIT.md","utf8"),
@@ -113,11 +113,11 @@ test("release documentation matches independently verified squad coverage and fa
   readFile("docs/ROADMAP.md","utf8")
  ]);
  assert.match(readme,/All 48 squads were reviewed player-by-player/);
- assert.match(readme,/49 teams have complete player-level/);
- assert.match(readme,/49 \/ 128/);
- assert.match(rosterAudit,/\*\*49 historical teams are fully audited\*\*/);
- assert.match(rosterAudit,/97 of 176 squads/);
- assert.match(rosterAudit,/remaining 79 historical squads/);
+ assert.match(readme,/60 teams have complete player-level/);
+ assert.match(readme,/60 \/ 128/);
+ assert.match(rosterAudit,/\*\*60 historical teams are fully audited\*\*/);
+ assert.match(rosterAudit,/108 of 176 squads/);
+ assert.match(rosterAudit,/remaining 68 historical squads/);
  assert.match(dataSources,/All 48 teams have complete 26-player audits/);
  assert.match(dataSources,/does not use shirt number, position, team difficulty, squad difficulty or World Cup appearance count/);
  assert.match(setup,/All 48 teams have complete player-level review/);
