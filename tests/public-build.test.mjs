@@ -9,13 +9,13 @@ const localById=new Map(localData.teams.map(team=>[team.id,team]));
 const allowed=new Set(["Common","Rare","Niche","Legendary","Ball Knowledge"]);
 
 test("public build contains metadata for all 176 tournament squads",()=>{
- assert.equal(publicData.teams.length,240);
- assert.equal(new Set(publicData.teams.map(team=>team.id)).size,240);
+ assert.equal(publicData.teams.length,176);
+ assert.equal(new Set(publicData.teams.map(team=>team.id)).size,176);
 });
 
 test("all 176 squads have complete local rosters for unranked offline gameplay",()=>{
- assert.equal(localData.teams.length,240);
- assert.equal(localById.size,240);
+ assert.equal(localData.teams.length,176);
+ assert.equal(localById.size,176);
  for(const team of publicData.teams){
   const local=localById.get(team.id);
   assert.ok(local,"Missing local roster: "+team.id);
@@ -112,7 +112,7 @@ test("release documentation matches independently verified squad coverage and fa
   readFile("docs/SETUP.md","utf8"),
   readFile("docs/ROADMAP.md","utf8")
  ]);
- assert.match(readme,/All 48 teams have been independently reviewed/);
+ assert.match(readme,/All 48 squads were reviewed player-by-player/);
  assert.match(readme,/38 teams have complete player-level/);
  assert.match(readme,/38 \/ 128/);
  assert.match(rosterAudit,/\*\*72 historical teams are fully audited\*\*/);
