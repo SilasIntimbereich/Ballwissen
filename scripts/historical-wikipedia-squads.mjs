@@ -1,7 +1,7 @@
 import { normalizeHistoricalDate } from "./historical-player-name-match.mjs";
 
 const normalize = value => String(value || "")
-  .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+  .replace(/[ıİ]/g, "i").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
   .toLowerCase().replace(/[^a-z0-9]/g, "");
 
 export function normalizeHistoricalPosition(value) {
