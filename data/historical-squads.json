@@ -5461,139 +5461,139 @@
           {
             "name": "Jefferson",
             "position": "GK",
-            "club": null,
+            "club": "Botafogo",
             "number": 1
           },
           {
             "name": "Dani Alves",
             "position": "DF",
-            "club": null,
+            "club": "Barcelona",
             "number": 2
           },
           {
             "name": "Thiago Silva",
             "position": "DF",
-            "club": null,
+            "club": "Paris St Germain",
             "number": 3
           },
           {
             "name": "David Luiz",
             "position": "DF",
-            "club": null,
+            "club": "Chelsea",
             "number": 4
           },
           {
             "name": "Fernandinho",
             "position": "MF",
-            "club": null,
+            "club": "Manchester City",
             "number": 5
           },
           {
             "name": "Marcelo",
             "position": "DF",
-            "club": null,
+            "club": "Real Madrid",
             "number": 6
           },
           {
             "name": "Hulk",
             "position": "FW",
-            "club": null,
+            "club": "Zenit St Petersburg",
             "number": 7
           },
           {
             "name": "Paulinho",
             "position": "MF",
-            "club": null,
+            "club": "Tottenham H.",
             "number": 8
           },
           {
             "name": "Fred",
             "position": "FW",
-            "club": null,
+            "club": "Fluminense",
             "number": 9
           },
           {
             "name": "Neymar",
             "position": "FW",
-            "club": null,
+            "club": "Barcelona",
             "number": 10
           },
           {
             "name": "Oscar",
             "position": "MF",
-            "club": null,
+            "club": "Chelsea",
             "number": 11
           },
           {
             "name": "Júlio César",
             "position": "GK",
-            "club": null,
+            "club": "Toronto FC",
             "number": 12
           },
           {
             "name": "Dante",
             "position": "DF",
-            "club": null,
+            "club": "Bayern Munich",
             "number": 13
           },
           {
             "name": "Maxwell",
             "position": "DF",
-            "club": null,
+            "club": "Paris St Germain",
             "number": 14
           },
           {
             "name": "Henrique",
             "position": "DF",
-            "club": null,
+            "club": "Napoli",
             "number": 15
           },
           {
             "name": "Ramires",
             "position": "MF",
-            "club": null,
+            "club": "Chelsea",
             "number": 16
           },
           {
             "name": "Luiz Gustavo",
             "position": "MF",
-            "club": null,
+            "club": "VfL Wolfsburg",
             "number": 17
           },
           {
             "name": "Hernanes",
             "position": "MF",
-            "club": null,
+            "club": "Internazionale",
             "number": 18
           },
           {
             "name": "Willian",
             "position": "MF",
-            "club": null,
+            "club": "Chelsea",
             "number": 19
           },
           {
             "name": "Bernard",
             "position": "FW",
-            "club": null,
+            "club": "Shakhtar Donetsk",
             "number": 20
           },
           {
             "name": "Jô",
             "position": "FW",
-            "club": null,
+            "club": "Atletico Mineiro",
             "number": 21
           },
           {
             "name": "Victor",
             "position": "GK",
-            "club": null,
+            "club": "Atletico Mineiro",
             "number": 22
           },
           {
             "name": "Maicon",
             "position": "DF",
-            "club": null,
+            "club": "AS Roma",
             "number": 23
           }
         ]
@@ -5608,139 +5608,139 @@
           {
             "name": "Loïc Feudjou",
             "position": "GK",
-            "club": null,
+            "club": "Coton Sport",
             "number": 1
           },
           {
             "name": "Benoît Assou-Ekotto",
             "position": "DF",
-            "club": null,
+            "club": "Queens Park R.",
             "number": 2
           },
           {
             "name": "Nicolas Nkoulou",
             "position": "DF",
-            "club": null,
+            "club": "Oly. Marseille",
             "number": 3
           },
           {
             "name": "Cédric Djeugoué",
             "position": "DF",
-            "club": null,
+            "club": "Coton Sport",
             "number": 4
           },
           {
             "name": "Dany Nounkeu",
             "position": "DF",
-            "club": null,
+            "club": "Besiktas",
             "number": 5
           },
           {
             "name": "Alex Song",
             "position": "MF",
-            "club": null,
+            "club": "Barcelona",
             "number": 6
           },
           {
             "name": "Landry N'Guémo",
             "position": "MF",
-            "club": null,
+            "club": "Bordeaux",
             "number": 7
           },
           {
             "name": "Benjamin Moukandjo",
             "position": "FW",
-            "club": null,
+            "club": "Nancy",
             "number": 8
           },
           {
             "name": "Samuel Eto'o",
             "position": "FW",
-            "club": null,
+            "club": "Chelsea",
             "number": 9
           },
           {
             "name": "Vincent Aboubakar",
             "position": "FW",
-            "club": null,
+            "club": "Lorient",
             "number": 10
           },
           {
             "name": "Jean Makoun",
             "position": "MF",
-            "club": null,
+            "club": "Rennes",
             "number": 11
           },
           {
             "name": "Henri Bedimo",
             "position": "DF",
-            "club": null,
+            "club": "Lyon",
             "number": 12
           },
           {
             "name": "Eric Maxim Choupo-Moting",
             "position": "FW",
-            "club": null,
+            "club": "FSV Mainz 05",
             "number": 13
           },
           {
             "name": "Aurélien Chedjou",
             "position": "DF",
-            "club": null,
+            "club": "Galatasaray",
             "number": 14
           },
           {
             "name": "Pierre Webó",
             "position": "FW",
-            "club": null,
+            "club": "Fenerbahce",
             "number": 15
           },
           {
             "name": "Charles Itandje",
             "position": "GK",
-            "club": null,
+            "club": "Konyaspor",
             "number": 16
           },
           {
             "name": "Stéphane Mbia",
             "position": "MF",
-            "club": null,
+            "club": "Sevilla",
             "number": 17
           },
           {
             "name": "Eyong Enoh",
             "position": "MF",
-            "club": null,
+            "club": "Antalyaspor",
             "number": 18
           },
           {
             "name": "Fabrice Olinga",
             "position": "FW",
-            "club": null,
+            "club": "Zulte Waregem",
             "number": 19
           },
           {
             "name": "Edgar Salli",
             "position": "MF",
-            "club": null,
+            "club": "Lens",
             "number": 20
           },
           {
             "name": "Joël Matip",
             "position": "MF",
-            "club": null,
+            "club": "Schalke 04",
             "number": 21
           },
           {
             "name": "Allan Nyom",
             "position": "DF",
-            "club": null,
+            "club": "Granada",
             "number": 22
           },
           {
             "name": "Sammy Ndjock",
             "position": "GK",
-            "club": null,
+            "club": "Fethiyespor",
             "number": 23
           }
         ]
@@ -6049,139 +6049,139 @@
           {
             "name": "Keylor Navas",
             "position": "GK",
-            "club": null,
+            "club": "Levante",
             "number": 1
           },
           {
             "name": "Jhonny Acosta",
             "position": "DF",
-            "club": null,
+            "club": "Alajuelense",
             "number": 2
           },
           {
             "name": "Giancarlo González",
             "position": "DF",
-            "club": null,
+            "club": "Columbus Crew",
             "number": 3
           },
           {
             "name": "Michael Umaña",
             "position": "DF",
-            "club": null,
+            "club": "Deportivo Saprissa",
             "number": 4
           },
           {
             "name": "Celso Borges",
             "position": "MF",
-            "club": null,
+            "club": "AIK Stockholm",
             "number": 5
           },
           {
             "name": "Óscar Duarte",
             "position": "DF",
-            "club": null,
+            "club": "Club Brügge",
             "number": 6
           },
           {
             "name": "Christian Bolaños",
             "position": "MF",
-            "club": null,
+            "club": "FC Copenhagen",
             "number": 7
           },
           {
             "name": "David Myrie",
             "position": "DF",
-            "club": null,
+            "club": "Herediano",
             "number": 8
           },
           {
             "name": "Joel Campbell",
             "position": "FW",
-            "club": null,
+            "club": "Olympiacos",
             "number": 9
           },
           {
             "name": "Bryan Ruiz",
             "position": "FW",
-            "club": null,
+            "club": "PSV Eindhoven",
             "number": 10
           },
           {
             "name": "Michael Barrantes",
             "position": "MF",
-            "club": null,
+            "club": "Aalesund FK",
             "number": 11
           },
           {
             "name": "Waylon Francis",
             "position": "DF",
-            "club": null,
+            "club": "Columbus Crew",
             "number": 12
           },
           {
             "name": "Óscar Granados",
             "position": "MF",
-            "club": null,
+            "club": "Herediano",
             "number": 13
           },
           {
             "name": "Randall Brenes",
             "position": "FW",
-            "club": null,
+            "club": "Cartagines",
             "number": 14
           },
           {
             "name": "Júnior Díaz",
             "position": "DF",
-            "club": null,
+            "club": "FSV Mainz 05",
             "number": 15
           },
           {
             "name": "Cristian Gamboa",
             "position": "DF",
-            "club": null,
+            "club": "Rosenborg BK",
             "number": 16
           },
           {
             "name": "Yeltsin Tejeda",
             "position": "MF",
-            "club": null,
+            "club": "Deportivo Saprissa",
             "number": 17
           },
           {
             "name": "Patrick Pemberton",
             "position": "GK",
-            "club": null,
+            "club": "Alajuelense",
             "number": 18
           },
           {
             "name": "Roy Miller",
             "position": "DF",
-            "club": null,
+            "club": "N.Y. Red Bulls",
             "number": 19
           },
           {
             "name": "Diego Calvo",
             "position": "MF",
-            "club": null,
+            "club": "Vålerenga",
             "number": 20
           },
           {
             "name": "Marco Ureña",
             "position": "FW",
-            "club": null,
+            "club": "Kuban Krasnodar",
             "number": 21
           },
           {
             "name": "José Miguel Cubero",
             "position": "MF",
-            "club": null,
+            "club": "Herediano",
             "number": 22
           },
           {
             "name": "Daniel Cambronero",
             "position": "GK",
-            "club": null,
+            "club": "Herediano",
             "number": 23
           }
         ]
@@ -8989,139 +8989,139 @@
           {
             "name": "Diego Benaglio",
             "position": "GK",
-            "club": null,
+            "club": "VfL Wolfsburg",
             "number": 1
           },
           {
             "name": "Stephan Lichtsteiner",
             "position": "DF",
-            "club": null,
+            "club": "Juventus",
             "number": 2
           },
           {
             "name": "Reto Ziegler",
             "position": "DF",
-            "club": null,
+            "club": "Sassuolo",
             "number": 3
           },
           {
             "name": "Philippe Senderos",
             "position": "DF",
-            "club": null,
+            "club": "Valencia",
             "number": 4
           },
           {
             "name": "Steve von Bergen",
             "position": "DF",
-            "club": null,
+            "club": "Young Boys Bern",
             "number": 5
           },
           {
             "name": "Michael Lang",
             "position": "DF",
-            "club": null,
+            "club": "Grasshopper",
             "number": 6
           },
           {
             "name": "Tranquillo Barnetta",
             "position": "MF",
-            "club": null,
+            "club": "Eintracht Frankfurt",
             "number": 7
           },
           {
             "name": "Gökhan Inler",
             "position": "MF",
-            "club": null,
+            "club": "Napoli",
             "number": 8
           },
           {
             "name": "Haris Seferovic",
             "position": "FW",
-            "club": null,
+            "club": "Real Sociedad",
             "number": 9
           },
           {
             "name": "Granit Xhaka",
             "position": "MF",
-            "club": null,
+            "club": "Borussia M'gladbach",
             "number": 10
           },
           {
             "name": "Valon Behrami",
             "position": "MF",
-            "club": null,
+            "club": "Napoli",
             "number": 11
           },
           {
             "name": "Yann Sommer",
             "position": "GK",
-            "club": null,
+            "club": "Basel",
             "number": 12
           },
           {
             "name": "Ricardo Rodríguez",
             "position": "DF",
-            "club": null,
+            "club": "VfL Wolfsburg",
             "number": 13
           },
           {
             "name": "Valentin Stocker",
             "position": "MF",
-            "club": null,
+            "club": "Basel",
             "number": 14
           },
           {
             "name": "Blerim Džemaili",
             "position": "MF",
-            "club": null,
+            "club": "Napoli",
             "number": 15
           },
           {
             "name": "Gélson Fernandes",
             "position": "MF",
-            "club": null,
+            "club": "SC Freiburg",
             "number": 16
           },
           {
             "name": "Mario Gavranović",
             "position": "FW",
-            "club": null,
+            "club": "Zürich",
             "number": 17
           },
           {
             "name": "Admir Mehmedi",
             "position": "FW",
-            "club": null,
+            "club": "SC Freiburg",
             "number": 18
           },
           {
             "name": "Josip Drmić",
             "position": "FW",
-            "club": null,
+            "club": "Nürnberg",
             "number": 19
           },
           {
             "name": "Johan Djourou",
             "position": "DF",
-            "club": null,
+            "club": "Hamburger SV",
             "number": 20
           },
           {
             "name": "Roman Bürki",
             "position": "GK",
-            "club": null,
+            "club": "Grasshopper",
             "number": 21
           },
           {
             "name": "Fabian Schär",
             "position": "DF",
-            "club": null,
+            "club": "Basel",
             "number": 22
           },
           {
             "name": "Xherdan Shaqiri",
             "position": "MF",
-            "club": null,
+            "club": "Bayern Munich",
             "number": 23
           }
         ]
@@ -9579,139 +9579,139 @@
           {
             "name": "Mathew Ryan",
             "position": "GK",
-            "club": null,
+            "club": "Brighton HA",
             "number": 1
           },
           {
             "name": "Miloš Degenek",
             "position": "DF",
-            "club": null,
+            "club": "Yokohama F-Marinos",
             "number": 2
           },
           {
             "name": "James Meredith",
             "position": "DF",
-            "club": null,
+            "club": "Millwall",
             "number": 3
           },
           {
             "name": "Tim Cahill",
             "position": "FW",
-            "club": null,
+            "club": "Millwall",
             "number": 4
           },
           {
             "name": "Mark Milligan",
             "position": "DF",
-            "club": null,
+            "club": "Al-Ahli",
             "number": 5
           },
           {
             "name": "Matthew Jurman",
             "position": "DF",
-            "club": null,
+            "club": "Suwon Bluewings",
             "number": 6
           },
           {
             "name": "Mathew Leckie",
             "position": "FW",
-            "club": null,
+            "club": "Hertha BSC Berlin",
             "number": 7
           },
           {
             "name": "Massimo Luongo",
             "position": "MF",
-            "club": null,
+            "club": "Queens Park Rangers",
             "number": 8
           },
           {
             "name": "Tomi Juric",
             "position": "FW",
-            "club": null,
+            "club": "FC Luzern",
             "number": 9
           },
           {
             "name": "Robbie Kruse",
             "position": "FW",
-            "club": null,
+            "club": "VfL Bochum",
             "number": 10
           },
           {
             "name": "Andrew Nabbout",
             "position": "FW",
-            "club": null,
+            "club": "Urawa Reds",
             "number": 11
           },
           {
             "name": "Brad Jones",
             "position": "GK",
-            "club": null,
+            "club": "Feyenoord",
             "number": 12
           },
           {
             "name": "Aaron Mooy",
             "position": "MF",
-            "club": null,
+            "club": "Huddersfield Town",
             "number": 13
           },
           {
             "name": "Jamie Maclaren",
             "position": "FW",
-            "club": null,
+            "club": "Hibernian",
             "number": 14
           },
           {
             "name": "Mile Jedinak",
             "position": "MF",
-            "club": null,
+            "club": "Aston Villa",
             "number": 15
           },
           {
             "name": "Aziz Behich",
             "position": "DF",
-            "club": null,
+            "club": "Bursaspor",
             "number": 16
           },
           {
             "name": "Daniel Arzani",
             "position": "FW",
-            "club": null,
+            "club": "Melbourne City",
             "number": 17
           },
           {
             "name": "Danny Vukovic",
             "position": "GK",
-            "club": null,
+            "club": "Racing Genk",
             "number": 18
           },
           {
             "name": "Josh Risdon",
             "position": "DF",
-            "club": null,
+            "club": "Western Sydney Wanderers",
             "number": 19
           },
           {
             "name": "Trent Sainsbury",
             "position": "DF",
-            "club": null,
+            "club": "Grasshoppers",
             "number": 20
           },
           {
             "name": "Dimitri Petratos",
             "position": "FW",
-            "club": null,
+            "club": "Newcastle Jets",
             "number": 21
           },
           {
             "name": "Jackson Irvine",
             "position": "MF",
-            "club": null,
+            "club": "Hull City",
             "number": 22
           },
           {
             "name": "Tom Rogic",
             "position": "MF",
-            "club": null,
+            "club": "Glasgow Celtic",
             "number": 23
           }
         ]
@@ -9873,139 +9873,139 @@
           {
             "name": "Alisson",
             "position": "GK",
-            "club": null,
+            "club": "AS Roma",
             "number": 1
           },
           {
             "name": "Thiago Silva",
             "position": "DF",
-            "club": null,
+            "club": "Paris St Germain",
             "number": 2
           },
           {
             "name": "Miranda",
             "position": "DF",
-            "club": null,
+            "club": "Internazionale",
             "number": 3
           },
           {
             "name": "Pedro Geromel",
             "position": "DF",
-            "club": null,
+            "club": "Gremio",
             "number": 4
           },
           {
             "name": "Casemiro",
             "position": "MF",
-            "club": null,
+            "club": "Real Madrid",
             "number": 5
           },
           {
             "name": "Filipe Luís",
             "position": "DF",
-            "club": null,
+            "club": "Atletico Madrid",
             "number": 6
           },
           {
             "name": "Douglas Costa",
             "position": "FW",
-            "club": null,
+            "club": "Juventus",
             "number": 7
           },
           {
             "name": "Renato Augusto",
             "position": "MF",
-            "club": null,
+            "club": "Beijing Guoan",
             "number": 8
           },
           {
             "name": "Gabriel Jesus",
             "position": "FW",
-            "club": null,
+            "club": "Manchester City",
             "number": 9
           },
           {
             "name": "Neymar",
             "position": "FW",
-            "club": null,
+            "club": "Paris St Germain",
             "number": 10
           },
           {
             "name": "Philippe Coutinho",
             "position": "MF",
-            "club": null,
+            "club": "Barcelona",
             "number": 11
           },
           {
             "name": "Marcelo",
             "position": "DF",
-            "club": null,
+            "club": "Real Madrid",
             "number": 12
           },
           {
             "name": "Marquinhos",
             "position": "DF",
-            "club": null,
+            "club": "Paris St Germain",
             "number": 13
           },
           {
             "name": "Danilo",
             "position": "DF",
-            "club": null,
+            "club": "Manchester City",
             "number": 14
           },
           {
             "name": "Paulinho",
             "position": "MF",
-            "club": null,
+            "club": "Barcelona",
             "number": 15
           },
           {
             "name": "Cássio",
             "position": "GK",
-            "club": null,
+            "club": "Corinthians",
             "number": 16
           },
           {
             "name": "Fernandinho",
             "position": "MF",
-            "club": null,
+            "club": "Manchester City",
             "number": 17
           },
           {
             "name": "Fred",
             "position": "MF",
-            "club": null,
+            "club": "Shakhtar Donetsk",
             "number": 18
           },
           {
             "name": "Willian",
             "position": "MF",
-            "club": null,
+            "club": "Chelsea",
             "number": 19
           },
           {
             "name": "Roberto Firmino",
             "position": "FW",
-            "club": null,
+            "club": "Liverpool",
             "number": 20
           },
           {
             "name": "Taison",
             "position": "FW",
-            "club": null,
+            "club": "Shakhtar Donetsk",
             "number": 21
           },
           {
             "name": "Fagner",
             "position": "DF",
-            "club": null,
+            "club": "Corinthians",
             "number": 22
           },
           {
             "name": "Ederson",
             "position": "GK",
-            "club": null,
+            "club": "Manchester City",
             "number": 23
           }
         ]
@@ -10020,139 +10020,139 @@
           {
             "name": "David Ospina",
             "position": "GK",
-            "club": null,
+            "club": "Arsenal",
             "number": 1
           },
           {
             "name": "Cristián Zapata",
             "position": "DF",
-            "club": null,
+            "club": "AC Milan",
             "number": 2
           },
           {
             "name": "Óscar Murillo",
             "position": "DF",
-            "club": null,
+            "club": "CF Pachuca",
             "number": 3
           },
           {
             "name": "Santiago Arias",
             "position": "DF",
-            "club": null,
+            "club": "PSV Eindhoven",
             "number": 4
           },
           {
             "name": "Wilmar Barrios",
             "position": "MF",
-            "club": null,
+            "club": "Boca Juniors",
             "number": 5
           },
           {
             "name": "Carlos Sánchez",
             "position": "MF",
-            "club": null,
+            "club": "Espanyol",
             "number": 6
           },
           {
             "name": "Carlos Bacca",
             "position": "FW",
-            "club": null,
+            "club": "Villarreal",
             "number": 7
           },
           {
             "name": "Abel Aguilar",
             "position": "MF",
-            "club": null,
+            "club": "Deportivo Cali",
             "number": 8
           },
           {
             "name": "Radamel Falcao",
             "position": "FW",
-            "club": null,
+            "club": "AS Monaco",
             "number": 9
           },
           {
             "name": "James Rodríguez",
             "position": "MF",
-            "club": null,
+            "club": "Bayern Munich",
             "number": 10
           },
           {
             "name": "Juan Cuadrado",
             "position": "MF",
-            "club": null,
+            "club": "Juventus",
             "number": 11
           },
           {
             "name": "Camilo Vargas",
             "position": "GK",
-            "club": null,
+            "club": "Deportivo Cali",
             "number": 12
           },
           {
             "name": "Yerry Mina",
             "position": "DF",
-            "club": null,
+            "club": "Barcelona",
             "number": 13
           },
           {
             "name": "Luis Muriel",
             "position": "FW",
-            "club": null,
+            "club": "Sevilla",
             "number": 14
           },
           {
             "name": "Mateus Uribe",
             "position": "MF",
-            "club": null,
+            "club": "Club America",
             "number": 15
           },
           {
             "name": "Jefferson Lerma",
             "position": "MF",
-            "club": null,
+            "club": "Levante",
             "number": 16
           },
           {
             "name": "Johan Mojica",
             "position": "DF",
-            "club": null,
+            "club": "Girona",
             "number": 17
           },
           {
             "name": "Farid Díaz",
             "position": "DF",
-            "club": null,
+            "club": "Olimpia",
             "number": 18
           },
           {
             "name": "Miguel Borja",
             "position": "FW",
-            "club": null,
+            "club": "Palmeiras",
             "number": 19
           },
           {
             "name": "Juan Fernando Quintero",
             "position": "MF",
-            "club": null,
+            "club": "River Plate",
             "number": 20
           },
           {
             "name": "José Izquierdo",
             "position": "FW",
-            "club": null,
+            "club": "Brighton HA",
             "number": 21
           },
           {
             "name": "José Fernando Cuadrado",
             "position": "GK",
-            "club": null,
+            "club": "Once Caldas",
             "number": 22
           },
           {
             "name": "Davinson Sánchez",
             "position": "DF",
-            "club": null,
+            "club": "Tottenham Hotspur",
             "number": 23
           }
         ]
@@ -10167,139 +10167,139 @@
           {
             "name": "Keylor Navas",
             "position": "GK",
-            "club": null,
+            "club": "Real Madrid",
             "number": 1
           },
           {
             "name": "Jhonny Acosta",
             "position": "DF",
-            "club": null,
+            "club": "Rionegro Aguilas",
             "number": 2
           },
           {
             "name": "Giancarlo González",
             "position": "DF",
-            "club": null,
+            "club": "Bologna",
             "number": 3
           },
           {
             "name": "Ian Smith",
             "position": "DF",
-            "club": null,
+            "club": "IFK Norrköping",
             "number": 4
           },
           {
             "name": "Celso Borges",
             "position": "MF",
-            "club": null,
+            "club": "Deportivo La Coruña",
             "number": 5
           },
           {
             "name": "Óscar Duarte",
             "position": "DF",
-            "club": null,
+            "club": "Espanyol",
             "number": 6
           },
           {
             "name": "Christian Bolaños",
             "position": "MF",
-            "club": null,
+            "club": "Deportivo Saprissa",
             "number": 7
           },
           {
             "name": "Bryan Oviedo",
             "position": "DF",
-            "club": null,
+            "club": "Sunderland",
             "number": 8
           },
           {
             "name": "Daniel Colindres",
             "position": "MF",
-            "club": null,
+            "club": "Deportivo Saprissa",
             "number": 9
           },
           {
             "name": "Bryan Ruiz",
             "position": "MF",
-            "club": null,
+            "club": "Sporting Lisbon",
             "number": 10
           },
           {
             "name": "Johan Venegas",
             "position": "FW",
-            "club": null,
+            "club": "Deportivo Saprissa",
             "number": 11
           },
           {
             "name": "Joel Campbell",
             "position": "FW",
-            "club": null,
+            "club": "Real Betis",
             "number": 12
           },
           {
             "name": "Rodney Wallace",
             "position": "MF",
-            "club": null,
+            "club": "New York City",
             "number": 13
           },
           {
             "name": "Randall Azofeifa",
             "position": "MF",
-            "club": null,
+            "club": "Herediano",
             "number": 14
           },
           {
             "name": "Francisco Calvo",
             "position": "DF",
-            "club": null,
+            "club": "Minnesota United",
             "number": 15
           },
           {
             "name": "Cristian Gamboa",
             "position": "DF",
-            "club": null,
+            "club": "Glasgow Celtic",
             "number": 16
           },
           {
             "name": "Yeltsin Tejeda",
             "position": "MF",
-            "club": null,
+            "club": "Lausanne",
             "number": 17
           },
           {
             "name": "Patrick Pemberton",
             "position": "GK",
-            "club": null,
+            "club": "Alajuelense",
             "number": 18
           },
           {
             "name": "Kendall Waston",
             "position": "DF",
-            "club": null,
+            "club": "Vancouver Whitecaps",
             "number": 19
           },
           {
             "name": "David Guzmán",
             "position": "MF",
-            "club": null,
+            "club": "Portland Timbers",
             "number": 20
           },
           {
             "name": "Marco Ureña",
             "position": "FW",
-            "club": null,
+            "club": "Los Angeles FC",
             "number": 21
           },
           {
             "name": "Kenner Gutiérrez",
             "position": "DF",
-            "club": null,
+            "club": "Alajuelense",
             "number": 22
           },
           {
             "name": "Leonel Moreira",
             "position": "GK",
-            "club": null,
+            "club": "Herediano",
             "number": 23
           }
         ]
@@ -10461,139 +10461,139 @@
           {
             "name": "Kasper Schmeichel",
             "position": "GK",
-            "club": null,
+            "club": "Leicester City",
             "number": 1
           },
           {
             "name": "Michael Krohn-Dehli",
             "position": "MF",
-            "club": null,
+            "club": "Deportivo La Coruña",
             "number": 2
           },
           {
             "name": "Jannik Vestergaard",
             "position": "DF",
-            "club": null,
+            "club": "Bor. Mönchengladbach",
             "number": 3
           },
           {
             "name": "Simon Kjær",
             "position": "DF",
-            "club": null,
+            "club": "Sevilla",
             "number": 4
           },
           {
             "name": "Jonas Knudsen",
             "position": "DF",
-            "club": null,
+            "club": "Ipswich Town",
             "number": 5
           },
           {
             "name": "Andreas Christensen",
             "position": "DF",
-            "club": null,
+            "club": "Chelsea",
             "number": 6
           },
           {
             "name": "William Kvist",
             "position": "MF",
-            "club": null,
+            "club": "FC Copenhagen",
             "number": 7
           },
           {
             "name": "Thomas Delaney",
             "position": "MF",
-            "club": null,
+            "club": "Werder Bremen",
             "number": 8
           },
           {
             "name": "Nicolai Jørgensen",
             "position": "FW",
-            "club": null,
+            "club": "Feyenoord",
             "number": 9
           },
           {
             "name": "Christian Eriksen",
             "position": "MF",
-            "club": null,
+            "club": "Tottenham Hotspur",
             "number": 10
           },
           {
             "name": "Martin Braithwaite",
             "position": "FW",
-            "club": null,
+            "club": "Girondins Bordeaux",
             "number": 11
           },
           {
             "name": "Kasper Dolberg",
             "position": "FW",
-            "club": null,
+            "club": "Ajax",
             "number": 12
           },
           {
             "name": "Mathias Jørgensen",
             "position": "DF",
-            "club": null,
+            "club": "Huddersfield Town",
             "number": 13
           },
           {
             "name": "Henrik Dalsgaard",
             "position": "DF",
-            "club": null,
+            "club": "Brentford",
             "number": 14
           },
           {
             "name": "Viktor Fischer",
             "position": "FW",
-            "club": null,
+            "club": "FC Copenhagen",
             "number": 15
           },
           {
             "name": "Jonas Lössl",
             "position": "GK",
-            "club": null,
+            "club": "Huddersfield Town",
             "number": 16
           },
           {
             "name": "Jens Stryger Larsen",
             "position": "DF",
-            "club": null,
+            "club": "Udinese",
             "number": 17
           },
           {
             "name": "Lukas Lerager",
             "position": "MF",
-            "club": null,
+            "club": "Girondins Bordeaux",
             "number": 18
           },
           {
             "name": "Lasse Schöne",
             "position": "MF",
-            "club": null,
+            "club": "Ajax",
             "number": 19
           },
           {
             "name": "Yussuf Poulsen",
             "position": "FW",
-            "club": null,
+            "club": "RB Leipzig",
             "number": 20
           },
           {
             "name": "Andreas Cornelius",
             "position": "FW",
-            "club": null,
+            "club": "Atalanta Bergamo",
             "number": 21
           },
           {
             "name": "Frederik Rønnow",
             "position": "GK",
-            "club": null,
+            "club": "Brøndby",
             "number": 22
           },
           {
             "name": "Pione Sisto",
             "position": "FW",
-            "club": null,
+            "club": "Celta Vigo",
             "number": 23
           }
         ]
@@ -12225,139 +12225,139 @@
           {
             "name": "Pedro Gallese",
             "position": "GK",
-            "club": null,
+            "club": "Veracruz",
             "number": 1
           },
           {
             "name": "Alberto Rodríguez",
             "position": "DF",
-            "club": null,
+            "club": "Atletico Junior",
             "number": 2
           },
           {
             "name": "Aldo Corzo",
             "position": "DF",
-            "club": null,
+            "club": "Universitario",
             "number": 3
           },
           {
             "name": "Anderson Santamaría",
             "position": "DF",
-            "club": null,
+            "club": "Puebla FC",
             "number": 4
           },
           {
             "name": "Miguel Araujo",
             "position": "DF",
-            "club": null,
+            "club": "Alianza Lima",
             "number": 5
           },
           {
             "name": "Miguel Trauco",
             "position": "DF",
-            "club": null,
+            "club": "Flamengo",
             "number": 6
           },
           {
             "name": "Paolo Hurtado",
             "position": "MF",
-            "club": null,
+            "club": "Guimaraes",
             "number": 7
           },
           {
             "name": "Christian Cueva",
             "position": "MF",
-            "club": null,
+            "club": "Sao Paulo",
             "number": 8
           },
           {
             "name": "Paolo Guerrero",
             "position": "FW",
-            "club": null,
+            "club": "Flamengo",
             "number": 9
           },
           {
             "name": "Jefferson Farfán",
             "position": "FW",
-            "club": null,
+            "club": "Lokomotiv Moscow",
             "number": 10
           },
           {
             "name": "Raúl Ruidíaz",
             "position": "FW",
-            "club": null,
+            "club": "Monarcas Morella",
             "number": 11
           },
           {
             "name": "Carlos Cáceda",
             "position": "GK",
-            "club": null,
+            "club": "Deportivo Municipal",
             "number": 12
           },
           {
             "name": "Renato Tapia",
             "position": "MF",
-            "club": null,
+            "club": "Feyenoord",
             "number": 13
           },
           {
             "name": "Andy Polo",
             "position": "MF",
-            "club": null,
+            "club": "Portland Timbers",
             "number": 14
           },
           {
             "name": "Christian Ramos",
             "position": "DF",
-            "club": null,
+            "club": "Veracruz",
             "number": 15
           },
           {
             "name": "Wilder Cartagena",
             "position": "MF",
-            "club": null,
+            "club": "Veracruz",
             "number": 16
           },
           {
             "name": "Luis Advíncula",
             "position": "DF",
-            "club": null,
+            "club": "Lobos BUAP",
             "number": 17
           },
           {
             "name": "André Carrillo",
             "position": "FW",
-            "club": null,
+            "club": "Watford",
             "number": 18
           },
           {
             "name": "Yoshimar Yotún",
             "position": "MF",
-            "club": null,
+            "club": "Orlando City",
             "number": 19
           },
           {
             "name": "Edison Flores",
             "position": "FW",
-            "club": null,
+            "club": "Aalborg BK",
             "number": 20
           },
           {
             "name": "José Carvallo",
             "position": "GK",
-            "club": null,
+            "club": "Universidad Tecnica",
             "number": 21
           },
           {
             "name": "Nilson Loyola",
             "position": "DF",
-            "club": null,
+            "club": "FC Melgar",
             "number": 22
           },
           {
             "name": "Pedro Aquino",
             "position": "MF",
-            "club": null,
+            "club": "Lobos BUAP",
             "number": 23
           }
         ]
@@ -13842,139 +13842,139 @@
           {
             "name": "Farouk Ben Mustapha",
             "position": "GK",
-            "club": null,
+            "club": "Al-Shabab",
             "number": 1
           },
           {
             "name": "Syam Ben Youssef",
             "position": "DF",
-            "club": null,
+            "club": "Kasimpasa",
             "number": 2
           },
           {
             "name": "Yohan Benalouane",
             "position": "DF",
-            "club": null,
+            "club": "Leicester City",
             "number": 3
           },
           {
             "name": "Yassine Meriah",
             "position": "DF",
-            "club": null,
+            "club": "CS Sfaxien",
             "number": 4
           },
           {
             "name": "Oussama Haddadi",
             "position": "DF",
-            "club": null,
+            "club": "Dijon",
             "number": 5
           },
           {
             "name": "Rami Bedoui",
             "position": "DF",
-            "club": null,
+            "club": "Etoile du Sahel",
             "number": 6
           },
           {
             "name": "Saîf-Eddine Khaoui",
             "position": "FW",
-            "club": null,
+            "club": "Troyes",
             "number": 7
           },
           {
             "name": "Fakhreddine Ben Youssef",
             "position": "FW",
-            "club": null,
+            "club": "Al-Ettifaq",
             "number": 8
           },
           {
             "name": "Anice Badri",
             "position": "MF",
-            "club": null,
+            "club": "Esperance",
             "number": 9
           },
           {
             "name": "Wahbi Khazri",
             "position": "FW",
-            "club": null,
+            "club": "Rennes",
             "number": 10
           },
           {
             "name": "Dylan Bronn",
             "position": "DF",
-            "club": null,
+            "club": "AA Gent",
             "number": 11
           },
           {
             "name": "Ali Maâloul",
             "position": "DF",
-            "club": null,
+            "club": "Al-Ahly Cairo",
             "number": 12
           },
           {
             "name": "Ferjani Sassi",
             "position": "MF",
-            "club": null,
+            "club": "Al-Nasr",
             "number": 13
           },
           {
             "name": "Mohamed Amine Ben Amor",
             "position": "MF",
-            "club": null,
+            "club": "Al-Ahli",
             "number": 14
           },
           {
             "name": "Ahmed Khalil",
             "position": "FW",
-            "club": null,
+            "club": "Club Africain",
             "number": 15
           },
           {
             "name": "Aymen Mathlouthi",
             "position": "GK",
-            "club": null,
+            "club": "Al-Batin",
             "number": 16
           },
           {
             "name": "Ellyes Skhiri",
             "position": "MF",
-            "club": null,
+            "club": "Montpellier",
             "number": 17
           },
           {
             "name": "Bassem Srarfi",
             "position": "FW",
-            "club": null,
+            "club": "OGC Nice",
             "number": 18
           },
           {
             "name": "Saber Khalifa",
             "position": "FW",
-            "club": null,
+            "club": "Club Africain",
             "number": 19
           },
           {
             "name": "Ghailene Chaalali",
             "position": "FW",
-            "club": null,
+            "club": "Esperance",
             "number": 20
           },
           {
             "name": "Hamdi Nagguez",
             "position": "DF",
-            "club": null,
+            "club": "Zamalek",
             "number": 21
           },
           {
             "name": "Mouez Hassen",
             "position": "GK",
-            "club": null,
+            "club": "Chateauroux",
             "number": 22
           },
           {
             "name": "Naïm Sliti",
             "position": "FW",
-            "club": null,
+            "club": "Dijon",
             "number": 23
           }
         ]
