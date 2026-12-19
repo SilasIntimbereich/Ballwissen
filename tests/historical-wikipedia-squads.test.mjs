@@ -134,7 +134,7 @@ test("normalizes documented historical club aliases without merging ambiguous Ol
     ["Kardemir Karabükspor","Karabükspor"],
     ["Newcastle Jets","Newcastle Utd Jets"],
     ["JEF United","JEF United Ichihara"],
-    ["Al Ahli","Al-Ahli Doha"],
+    ["Ahli","Ahli Doha"],
     ["Sheffield United","Sheeld United"],
     ["Sheffield United","Shefield United"],
     ["Zenit St Petersburg","Zenit Saint Petersburg"],
