@@ -176,6 +176,6 @@ test("normalizes historical dates of birth across archive formats", () => {
 
 
 test("repairs FIFA PDF fi ligature extraction in club names", () => {
-  assert.equal(normalizeHistoricalClub("SL Ben\\u0000ca"), "benfica");
+  assert.equal(normalizeHistoricalClub("SL Ben\u0000ca"), "benfica");
   assert.equal(normalizeHistoricalClub("VfB Stuttgart"), "stuttgart");
 });
