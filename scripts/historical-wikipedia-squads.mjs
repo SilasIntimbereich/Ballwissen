@@ -191,7 +191,7 @@ export function normalizeHistoricalClub(value) {
     legiawarzaw: "legiawarszawa",
     spalferrara: "spal",
     alnasr: "nassr",
-    zenitstpetersburg: "zenitsaintpetersburg",
+    zenitstpetersburg: "zenitstpetersburg",
     "1fcnuremberg": "nurnberg",
     ulsanhyundaihorangi: "ulsanhyundai",
     busanicons: "busanipark",
