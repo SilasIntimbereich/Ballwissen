@@ -52,8 +52,8 @@ test("parses country squads nested beneath World Cup group headings",()=>{
   <h2><span class="mw-headline">Group B</span></h2>
  `;
  const parsed=parseWikipediaSquads(html,teams);
- assert.deepEqual(parsed.get("egypt-2018"),[{number:1,position:"GK",name:"Essam El Hadary",club:"Al Taawoun"}]);
- assert.deepEqual(parsed.get("russia-2018"),[{number:1,position:"GK",name:"Igor Akinfeev",club:"CSKA Moscow"}]);
+ assert.deepEqual(parsed.get("egypt-2018"),[{number:1,position:"GK",name:"Essam El Hadary",dob:null,club:"Al Taawoun"}]);
+ assert.deepEqual(parsed.get("russia-2018"),[{number:1,position:"GK",name:"Igor Akinfeev",dob:null,club:"CSKA Moscow"}]);
 });
 
 
