@@ -30,5 +30,5 @@ test("every source-listed player name is accepted in the correct squad slot",()=
   }
   assert.equal(round.found.size,team.players.length,team.id+" should be fully guessable");
  }
- assert.equal(checked,5759,"the game should validate every one of the 5,759 source player records");
+ assert.equal(checked,4287,"the game should validate every one of the 4,287 supported source player records");
 });

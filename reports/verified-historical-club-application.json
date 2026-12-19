@@ -84,30 +84,6 @@
       ]
     },
     {
-      "year": 2002,
-      "teamId": "england-2002",
-      "teamName": "England",
-      "playerCount": 23,
-      "playerRowsUpdated": 0,
-      "sources": [
-        "https://www.planetworldcup.com/CUPS/2002/squad_eng02.html",
-        "https://en.wikipedia.org/wiki/2002_FIFA_World_Cup_squads",
-        "https://raw.githubusercontent.com/rsssf/tables/master/tables/2002full.txt"
-      ]
-    },
-    {
-      "year": 2002,
-      "teamId": "france-2002",
-      "teamName": "France",
-      "playerCount": 23,
-      "playerRowsUpdated": 0,
-      "sources": [
-        "https://www.planetworldcup.com/CUPS/2002/squad_fra02.html",
-        "https://en.wikipedia.org/wiki/2002_FIFA_World_Cup_squads",
-        "https://raw.githubusercontent.com/rsssf/tables/master/tables/2002full.txt"
-      ]
-    },
-    {
       "year": 2022,
       "teamId": "poland-2022",
       "teamName": "Poland",
@@ -666,186 +642,6 @@
       "reason": "Independent squad, club or position archives did not fully agree"
     },
     {
-      "year": 2002,
-      "teamId": "argentina-2002",
-      "teamName": "Argentina",
-      "reason": "Final RSSSF roster, Planet World Cup and Wikipedia club/position checks did not all agree"
-    },
-    {
-      "year": 2002,
-      "teamId": "belgium-2002",
-      "teamName": "Belgium",
-      "reason": "Final RSSSF roster, Planet World Cup and Wikipedia club/position checks did not all agree"
-    },
-    {
-      "year": 2002,
-      "teamId": "brazil-2002",
-      "teamName": "Brazil",
-      "reason": "Final RSSSF roster, Planet World Cup and Wikipedia club/position checks did not all agree"
-    },
-    {
-      "year": 2002,
-      "teamId": "cameroon-2002",
-      "teamName": "Cameroon",
-      "reason": "Final RSSSF roster, Planet World Cup and Wikipedia club/position checks did not all agree"
-    },
-    {
-      "year": 2002,
-      "teamId": "china-2002",
-      "teamName": "China",
-      "reason": "Final RSSSF roster, Planet World Cup and Wikipedia club/position checks did not all agree"
-    },
-    {
-      "year": 2002,
-      "teamId": "costa-rica-2002",
-      "teamName": "Costa Rica",
-      "reason": "Final RSSSF roster, Planet World Cup and Wikipedia club/position checks did not all agree"
-    },
-    {
-      "year": 2002,
-      "teamId": "croatia-2002",
-      "teamName": "Croatia",
-      "reason": "Final RSSSF roster, Planet World Cup and Wikipedia club/position checks did not all agree"
-    },
-    {
-      "year": 2002,
-      "teamId": "denmark-2002",
-      "teamName": "Denmark",
-      "reason": "Final RSSSF roster, Planet World Cup and Wikipedia club/position checks did not all agree"
-    },
-    {
-      "year": 2002,
-      "teamId": "ecuador-2002",
-      "teamName": "Ecuador",
-      "reason": "Final RSSSF roster, Planet World Cup and Wikipedia club/position checks did not all agree"
-    },
-    {
-      "year": 2002,
-      "teamId": "germany-2002",
-      "teamName": "Germany",
-      "reason": "Final RSSSF roster, Planet World Cup and Wikipedia club/position checks did not all agree"
-    },
-    {
-      "year": 2002,
-      "teamId": "italy-2002",
-      "teamName": "Italy",
-      "reason": "Final RSSSF roster, Planet World Cup and Wikipedia club/position checks did not all agree"
-    },
-    {
-      "year": 2002,
-      "teamId": "japan-2002",
-      "teamName": "Japan",
-      "reason": "Final RSSSF roster, Planet World Cup and Wikipedia club/position checks did not all agree"
-    },
-    {
-      "year": 2002,
-      "teamId": "mexico-2002",
-      "teamName": "Mexico",
-      "reason": "Final RSSSF roster, Planet World Cup and Wikipedia club/position checks did not all agree"
-    },
-    {
-      "year": 2002,
-      "teamId": "nigeria-2002",
-      "teamName": "Nigeria",
-      "reason": "Final RSSSF roster, Planet World Cup and Wikipedia club/position checks did not all agree"
-    },
-    {
-      "year": 2002,
-      "teamId": "paraguay-2002",
-      "teamName": "Paraguay",
-      "reason": "Final RSSSF roster, Planet World Cup and Wikipedia club/position checks did not all agree"
-    },
-    {
-      "year": 2002,
-      "teamId": "poland-2002",
-      "teamName": "Poland",
-      "reason": "Final RSSSF roster, Planet World Cup and Wikipedia club/position checks did not all agree"
-    },
-    {
-      "year": 2002,
-      "teamId": "portugal-2002",
-      "teamName": "Portugal",
-      "reason": "Final RSSSF roster, Planet World Cup and Wikipedia club/position checks did not all agree"
-    },
-    {
-      "year": 2002,
-      "teamId": "republic-of-ireland-2002",
-      "teamName": "Republic of Ireland",
-      "reason": "Final RSSSF roster, Planet World Cup and Wikipedia club/position checks did not all agree"
-    },
-    {
-      "year": 2002,
-      "teamId": "russia-2002",
-      "teamName": "Russia",
-      "reason": "Final RSSSF roster, Planet World Cup and Wikipedia club/position checks did not all agree"
-    },
-    {
-      "year": 2002,
-      "teamId": "saudi-arabia-2002",
-      "teamName": "Saudi Arabia",
-      "reason": "Final RSSSF roster, Planet World Cup and Wikipedia club/position checks did not all agree"
-    },
-    {
-      "year": 2002,
-      "teamId": "senegal-2002",
-      "teamName": "Senegal",
-      "reason": "Final RSSSF roster, Planet World Cup and Wikipedia club/position checks did not all agree"
-    },
-    {
-      "year": 2002,
-      "teamId": "slovenia-2002",
-      "teamName": "Slovenia",
-      "reason": "Final RSSSF roster, Planet World Cup and Wikipedia club/position checks did not all agree"
-    },
-    {
-      "year": 2002,
-      "teamId": "south-africa-2002",
-      "teamName": "South Africa",
-      "reason": "Final RSSSF roster, Planet World Cup and Wikipedia club/position checks did not all agree"
-    },
-    {
-      "year": 2002,
-      "teamId": "south-korea-2002",
-      "teamName": "South Korea",
-      "reason": "Final RSSSF roster, Planet World Cup and Wikipedia club/position checks did not all agree"
-    },
-    {
-      "year": 2002,
-      "teamId": "spain-2002",
-      "teamName": "Spain",
-      "reason": "Final RSSSF roster, Planet World Cup and Wikipedia club/position checks did not all agree"
-    },
-    {
-      "year": 2002,
-      "teamId": "sweden-2002",
-      "teamName": "Sweden",
-      "reason": "Final RSSSF roster, Planet World Cup and Wikipedia club/position checks did not all agree"
-    },
-    {
-      "year": 2002,
-      "teamId": "tunisia-2002",
-      "teamName": "Tunisia",
-      "reason": "Final RSSSF roster, Planet World Cup and Wikipedia club/position checks did not all agree"
-    },
-    {
-      "year": 2002,
-      "teamId": "turkey-2002",
-      "teamName": "Turkey",
-      "reason": "Final RSSSF roster, Planet World Cup and Wikipedia club/position checks did not all agree"
-    },
-    {
-      "year": 2002,
-      "teamId": "united-states-2002",
-      "teamName": "United States",
-      "reason": "Final RSSSF roster, Planet World Cup and Wikipedia club/position checks did not all agree"
-    },
-    {
-      "year": 2002,
-      "teamId": "uruguay-2002",
-      "teamName": "Uruguay",
-      "reason": "Final RSSSF roster, Planet World Cup and Wikipedia club/position checks did not all agree"
-    },
-    {
       "year": 2022,
       "teamId": "argentina-2022",
       "teamName": "Argentina",
@@ -1029,14 +825,14 @@
   "clearedTeams": [],
   "downgradedTeams": [],
   "summary": {
-    "appliedTeams": 11,
-    "skippedTeams": 149,
+    "appliedTeams": 9,
+    "skippedTeams": 119,
     "clearedTeams": 0,
     "downgradedTeams": 0,
     "playerRowsUpdated": 0,
     "playerRowsCleared": 0,
     "dataFileChanged": false,
     "auditLedgerChanged": true,
-    "verifiedLedgerTeams": 120
+    "verifiedLedgerTeams": 86
   }
 }

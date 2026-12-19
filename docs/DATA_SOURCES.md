@@ -1,6 +1,6 @@
 # Data sources and licensing
 
-## Historical men's World Cup squads (2002–2022)
+## Historical men's World Cup squads (2010–2022)
 Primary source: Fjelstul, Joshua C., *Fjelstul World Cup Database*, distributed through DataHub:
 https://datahub.io/football/worldcup
 
@@ -8,7 +8,7 @@ Stable CSV sources:
 - Squads: https://datahub.io/football/worldcup/_r/-/squads.csv
 - Tournaments: https://datahub.io/football/worldcup/_r/-/tournaments.csv
 
-The dataset documents one row per player per tournament squad, including team, player, shirt number and position. It does not contain tournament-time club fields. The importer filters men's tournaments for 2002, 2006, 2010, 2014, 2018 and 2022, then validates 32 teams and roster sizes before writing JSON. Historical club hints therefore remain blank until sourced independently.
+The dataset documents one row per player per tournament squad, including team, player, shirt number and position. It does not contain tournament-time club fields. The importer filters men's tournaments for 2010, 2014, 2018 and 2022, then validates 32 teams and roster sizes before writing JSON. Historical club hints therefore remain blank until sourced independently.
 
 License: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). Adapted historical data must retain attribution and share-alike licensing.
 
@@ -31,15 +31,13 @@ https://fdp.fifa.org/assetspublic/ce281/pdf/SquadLists-English.pdf
 The current imported snapshot matches FIFA's published overall total and team count. All 48 teams have complete 26-player audits against FIFA's final squad-list PDF and the independent OpenFootball-derived snapshot. The 30 November 2026 report records 48 teams with full source agreement and zero unresolved FIFA/source differences. The full team-level evidence, source discrepancies and corrections are recorded in `data/roster-audit.json` and `docs/ROSTER_AUDIT.md`. The PDF.js-based audit downloads FIFA's final 2026 PDF and compares all 48 team pages against the imported names, shirt numbers, positions and clubs; it runs automatically in GitHub Actions and produces a machine-readable discrepancy report. The CSV is a third-party structured snapshot, not a direct FIFA export.
 
 ## Independent audit sources
-- 2002: RSSSF squad archive https://www.rsssf.org/tables/2002full.html; FIFA-released roster transcription https://www.lacancha.com/Roster.html; contemporary club references for selected teams https://www.theguardian.com/football/2002/may/12/worldcupfootball2002.sport2
-- 2006: FIFA Data squad-list PDF https://www.fifadata.com/document/fwc/2006/PDF/FWC_2006_SquadLists.pdf
 - 2010: FIFA Data squad-list PDF https://www.fifadata.com/document/fwc/2010/PDF_BackUp_2010_06_13/FWC_2010_SquadLists.pdf
 - 2014: FIFA Data squad-list PDF https://www.fifadata.com/document/FWC/2014/pdf/FWC_2014_SquadLists.pdf
 - 2018: FIFA Data squad-list PDF https://www.fifadata.com/document/fwc/2018/pdf/FWC_2018_SQUADLISTS.pdf
 - 2022: FIFA official final squad-list PDF https://fdp.fifa.org/assetspublic/ce44/pdf/SquadLists-English.pdf
 - 2026: FIFA official final squad-list PDF https://fdp.fifa.org/assetspublic/ce281/pdf/SquadLists-English.pdf
 
-For 2006–2018, the located FIFA Data PDFs are mirrored on the FIFA Data domain; verify provenance and use RSSSF or another independent source for cross-checks. For 2002, the sources located so far do not yet provide a complete, authoritative club-at-tournament table for all 32 teams.
+For 2010–2018, the located FIFA Data PDFs are mirrored on the FIFA Data domain; verify provenance and use an independent source for cross-checks.
 
 ## Player rarity categories
 

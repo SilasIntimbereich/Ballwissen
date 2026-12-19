@@ -1,11 +1,11 @@
-Historical squads (2002–2022):
+Historical squads (2010–2022):
 Fjelstul, Joshua C., Fjelstul World Cup Database, via DataHub:
 https://datahub.io/football/worldcup
 License: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
 Adapted historical data must retain this attribution and the same license.
 
 Important field limitation:
-The DataHub squads.csv schema supplies team, player, position and shirt-number fields. It does not supply the club a player represented at the time of the tournament. FOOTBALL ARCADE therefore keeps unverified historical club fields null rather than inventing or substituting a current club. Club hints are enabled only for teams with complete independent player-level audit records. The current ledger has 44 verified historical teams; 148 historical teams remain open.
+The DataHub squads.csv schema supplies team, player, position and shirt-number fields. It does not supply the club a player represented at the time of the tournament. FOOTBALL ARCADE therefore keeps unverified historical club fields null rather than inventing or substituting a current club. Club hints are enabled only for teams with complete independent player-level audit records. The current historical ledger contains 38 verified teams.
 
 2026 structured squad snapshot:
 https://github.com/erickalfaro/world-cup-data-2026
@@ -24,4 +24,4 @@ https://inside.fifa.com/organisation/media-releases/world-cup-2026-48-squads-con
 The 2026 snapshot contains 1,248 rows across 48 teams, 26 per team. All 48 teams have complete player-level comparisons against FIFA's final squad PDF and the independent OpenFootball-derived snapshot, including shirt number, player identity, position and tournament-time club. The audit ledger records 1,248 player rows across 48 verified teams. The NBC Sports June 11 list is retained as a dated tertiary comparison; its differences are reported separately because injury replacements and classification changes occurred after that snapshot. The automated checker does not silently overwrite FIFA's final list.
 
 Current V4 delivery note:
-The local-first public build includes all 240 answer rosters in dist/data/practice-rosters.json so the game can run offline. This is intentionally unranked and player names are inspectable in the downloaded data. The server-side answer protection described in the Supabase migrations is reserved for a later online release and is not active in this build.
+The local-first public build includes all 176 answer rosters in dist/data/practice-rosters.json so the game can run offline. This is intentionally unranked and player names are inspectable in the downloaded data. The server-side answer protection described in the Supabase migrations is reserved for a later online release and is not active in this build.

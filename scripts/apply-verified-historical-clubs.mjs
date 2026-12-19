@@ -10,7 +10,6 @@ const rosterAudit = JSON.parse(await readFile("data/roster-audit.json", "utf8"))
 const fifaAudit = JSON.parse(await readFile("artifacts/historical-fifa-audit.json", "utf8"));
 const secondaryAudit = JSON.parse(await readFile("artifacts/historical-secondary-squad-audit.json", "utf8"));
 const audit2022 = JSON.parse(await readFile("artifacts/2022-independent-club-audit.json", "utf8"));
-const audit2002Clubs = JSON.parse(await readFile("artifacts/2002-club-audit.json", "utf8"));
 rosterAudit.teams ||= {};
 
 const report = {
@@ -190,22 +189,6 @@ for (const year of ["2010", "2014", "2018"]) {
     applyTeam(Number(year), teamAudit.teamId, candidateTeam.players || [], sources,
       teamAudit.playerChecks || [], fifaHeading, teamAudit.teamName);
   }
-}
-
-for (const teamAudit of audit2002Clubs.teams || []) {
-  if (!teamAudit.clubCandidatesComplete) {
-    report.skippedTeams.push({ year: 2002, teamId: teamAudit.teamId, teamName: teamAudit.teamName,
-      reason: "Final RSSSF roster, Planet World Cup and Wikipedia club/position checks did not all agree" });
-    continue;
-  }
-  const candidateTeam = candidates.tournaments?.["2002"]?.find(team => team.id === teamAudit.teamId);
-  if (!candidateTeam) {
-    report.skippedTeams.push({ year: 2002, teamId: teamAudit.teamId, reason: "Verified 2002 club candidate team missing" });
-    continue;
-  }
-  applyTeam(2002, teamAudit.teamId, candidateTeam.players || [],
-    [teamAudit.planetSource, "https://en.wikipedia.org/wiki/2002_FIFA_World_Cup_squads", "https://raw.githubusercontent.com/rsssf/tables/master/tables/2002full.txt"],
-    teamAudit.playerChecks || [], null, teamAudit.teamName);
 }
 
 const fifa2022 = fifaAudit.tournaments?.find(tournament => Number(tournament.year) === 2022);

@@ -2,12 +2,12 @@
 
 ## Current release: local-first and unranked
 
-The current V4 browser app is deliberately offline-first. It does not load Supabase configuration or call online game endpoints. All 240 World Cup squads and their 5,759 player records are bundled for local play. Because the answer rosters are included in the public static build, every mode is unranked and the answer data is inspectable.
+The current V4 browser app is deliberately offline-first. It does not load Supabase configuration or call online game endpoints. All 176 World Cup squads and their 4,287 player records are bundled for local play. Because the answer rosters are included in the public static build, every mode is unranked and the answer data is inspectable.
 
 Coverage:
-- 192 historical teams from 2002–2022, with 4,511 player records. Tournament-time club hints are included only for the 72 independently verified historical squads; all other historical squads keep those hints blank.
+- 128 historical teams from 2010–2022, with 3,039 player records. Tournament-time club hints are included only for the 38 independently verified historical squads; all other historical squads keep those hints blank.
 - 48 teams and 1,248 player records for 2026. All 48 teams have complete player-level review against FIFA's final squad-list PDF and the independent OpenFootball-derived snapshot, with zero unresolved differences.
-- Daily Common, Daily Niche and Daily Legendary use local squads, stable device-date selection and the 50-team exclusion list.
+- Daily Common, Daily Niche and Daily Legendary use local squads, stable device-date selection and the 31-team exclusion list.
 - Normal Easy, Normal Hard, Practice and World Cup Challenge work without an account. Practice has no timer.
 - Local statistics and settings are stored only on the current device.
 
@@ -20,7 +20,7 @@ npm test
 npm run build
 ~~~
 
-The test command validates source data, all 5,759 player names, the public build and the 240 local rosters. GitHub Actions also installs Chromium and runs the mobile browser smoke suite, including Give Up, timeout, all Daily tiers, settings, local stats and an offline reload.
+The test command validates source data, all 4,287 player names, the public build and the 176 local rosters. GitHub Actions also installs Chromium and runs the mobile browser smoke suite, including Give Up, timeout, all Daily tiers, settings, local stats and an offline reload.
 
 For the browser suite locally:
 
