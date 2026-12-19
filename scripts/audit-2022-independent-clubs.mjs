@@ -38,7 +38,7 @@ const clubAliases={
  minnesotau:"minnesotaunited",atlantau:"atlantaunited",swanseac:"swanseacity",shandonglunengtaishan:"shandongtaishan",esteghlaltehran:"esteghlal",sportingcharleroi:"charleroi",shababalahliclub:"shababalahlidubai",wydadac:"wydadcasablanca",ferencvarositc:"ferencvaros",smcaen:"caen",lququito:"lduquito",
  schalke04:"schalke",paoksaloniki:"paok",omonianicosia:"omonia",
  coventryc:"coventrycity",ipswicht:"ipswichtown",blackburnr:"blackburnrovers",charltona:"charltonathletic",
- alahlisaudi:"ahli",alkuwait:"kuwait",qpr:"qpr",unam:"unam",velezsarsfield:"velezsarsfield",psg:"parissaintgermain",river:"riverplate",tottenham:"tottenhamhotspur",brighton:"brightonhovealbion",wolves:"wolverhamptonwanderers",psv:"psveindhoven",westham:"westhamunited",antwerp:"royalantwerp",ob:"odense",herediano:"csherediano",alajuelense:"ldalajuelense",genk:"krcgenk",redstarbelgrade:"crvenazvezda",esperancedetunis:"esperance",leicester:"leicestercity",hannover:"hannover96",cotonsportdegaroua:"cotonsport",stgellen:"stgallen",gent:"kaagent",sepahann:"sepahan",shababalahli:"shababalahlidubai",sporting:"sportinglisbon",manutd:"manchesterunited",zenit:"zenitstpetersburg",salzburg:"redbullsalzburg",daejoncitizen:"daejeonhanacitizen",abha:"abhaclub",newyorkredbills:"newyorkredbulls",aprissa:"deportivosaprissa",saprissa:"deportivosaprissa",intermilan:"internazionale",zenitsaintpetersburg:"zenitstpetersburg",miltonkeynesdons:"mkdons"
+ alahlisaudi:"ahli",alkuwait:"kuwait",qpr:"qpr",unam:"unam",velezsarsfield:"velezsarsfield",psg:"parissaintgermain",river:"riverplate",tottenham:"tottenhamhotspur",brighton:"brightonhovealbion",wolves:"wolverhamptonwanderers",psv:"psveindhoven",westham:"westhamunited",antwerp:"royalantwerp",ob:"odense",herediano:"csherediano",alajuelense:"ldalajuelense",genk:"krcgenk",redstarbelgrade:"crvenazvezda",esperancedetunis:"esperance",leicester:"leicestercity",hannover:"hannover96",cotonsportdegaroua:"cotonsport",stgellen:"stgallen",gent:"kaagent",sepahann:"sepahan",shababalahli:"shababalahlidubai",sporting:"sportinglisbon",manutd:"manchesterunited",zenit:"zenitstpetersburg",salzburg:"redbullsalzburg",daejoncitizen:"daejeonhanacitizen",abha:"abhaclub",newyorkredbills:"newyorkredbulls",aprissa:"deportivosaprissa",saprissa:"deportivosaprissa",ahlidoha:"ahli",sheeldunited:"sheffieldunited",shefieldunited:"sheffieldunited",intermilan:"internazionale",zenitsaintpetersburg:"zenitstpetersburg",miltonkeynesdons:"mkdons"
 };
 
 function decode(value){
@@ -128,7 +128,7 @@ async function fetchText(url){
 const historical=JSON.parse(await readFile("data/historical-squads.json","utf8"));
 const fifaAudit=JSON.parse(await readFile("artifacts/historical-fifa-audit.json","utf8"));
 const teams=historical.tournaments["2022"]||[];
-const report={year:2022,primarySource:"https://fdp.fifa.org/assetspublic/ce44/pdf/SquadLists-English.pdf",secondarySource:SOURCE_INDEX,sourceDescription:"Wikipedia 2022 World Cup squad tables, independently compared with FIFA final squad lists",generatedAt:new Date().toISOString(),sourceStatus:"available",teams:[],summary:{}};
+const report={year:2022,primarySource:"https://fdp.fifa.org/assetspublic/ce44/pdf/SquadLists-English.pdf",secondarySource:SOURCE_INDEX,sourceDescription:"Wikipedia 2022 squad tables compared with FIFA final lists; loan and post-tournament contract changes are resolved only with dated official club evidence",generatedAt:new Date().toISOString(),sourceStatus:"available",teams:[],summary:{}};
 let indexHtml;
 try{indexHtml=await fetchText(SOURCE_INDEX);}catch(error){
  report.sourceStatus="unavailable";report.sourceError=String(error);
@@ -163,6 +163,14 @@ const manualNameAliases={
  "uruguay-2022":{18:["Maximiliano Gomez"]},
  "wales-2022":{18:["Jonathan Williams"],26:["Matt Smith"]}
 };
+const manualClubOverrides={
+ "costa-rica-2022":{
+  2:{club:"Cartaginés",source:"https://www.coloradorapids.com/rapids2/news/daniel-chacon-called-up-to-costa-rica-national-team-for-2022-fifa-world-cup",reason:"Colorado Rapids confirmed Chacón was loaned back to C.S. Cartaginés for the remainder of 2022; this was his active club at the World Cup, while the FIFA PDF lists his parent organization."}
+ },
+ "portugal-2022":{
+  7:{club:"Manchester United",source:"https://ir.manutd.com/~/media/Files/M/Manutd-IR/Governance%20Document/sept-2022-mu-plc-earnings-release-final.pdf",reason:"The FIFA squad PDF is dated 18 December and records Ronaldo as a free agent after his contract ended on 22 November. The tournament began on 20 November, when he was still a Manchester United player."}
+ }
+};
 const fifaTournament=fifaAudit.tournaments.find(t=>t.year===2022);
 let totalRows=0;
 for(const team of teams){
@@ -184,12 +192,15 @@ for(const team of teams){
   const aliases=manualNameAliases[team.id]?.[number]||[];
   const identityMatches=namesMatch(player.name,row.name)||namesMatch(fifa.sourceName,row.name)||aliases.some(alias=>namesMatch(alias,row.name));
   const fifaClub=String(fifa.clubAtTournament||"");
-  const clubMatches=Boolean(fifaClub.trim()&&String(row.club||"").trim()&&clubKey(fifaClub)&&clubKey(fifaClub)===clubKey(row.club));
+  const manualOverride=manualClubOverrides[team.id]?.[number]||null;
+  const clubMatches=manualOverride
+   ? Boolean(clubKey(manualOverride.club)&&clubKey(manualOverride.club)===clubKey(row.club))
+   : Boolean(fifaClub.trim()&&String(row.club||"").trim()&&clubKey(fifaClub)&&clubKey(fifaClub)===clubKey(row.club));
   const positionMatches=fifa.position===row.position;
   if(!identityMatches)item.mismatches.push({number,field:"name",datasetName:player.name,sourceName:row.name});
   if(!clubMatches)item.mismatches.push({number,field:"club",fifaClub,secondaryClub:row.club,canonicalFifaClub:clubKey(fifaClub),canonicalSecondaryClub:clubKey(row.club)});
   if(!positionMatches)item.positionDifferences.push({number,player:player.name,fifaPosition:fifa.position,secondaryPosition:row.position});
-  item.comparisons.push({number,playerName:player.name,secondaryName:row.name,identityMatches,fifaPosition:fifa.position,secondaryPosition:row.position,positionMatches,fifaClub,secondaryClub:row.club,clubMatches});
+  item.comparisons.push({number,playerName:player.name,secondaryName:row.name,identityMatches,fifaPosition:fifa.position,secondaryPosition:row.position,positionMatches,fifaClub,secondaryClub:row.club,clubMatches,clubAtTournamentOverride:manualOverride?.club||null,clubOverrideReason:manualOverride?.reason||null,clubOverrideSource:manualOverride?.source||null});
   if(clubMatches)item.clubMatches++;else item.clubMismatches++;
   if(!identityMatches)item.nameMismatches++;
  }
@@ -198,7 +209,7 @@ for(const team of teams){
  report.teams.push(item);
 }
 report.summary={sourceRows:totalRows,teamsFound:resolvedTeamCount,teams:report.teams.length,fullyCrossCheckedTeams:report.teams.filter(t=>t.fullyCrossChecked).length,clubMismatches:report.teams.reduce((n,t)=>n+t.clubMismatches,0),nameMismatches:report.teams.reduce((n,t)=>n+t.nameMismatches,0),positionDifferences:report.teams.reduce((n,t)=>n+t.comparisons.filter(x=>!x.positionMatches).length,0),
- positionMismatches:report.teams.reduce((n,t)=>n+t.positionDifferences.length,0),missingRows:report.teams.reduce((n,t)=>n+t.mismatches.filter(m=>m.field.startsWith("missing")).length,0)};
+ positionMismatches:report.teams.reduce((n,t)=>n+t.positionDifferences.length,0),manualClubOverrides:report.teams.reduce((n,t)=>n+t.comparisons.filter(x=>x.clubAtTournamentOverride).length,0),missingRows:report.teams.reduce((n,t)=>n+t.mismatches.filter(m=>m.field.startsWith("missing")).length,0)};
 await mkdir("artifacts",{recursive:true});
 await writeFile("artifacts/2022-independent-club-audit.json",JSON.stringify(report,null,2)+String.fromCharCode(10));
 console.log(JSON.stringify(report.summary,null,2));
