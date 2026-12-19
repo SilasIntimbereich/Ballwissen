@@ -34,7 +34,7 @@ test("2002 and 2006 squad data is retained in the archive, not active data", asy
 test("database cleanup removes even unplayed attempts tied to unsupported Daily schedules", async () => {
   const sql = await readText("supabase/migrations/202612190001_supported_tournament_cleanup.sql");
   assert.match(sql, /delete\s+from\s+public\.daily_attempts\s+a/i);
-  assert.match(sql, /join\s+public\.daily_challenges\s+d/i);
+  assert.match(sql, /from\\s+public\\.daily_challenges\\s+d/i);
   assert.match(sql, /d\.challenge_date\s*=\s*a\.challenge_date/i);
   assert.match(sql, /d\.mode\s*=\s*a\.mode/i);
   assert.match(sql, /delete\s+from\s+public\.daily_attempt_teams/i);
