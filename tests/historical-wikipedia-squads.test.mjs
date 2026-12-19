@@ -66,7 +66,7 @@ test("also supports deeper nested country headings",()=>{
   <h3>Group B</h3>
  `;
  const parsed=parseWikipediaSquads(html,teams);
- assert.deepEqual(parsed.get("egypt-2018"),[{number:1,position:"GK",name:"Essam El Hadary",club:"Al Taawoun"}]);
+ assert.deepEqual(parsed.get("egypt-2018"),[{number:1,position:"GK",name:"Essam El Hadary",dob:null,club:"Al Taawoun"}]);
 });
 
 test("normalizes documented historical club aliases without merging ambiguous Olimpia clubs",()=>{
