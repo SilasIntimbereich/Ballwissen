@@ -79,6 +79,8 @@ try{
  assert.match(await page.locator("#feedback").textContent(),/Already found/);
  await page.locator("#guess").fill("not a player");await page.locator("#guess").press("Enter");
  assert.match(await page.locator("#feedback").textContent(),/Not in this squad/);
+ assert.equal(await page.locator("#guess").inputValue(),"","rejected guesses should leave the input ready for the next attempt");
+ assert.equal(await page.locator("#guess").isEnabled(),true,"rejected guesses must not lock the input");
  await giveUp();
  assert.equal((await page.locator("#result-score").textContent()).trim(),"9 / 23");
  assert.equal(await page.locator(".player-card.missed").count(),14);
