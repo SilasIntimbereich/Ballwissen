@@ -210,7 +210,7 @@ $("#guess-form").addEventListener("submit",async event=>{
    const outcome=submitGuess(roundState,value,matches);
    if(outcome.status!=="correct"){
     $("#feedback").textContent=outcome.status==="duplicate"?"Already found.":"Not in this squad. Try another name.";
-    $("#guess").select();return;
+    $("#guess").value="";return;
    }
    const index=outcome.index,player=outcome.player;
    const card=document.querySelector('.player-card[data-index="'+index+'"]');
