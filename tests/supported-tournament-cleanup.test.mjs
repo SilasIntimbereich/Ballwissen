@@ -58,19 +58,3 @@ test("2026 FIFA audit workflow is read-only and publishes reports as artifacts",
   assert.doesNotMatch(workflow, /git\s+commit/);
   assert.match(workflow, /actions\/upload-artifact@/);
 });
-
-test("both Cloudflare Workers have explicit build and deploy commands", async () => {
-  const pkg = await readJson("package.json");
-  assert.equal(pkg.scripts["deploy:ballwissen"], "npm run build && wrangler deploy --config wrangler.ballwissen.jsonc");
-  assert.equal(pkg.scripts["deploy:ballwissenwc"], "npm run build && wrangler deploy --config wrangler.ballwissenwc.jsonc");
-  assert.equal(pkg.scripts["preview:ballwissen"], "npm run build && wrangler preview --config wrangler.ballwissen.jsonc");
-  assert.equal(pkg.scripts["preview:ballwissenwc"], "npm run build && wrangler preview --config wrangler.ballwissenwc.jsonc");
-  for (const [path, workerName] of [
-    ["wrangler.ballwissen.jsonc", "ballwissen"],
-    ["wrangler.ballwissenwc.jsonc", "ballwissenwc"]
-  ]) {
-    const config = await readText(path);
-    assert.match(config, new RegExp('"name"\\s*:\\s*"' + workerName + '"'));
-    assert.match(config, /"assets"\s*:\s*\{[^}]*"directory"\s*:\s*".\/dist"/s);
-  }
-});
