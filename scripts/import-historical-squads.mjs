@@ -1,4 +1,5 @@
 import { readFile, writeFile } from "node:fs/promises";
+import { preserveExistingPlayerMetadata } from "./preserve-historical-metadata.mjs";
 
 const SOURCES = {
   squads: "https://datahub.io/football/worldcup/_r/-/squads.csv",
@@ -6,6 +7,10 @@ const SOURCES = {
 };
 const YEARS = [2010, 2014, 2018, 2022];
 const difficultyData = JSON.parse(await readFile("data/team-difficulty.json", "utf8"));
+const existingData = JSON.parse(await readFile("data/historical-squads.json", "utf8"));
+const existingTeams = new Map(
+  Object.values(existingData.tournaments || {}).flat().map(team => [team.id, team])
+);
 const difficultyOf = name =>
   Object.entries(difficultyData.tiers).find(([, names]) => names.includes(name))?.[0] || "niche";
 
@@ -50,7 +55,7 @@ const output = {
   generatedAt: new Date().toISOString(),
   dataNotes: [
     "The DataHub squads.csv schema contains player names, positions and shirt numbers, but no club-at-tournament field.",
-    "Club hints are therefore intentionally null, not guessed or copied from a player's current club.",
+    "The source has no club field. Existing tournament-time club annotations are preserved only for exact normalized name and shirt-number matches; no current clubs are inferred.",
     "2022 has 831 source records; Iran has 25 entries and the other 31 teams have 26."
   ],
   tournaments: {}
@@ -76,7 +81,8 @@ for (const year of YEARS) {
   if (grouped.size !== 32)
     throw new Error("Year " + year + ": expected 32 men's teams, found " + grouped.size + ".");
   for (const [team, players] of grouped) {
-    // Duplicate display names can occur in source records; preserve every roster row.\n    // Player IDs remain distinct by their source roster position.
+    // Duplicate display names can occur in source records; preserve every roster row.
+    // Player IDs remain distinct by their source roster position.
     // The game layer must handle same-name candidates without silently dropping players.
     if (year < 2022 && players.length !== 23)
       throw new Error(year + ", " + team + ": expected 23 players, found " + players.length + ".");
@@ -90,12 +96,16 @@ for (const year of YEARS) {
       throw new Error("2022: expected Iran to have 25 source-listed players and all other teams 26; found " + shortTeams.join(", "));
   }
 
-  output.tournaments[year] = [...grouped.entries()].map(([name, players]) => ({
-    id: name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + year,
-    name, year, teamDifficulty: difficultyOf(name),
-    verified: false,
-    players: players.sort((a, b) => (a.number || 99) - (b.number || 99))
-  })).sort((a, b) => a.name.localeCompare(b.name));
+  output.tournaments[year] = [...grouped.entries()].map(([name, players]) => {
+    const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + year;
+    const existing = existingTeams.get(id);
+    const preservedPlayers = preserveExistingPlayerMetadata(players, existing?.players || []);
+    return {
+      id, name, year, teamDifficulty: difficultyOf(name),
+      verified: false,
+      players: preservedPlayers.sort((a, b) => (a.number || 99) - (b.number || 99))
+    };
+  }).sort((a, b) => a.name.localeCompare(b.name));
   console.log(year, grouped.size, "teams", rows.length, "players");
 }
 
