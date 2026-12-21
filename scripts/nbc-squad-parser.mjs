@@ -91,9 +91,15 @@ function splitPlayerEntries(value) {
   for (let index = 0; index < value.length; index++) {
     if (value[index] === "(") depth++;
     else if (value[index] === ")") depth = Math.max(0, depth - 1);
-    else if ((value[index] === "," || value[index] === ";") && depth === 0) {
-      entries.push(value.slice(start, index));
-      start = index + 1;
+    else if (value[index] === "," || value[index] === ";") {
+      const nextClose = value.indexOf(")", index + 1);
+      const nextOpen = value.indexOf("(", index + 1);
+      const beginsNestedPlayer = depth > 0 && nextOpen >= 0 && (nextClose < 0 || nextOpen < nextClose);
+      if (depth === 0 || beginsNestedPlayer) {
+        entries.push(value.slice(start, index));
+        start = index + 1;
+        if (beginsNestedPlayer) depth = 0;
+      }
     }
   }
   entries.push(value.slice(start));

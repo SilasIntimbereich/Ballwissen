@@ -77,3 +77,19 @@ test("keeps commas inside a player's club note and stops at Related Stories", ()
     { name: "Azizbek Amonov", club: "Bukhara", position: "FW" }
   ]);
 });
+
+
+test("recovers from a missing closing parenthesis before the next player", () => {
+  const html = [
+    "<article>",
+    "<h2>Turkey</h2>",
+    "<p>Defenders: Caglar Soyuncu (Fenerbahce, Eren Elmali (Galatasaray), Ferdi Kadioglu (Brighton)</p>",
+    "</article>"
+  ].join("");
+  const parsed = parseNbcSquads(html, ["Turkey"]);
+  assert.deepEqual(parsed.get("Turkey"), [
+    { name: "Caglar Soyuncu", club: "Fenerbahce", position: "DF" },
+    { name: "Eren Elmali", club: "Galatasaray", position: "DF" },
+    { name: "Ferdi Kadioglu", club: "Brighton", position: "DF" }
+  ]);
+});
