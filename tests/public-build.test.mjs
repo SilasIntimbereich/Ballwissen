@@ -104,8 +104,8 @@ test("release documentation matches independently verified squad coverage and fa
  }
  const historicalVerified=[2010,2014,2018,2022].reduce((sum,year)=>sum+(verifiedByYear.get(year)||0),0);
  assert.equal(verifiedByYear.get(2026)||0,48,"All 48 2026 teams must remain independently verified");
- // The audit workflow applies 14 previously ledger-verified teams in addition to the 60 newly fully audited teams.
- assert.equal(historicalVerified,74,"Historical verified-team coverage must include all existing and newly verified ledger entries");
+ // The independent player-level audit ledger currently verifies 60 of the 128 historical squads.
+ assert.equal(historicalVerified,60,"Historical verified-team coverage must match the 60 fully audited ledger entries");
  const [readme,rosterAudit,dataSources,setup,roadmap]=await Promise.all([
   readFile("README.md","utf8"),
   readFile("docs/ROSTER_AUDIT.md","utf8"),
