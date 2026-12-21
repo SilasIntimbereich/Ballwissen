@@ -112,3 +112,11 @@ test("corrects a documented Planet World Cup spelling error in club display name
   assert.equal(displayHistoricalClub("Kawazaki Frontale"), "Kawasaki Frontale");
   assert.equal(displayHistoricalClub("Kawasaki Frontale"), "Kawasaki Frontale");
 });
+
+
+test("strips Wikipedia citation numbers with whitespace inside brackets", () => {
+  const teams = [{ id: "algeria-2014", name: "Algeria" }];
+  const html = `<h3>Algeria</h3><table><tr><td>1</td><td>1 GK</td><td>Rais M'Bolhi</td><td>date</td><td>0</td><td>CSKA Sofia [ 143 ]</td></tr></table>`;
+  const parsed = parseWikipediaSquads(html, teams);
+  assert.equal(parsed.get("algeria-2014")[0].club, "CSKA Sofia");
+});
