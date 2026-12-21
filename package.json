@@ -21,7 +21,6 @@
     "node": ">=20"
   },
   "devDependencies": {
-    "pdfjs-dist": "^5.4.394",
-    "wrangler": "^4.165.0"
+    "pdfjs-dist": "^5.4.394"
   }
 }
