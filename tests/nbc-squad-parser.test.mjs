@@ -59,3 +59,21 @@ test("prefers the article containing team headings over related-story cards", ()
     { name: "Lee Kang-in", club: "Paris Saint-Germain", position: "MF" }
   ]);
 });
+
+
+test("keeps commas inside a player's club note and stops at Related Stories", () => {
+  const html = [
+    "<article>",
+    "<h2>Uzbekistan</h2>",
+    "<p>Forwards: Eldor Shomurodov (Istanbul Basaksehir, on loan from Roma), Igor Sergeev (Persepolis), Azizbek Amonov (Bukhara)</p>",
+    "<div>Related Stories</div>",
+    "<p>Joe Prince-Wright, Premier League news, Taboola recommendations</p>",
+    "</article>"
+  ].join("");
+  const parsed = parseNbcSquads(html, ["Uzbekistan"]);
+  assert.deepEqual(parsed.get("Uzbekistan"), [
+    { name: "Eldor Shomurodov", club: "Istanbul Basaksehir, on loan from Roma", position: "FW" },
+    { name: "Igor Sergeev", club: "Persepolis", position: "FW" },
+    { name: "Azizbek Amonov", club: "Bukhara", position: "FW" }
+  ]);
+});

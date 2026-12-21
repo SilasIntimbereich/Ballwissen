@@ -34,7 +34,7 @@ function decodeEntities(value) {
 
 function htmlText(html) {
   return decodeEntities(String(html || "")
-    .replace(/<(script|style|noscript|svg|iframe)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, " ")
+    .replace(/<(script|style|noscript|svg|iframe|footer|nav|aside)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, " ")
     .replace(/<!--[\s\S]*?-->/g, " ")
     .replace(/<br\s*\/?>/gi, "\n")
     .replace(/<\/(?:p|div|li|ul|ol|section|article|header|footer|h[1-6])\s*>/gi, "\n")
@@ -83,8 +83,27 @@ function selectArticle(html, teamNames) {
   return html;
 }
 
+
+function splitPlayerEntries(value) {
+  const entries = [];
+  let depth = 0;
+  let start = 0;
+  for (let index = 0; index < value.length; index++) {
+    if (value[index] === "(") depth++;
+    else if (value[index] === ")") depth = Math.max(0, depth - 1);
+    else if ((value[index] === "," || value[index] === ";") && depth === 0) {
+      entries.push(value.slice(start, index));
+      start = index + 1;
+    }
+  }
+  entries.push(value.slice(start));
+  return entries;
+}
+
 function parseRosterSection(sectionHtml) {
-  const section = htmlText(sectionHtml);
+  const relatedStoriesIndex = sectionHtml.search(/Related\s+Stories/i);
+  const rosterHtml = relatedStoriesIndex >= 0 ? sectionHtml.slice(0, relatedStoriesIndex) : sectionHtml;
+  const section = htmlText(rosterHtml);
   const rows = [];
   const categoryPattern = /(Goalkeepers|Defenders|Midfielders|Forwards|Strikers)\s*:\s*([\s\S]*?)(?=(?:Goalkeepers|Defenders|Midfielders|Forwards|Strikers)\s*:|$)/gi;
   const positions = {
@@ -96,7 +115,7 @@ function parseRosterSection(sectionHtml) {
   };
   for (const category of section.matchAll(categoryPattern)) {
     const position = positions[category[1].toLowerCase()];
-    for (const rawEntry of category[2].split(/[,;]\s*/)) {
+    for (const rawEntry of splitPlayerEntries(category[2])) {
       const entry = rawEntry.replace(/^[\s•·\-\d.]+/, "").trim();
       if (!entry) continue;
       const withClub = entry.match(/^(.+?)\s*\(([^()]*)\)\s*$/);
