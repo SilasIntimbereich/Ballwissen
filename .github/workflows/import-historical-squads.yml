@@ -7,7 +7,7 @@ on:
       - 'scripts/import-historical-squads.mjs'
       - '.github/workflows/import-historical-squads.yml'
 permissions:
-  contents: write
+  contents: read
 jobs:
   import:
     runs-on: ubuntu-latest
@@ -18,12 +18,13 @@ jobs:
           node-version: 22
       - name: Download and validate historical squad data
         run: node scripts/import-historical-squads.mjs
-      - name: Validate all seven tournament datasets
+      - name: Validate imported data against the audited source of truth
         run: node scripts/validate-data.mjs
-      - name: Commit generated data
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/historical-squads.json
-          git diff --cached --quiet || git commit -m "Import historical World Cup squads (structural checks)"
-          git push
+      - name: Upload import preview for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: historical-squad-import-preview
+          path: data/historical-squads.json
+          if-no-files-found: warn
+          retention-days: 14
