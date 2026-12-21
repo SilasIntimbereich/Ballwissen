@@ -72,7 +72,7 @@ for (const team of allTeams) {
   });
   practiceTeams.push({ id: team.id, players });
 }
-if (publicTeams.length !== 240) throw new Error("Expected 240 total squads, got " + publicTeams.length);
+if (publicTeams.length !== 176) throw new Error("Expected 176 total squads, got " + publicTeams.length);
 if (practiceTeams.length !== publicTeams.length) throw new Error("Every public squad must have a local roster.");
 const localById = new Map(practiceTeams.map(team => [team.id, team]));
 if (localById.size !== publicTeams.length) throw new Error("Duplicate or missing local roster IDs.");

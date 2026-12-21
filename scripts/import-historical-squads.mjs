@@ -4,7 +4,7 @@ const SOURCES = {
   squads: "https://datahub.io/football/worldcup/_r/-/squads.csv",
   tournaments: "https://datahub.io/football/worldcup/_r/-/tournaments.csv"
 };
-const YEARS = [2002, 2006, 2010, 2014, 2018, 2022];
+const YEARS = [2010, 2014, 2018, 2022];
 const difficultyData = JSON.parse(await readFile("data/team-difficulty.json", "utf8"));
 const difficultyOf = name =>
   Object.entries(difficultyData.tiers).find(([, names]) => names.includes(name))?.[0] || "niche";

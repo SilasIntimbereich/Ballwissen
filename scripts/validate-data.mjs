@@ -41,7 +41,7 @@ const audit = await read("data/roster-audit.json");
 if (audit.schemaVersion !== 1 || !audit.teams || typeof audit.teams !== "object")
   fail("Invalid player-level roster audit ledger.");
 let historicalPlayers = 0;
-for (const year of [2002, 2006, 2010, 2014, 2018, 2022]) {
+for (const year of [2010, 2014, 2018, 2022]) {
   const list = hist.tournaments?.[year];
   if (!list || list.length !== 32) fail(year + ": expected 32 teams.");
   const teamNames = new Set();
@@ -91,9 +91,9 @@ const historicalIds = historicalTeams.map(t => t.id);
 if (new Set(historicalIds).size !== historicalIds.length)
   fail("Historical team IDs must be unique across tournament editions.");
 const historicalById = new Map(historicalTeams.map(t => [t.id, t]));
-if (dailyExclusions.count !== 50 || dailyExclusions.teams?.length !== 50)
-  fail("Daily exclusions must contain exactly 50 squads.");
-if (new Set(dailyExclusions.teams.map(t => t.id)).size !== 50)
+if (!Number.isInteger(dailyExclusions.count) || dailyExclusions.count !== dailyExclusions.teams?.length)
+  fail("Daily exclusion count must match the configured squad list.");
+if (new Set(dailyExclusions.teams.map(t => t.id)).size !== dailyExclusions.teams.length)
   fail("Daily exclusion IDs must be unique.");
 for (const excluded of dailyExclusions.teams) {
   const team = historicalById.get(excluded.id);
@@ -260,12 +260,12 @@ async function readText(path) {
   return await readFile(path, "utf8");
 }
 
-console.log("Structural validation passed: 192 historical teams / " + historicalPlayers +
-  " source-listed players; 48 teams / 1,248 rows in 2026; 50 exact Daily exclusions are present in both JSON and the server-side SQL migration.");
+console.log("Structural validation passed: 128 historical teams / " + historicalPlayers +
+  " source-listed players; 48 teams / 1,248 rows in 2026; " + dailyExclusions.count + " exact Daily exclusions are present in both JSON and the server-side SQL migration.");
 console.log("Potential non-excluded Daily pool: " + Object.entries(eligibleDailyByTier).map(([tier,count])=>tier+"="+count).join(", ") + ". These are candidates only; at least three fully audited teams per tier are still required before publishing Daily challenges.");
 const historicalAuditedTeams = historicalTeams.filter(team => audit.teams?.[team.id]?.status === "verified");
 const historicalAuditedPlayerRows = historicalAuditedTeams.reduce((sum, team) => sum + team.players.length, 0);
 const historicalClubRows = historicalAuditedTeams.reduce((sum, team) => sum + team.players.filter(player => Boolean(player.club)).length, 0);
 const worldCupAuditedTeams = Object.values(audit.teams).filter(record => record.status === "verified" && Number(record.tournament) === 2026).length;
-console.log("Audit status: " + historicalAuditedTeams.length + "/192 historical teams verified (" + historicalAuditedPlayerRows + " player rows; " + historicalClubRows + " tournament-time club values); " + worldCupAuditedTeams + "/48 2026 teams verified.");
+console.log("Audit status: " + historicalAuditedTeams.length + "/128 historical teams verified (" + historicalAuditedPlayerRows + " player rows; " + historicalClubRows + " tournament-time club values); " + worldCupAuditedTeams + "/48 2026 teams verified.");
 console.log("Unverified historical teams remain practice-only for ranked and Daily modes; missing historical club values must not be guessed.")

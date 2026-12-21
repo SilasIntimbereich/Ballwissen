@@ -15,7 +15,9 @@ test("home menu exposes every offline mode and utility screen", async () => {
   assert.match(html, /id="stats" class="screen"/);
   assert.match(html, /id="settings" class="screen"/);
   assert.match(html, /Fjelstul World Cup Database via DataHub/);
-  assert.match(html, /20 of 48 teams/);
+  assert.match(html, /48 of 48 teams/);
+  const years = [...html.matchAll(/<option(?: selected)?>(\d{4})<\/option>/g)].map(match => Number(match[1]));
+  assert.deepEqual(years, [2010, 2014, 2018, 2022, 2026]);
   assert.match(html, /Play offline after the first load/);
   assert.doesNotMatch(html, /assets\/js\/config\.js/);
   assert.match(html, /assets\/js\/menu\.js/);
@@ -37,8 +39,8 @@ test("home menu exposes every offline mode and utility screen", async () => {
 test("public build includes a complete local roster for every tournament team", async () => {
   const publicData = JSON.parse(await read("dist/data/public-teams.json"));
   const localData = JSON.parse(await read("dist/data/practice-rosters.json"));
-  assert.equal(publicData.teams.length, 240);
-  assert.equal(new Set(publicData.teams.map(team => team.id)).size, 240);
+  assert.equal(publicData.teams.length, 176);
+  assert.equal(new Set(publicData.teams.map(team => team.id)).size, 176);
   assert.equal(localData.teams.length, publicData.teams.length);
   const localById = new Map(localData.teams.map(team => [team.id, team]));
   assert.equal(localById.size, publicData.teams.length);
@@ -50,8 +52,8 @@ test("public build includes a complete local roster for every tournament team", 
     assert.ok(["common","niche","legendary"].includes(team.teamDifficulty), "missing difficulty: "+team.id);
   }
   const exclusions = JSON.parse(await read("dist/data/daily-exclusions.json"));
-  assert.equal(exclusions.teams.length, 50);
-  assert.equal(new Set(exclusions.teams.map(team => team.id)).size, 50);
+  assert.equal(exclusions.teams.length, 31);
+  assert.equal(new Set(exclusions.teams.map(team => team.id)).size, 31);
   const excludedIds = new Set(exclusions.teams.map(team => team.id));
   const eligibleDailyTeams = publicData.teams.filter(team => !excludedIds.has(team.id) && localById.has(team.id));
   assert.ok(eligibleDailyTeams.length >= 3, "offline Daily needs at least three eligible squads");

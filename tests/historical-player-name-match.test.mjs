@@ -25,13 +25,6 @@ test("normalizes Nordic and Polish romanization and splits hyphenated names", ()
   assert.equal(namesMatch("Cameron Carter-Vickers", "CARTER-VICKERS Cameron Cameron Robert CARTER-VICKERS"), true);
 });
 
-test("accepts explicitly reviewed FIFA display-name variants from the 2006 squad list", () => {
-  assert.equal(namesMatch("Juan Pablo Sorín", "Juan SORIN"), true);
-  assert.equal(namesMatch("Juan Román Riquelme", "Juan RIQUELME"), true);
-  assert.equal(namesMatch("Leo Franco", "Leonardo FRANCO"), true);
-  assert.equal(namesMatch("Lucho González", "Luis GONZALEZ"), true);
-});
-
 test("normalizes Turkish dotless i in FIFA display names", () => {
   assert.equal(namesMatch("Kenan Yıldız", "YILDIZ Kenan Kenan YILDIZ YILDIZ"), true);
   assert.equal(namesMatch("Altay Bayındır", "BAYINDIR Altay Altay BAYINDIR ALTAY"), true);
