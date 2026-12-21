@@ -64,19 +64,30 @@ try{
  assert.match(await page.locator("#rarity-alert").textContent(),/Kylian Mbappé/);
  await page.locator("#guess").fill("Griezmann");await page.locator("#guess").press("Enter");
  await page.waitForFunction(()=>document.querySelector("#score").textContent==="2");
+ // Regression: the input must remain usable for a full sequence of guesses.
+ for(const [name,expected] of [
+  ["Griezman","3"],["Greizmann","4"],["Lloris","5"],["Varane","6"],
+  ["Umtiti","7"],["Pavard","8"],["Pogba","9"],["Kante","10"]
+ ]){
+  await page.locator("#guess").fill(name);
+  await page.locator("#guess").press("Enter");
+  await page.waitForFunction(value=>document.querySelector("#score").textContent===value,expected);
+  assert.equal(await page.locator("#guess").isEnabled(),true,"input must remain enabled after each accepted guess");
+  assert.equal(await page.locator("#guess").inputValue(),"","input should clear after a correct guess");
+ }
  await page.locator("#guess").fill("Mbappe");await page.locator("#guess").press("Enter");
  assert.match(await page.locator("#feedback").textContent(),/Already found/);
  await page.locator("#guess").fill("not a player");await page.locator("#guess").press("Enter");
  assert.match(await page.locator("#feedback").textContent(),/Not in this squad/);
  await giveUp();
- assert.equal((await page.locator("#result-score").textContent()).trim(),"2 / 23");
- assert.equal(await page.locator(".player-card.missed").count(),21);
+ assert.equal((await page.locator("#result-score").textContent()).trim(),"10 / 23");
+ assert.equal(await page.locator(".player-card.missed").count(),13);
  assert.equal(await page.locator(".player-card .player-rarity").count(),23,"every revealed player must display a rarity");
  await page.locator("#result-home").click();
  await page.locator('[data-open-screen="stats"]').click();
  assert.equal((await page.locator("#local-played").textContent()).trim(),"1");
- assert.equal((await page.locator("#local-found").textContent()).trim(),"2");
- assert.equal((await page.locator("#local-best").textContent()).trim(),"9%");
+ assert.equal((await page.locator("#local-found").textContent()).trim(),"10");
+ assert.equal((await page.locator("#local-best").textContent()).trim(),"43%");
  await page.locator("#stats [data-back]").click();
  await openTeam("hard",2018,"Argentina");
  assert.equal((await page.locator(".player-hint").first().textContent()).trim(),"HIDDEN PLAYER");
