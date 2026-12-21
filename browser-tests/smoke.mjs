@@ -67,7 +67,7 @@ try{
  // Regression: the input must remain usable for a full sequence of guesses.
  for(const [name,expected] of [
   ["Griezman","3"],["Llrois","4"],["Varane","5"],
-  ["Umtiti","6"],["Pavard","7"],["Pogba","8"],["Kante","9"]
+  ["Umtiti","6"],["Pavard","7"],["Pogba","8"],["Kante","9"],["Matuidi","10"]
  ]){
   await page.locator("#guess").fill(name);
   await page.locator("#guess").press("Enter");
@@ -82,14 +82,14 @@ try{
  assert.equal(await page.locator("#guess").inputValue(),"","rejected guesses should leave the input ready for the next attempt");
  assert.equal(await page.locator("#guess").isEnabled(),true,"rejected guesses must not lock the input");
  await giveUp();
- assert.equal((await page.locator("#result-score").textContent()).trim(),"9 / 23");
- assert.equal(await page.locator(".player-card.missed").count(),14);
+ assert.equal((await page.locator("#result-score").textContent()).trim(),"10 / 23");
+ assert.equal(await page.locator(".player-card.missed").count(),13);
  assert.equal(await page.locator(".player-card .player-rarity").count(),23,"every revealed player must display a rarity");
  await page.locator("#result-home").click();
  await page.locator('[data-open-screen="stats"]').click();
  assert.equal((await page.locator("#local-played").textContent()).trim(),"1");
- assert.equal((await page.locator("#local-found").textContent()).trim(),"9");
- assert.equal((await page.locator("#local-best").textContent()).trim(),"39%");
+ assert.equal((await page.locator("#local-found").textContent()).trim(),"10");
+ assert.equal((await page.locator("#local-best").textContent()).trim(),"43%");
  await page.locator("#stats [data-back]").click();
  await openTeam("hard",2018,"Argentina");
  assert.equal((await page.locator(".player-hint").first().textContent()).trim(),"HIDDEN PLAYER");
