@@ -12,11 +12,7 @@
     "audit:2026": "node scripts/audit-2026-fifa-pdf.mjs",
     "build:public": "node scripts/build-public.mjs",
     "build": "npm run build:public",
-    "test:browser": "node browser-tests/smoke.mjs",
-    "deploy:ballwissen": "npm run build && wrangler deploy --config wrangler.ballwissen.jsonc",
-    "deploy:ballwissenwc": "npm run build && wrangler deploy --config wrangler.ballwissenwc.jsonc",
-    "preview:ballwissen": "npm run build && wrangler preview --config wrangler.ballwissen.jsonc",
-    "preview:ballwissenwc": "npm run build && wrangler preview --config wrangler.ballwissenwc.jsonc"
+    "test:browser": "node browser-tests/smoke.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.0"
