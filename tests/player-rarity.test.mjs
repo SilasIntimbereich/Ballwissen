@@ -62,7 +62,7 @@ test("Belgium 2022 no longer classifies nearly the entire squad as Common",()=>{
 test("distribution target is descending and sums to 100 without enforcing quotas",()=>{
   const values=Object.values(RARITY_DISTRIBUTION_TARGET);
   assert.deepEqual(RARITY_DISTRIBUTION_TARGET,{
-    Common:40,Rare:30,Niche:20,Legendary:7,"Ball Knowledge":3
+    Common:40,Rare:30,Niche:20,Legendary:7.5,"Ball Knowledge":2.5
   });
   assert.equal(values.reduce((sum,value)=>sum+value,0),100);
   assert.ok(values.every((value,index)=>index===0||values[index-1]>value));
@@ -255,5 +255,5 @@ test("rarity distribution audit counts unique verified players, not repeat appea
   assert.equal(summary.appearances,5);
   assert.deepEqual(summary.counts,{Common:1,Rare:1,Niche:1,Legendary:0,"Ball Knowledge":0});
   assert.ok(Math.abs(Object.values(summary.percentages).reduce((sum,value)=>sum+value,0)-100)<=0.02);
-  assert.deepEqual(summary.deviations,{Common:-6.67,Rare:3.33,Niche:13.33,Legendary:-7,"Ball Knowledge":-3});
+  assert.deepEqual(summary.deviations,{Common:-6.67,Rare:3.33,Niche:13.33,Legendary:-7.5,"Ball Knowledge":-2.5});
 });
