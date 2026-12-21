@@ -125,8 +125,10 @@ function parseRosterSection(sectionHtml) {
       const entry = rawEntry.replace(/^[\s•·\-\d.]+/, "").trim();
       if (!entry) continue;
       const withClub = entry.match(/^(.+?)\s*\(([^()]*)\)\s*$/);
-      const name = (withClub ? withClub[1] : entry).trim();
-      const club = withClub ? withClub[2].trim() : null;
+      const openClub = withClub ? null : entry.match(/^(.+?)\s*\(([^()]*)$/);
+      const parsedClub = withClub || openClub;
+      const name = (parsedClub ? parsedClub[1] : entry).trim();
+      const club = parsedClub ? parsedClub[2].trim() : null;
       if (!name || name.length > 80 || /^(?:read more|related articles|share|advertisement)$/i.test(name)) continue;
       rows.push({ name, club: club || null, position });
     }
