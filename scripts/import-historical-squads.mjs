@@ -1,4 +1,5 @@
 import { readFile, writeFile } from "node:fs/promises";
+import { preserveExistingPlayerMetadata } from "./preserve-historical-metadata.mjs";
 
 const SOURCES = {
   squads: "https://datahub.io/football/worldcup/_r/-/squads.csv",
@@ -7,8 +8,6 @@ const SOURCES = {
 const YEARS = [2010, 2014, 2018, 2022];
 const difficultyData = JSON.parse(await readFile("data/team-difficulty.json", "utf8"));
 const existingData = JSON.parse(await readFile("data/historical-squads.json", "utf8"));
-const normalizeName = value => String(value ?? "").normalize("NFD")
-  .replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
 const existingTeams = new Map(
   Object.values(existingData.tournaments || {}).flat().map(team => [team.id, team])
 );
@@ -99,17 +98,7 @@ for (const year of YEARS) {
   output.tournaments[year] = [...grouped.entries()].map(([name, players]) => {
     const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + year;
     const existing = existingTeams.get(id);
-    const existingPlayers = new Map((existing?.players || []).map(player =>
-      [String(Number(player.number)) + "|" + normalizeName(player.name), player]
-    ));
-    const preservedPlayers = players.map(player => {
-      const prior = existingPlayers.get(String(Number(player.number)) + "|" + normalizeName(player.name));
-      return prior ? {
-        ...player,
-        club: prior.club ?? null,
-        ...(Array.isArray(prior.aliases) ? { aliases: prior.aliases } : {})
-      } : player;
-    });
+    const preservedPlayers = preserveExistingPlayerMetadata(players, existing?.players || []);
     return {
       id, name, year, teamDifficulty: difficultyOf(name),
       verified: false,
