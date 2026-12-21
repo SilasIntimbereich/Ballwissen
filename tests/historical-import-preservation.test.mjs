@@ -52,5 +52,6 @@ test("historical import workflow is read-only and uploads a review artifact", as
   assert.equal(workflow.includes("git push"), false);
   assert.equal(workflow.includes("git commit"), false);
   assert.equal(workflow.includes("actions/upload-artifact@"), true);
+  assert.equal(workflow.includes("if: always()"), false);
   assert.match(importer, /preserveExistingPlayerMetadata/);
 });
