@@ -5,16 +5,19 @@ export const normalize=value=>String(value??"")
  .normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
 
 function distance(a,b){
- const row=Array.from({length:b.length+1},(_,i)=>i);
+ const matrix=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));
+ for(let i=0;i<=a.length;i++)matrix[i][0]=i;
+ for(let j=0;j<=b.length;j++)matrix[0][j]=j;
  for(let i=1;i<=a.length;i++){
-  let previous=row[0];row[0]=i;
   for(let j=1;j<=b.length;j++){
-   const old=row[j];
-   row[j]=Math.min(row[j]+1,row[j-1]+1,previous+(a[i-1]===b[j-1]?0:1));
-   previous=old;
+   const cost=a[i-1]===b[j-1]?0:1;
+   matrix[i][j]=Math.min(matrix[i-1][j]+1,matrix[i][j-1]+1,matrix[i-1][j-1]+cost);
+   if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]){
+    matrix[i][j]=Math.min(matrix[i][j],matrix[i-2][j-2]+1);
+   }
   }
  }
- return row[b.length];
+ return matrix[a.length][b.length];
 }
 
 const surnameParticles=new Set(["da","das","de","del","della","der","den","di","dos","du","la","le","ter","ten","van","von","bin","al","el","st","zu","zum","zur"]);
@@ -38,7 +41,8 @@ function surnameTargets(player){
  return [...new Set([...surnameForms(player?.name),...aliases.flatMap(surnameForms)])];
 }
 function fuzzyTargets(input,player){
- return nameTargets(player).some(target=>{
+ const targets=[...new Set([...nameTargets(player),...surnameTargets(player)])];
+ return targets.some(target=>{
   const shortest=Math.min(input.length,target.length);
   return (shortest>=6&&distance(input,target)<=1)||
     (shortest>=10&&distance(input,target)<=2);
