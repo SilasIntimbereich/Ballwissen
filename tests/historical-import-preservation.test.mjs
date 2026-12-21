@@ -1,0 +1,36 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { preserveExistingPlayerMetadata } from "../scripts/preserve-historical-metadata.mjs";
+
+test("historical import preserves reviewed club and aliases for exact player identity", () => {
+  const imported = [{ name: "Manuel Neuer", number: 1, position: "GK", club: null }];
+  const existing = [{ name: "Manuel Neuer", number: 1, club: "Bayern Munich", aliases: ["Manu Neuer"] }];
+
+  assert.deepEqual(preserveExistingPlayerMetadata(imported, existing), [{
+    name: "Manuel Neuer", number: 1, position: "GK", club: "Bayern Munich", aliases: ["Manu Neuer"]
+  }]);
+});
+
+test("historical import matches names independent of accents and case", () => {
+  const imported = [{ name: "Nicolas Otamendi", number: 19, club: null }];
+  const existing = [{ name: "Nicolás Otamendi", number: 19, club: "Manchester City" }];
+  assert.equal(preserveExistingPlayerMetadata(imported, existing)[0].club, "Manchester City");
+});
+
+test("historical import never transfers club metadata to a different shirt number", () => {
+  const imported = [{ name: "Manuel Neuer", number: 12, club: null }];
+  const existing = [{ name: "Manuel Neuer", number: 1, club: "Bayern Munich" }];
+  assert.equal(preserveExistingPlayerMetadata(imported, existing)[0].club, null);
+});
+
+test("historical import does not transfer metadata when the player name differs", () => {
+  const imported = [{ name: "Thomas Müller", number: 13, club: null }];
+  const existing = [{ name: "Thomas Kroos", number: 13, club: "Bayern Munich" }];
+  assert.equal(preserveExistingPlayerMetadata(imported, existing)[0].club, null);
+});
+
+test("historical import does not attach metadata when shirt number is missing", () => {
+  const imported = [{ name: "Manuel Neuer", number: null, club: null }];
+  const existing = [{ name: "Manuel Neuer", number: 1, club: "Bayern Munich" }];
+  assert.equal(preserveExistingPlayerMetadata(imported, existing)[0].club, null);
+});
