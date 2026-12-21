@@ -1554,7 +1554,26 @@ const RARITY_MANUAL_OVERRIDES = new Map([
   [normalise("Christian Lara"), "Niche"],
   [normalise("Ben Old"), "Niche"],
   [normalise("Granit Xhaka"), "Rare"],
-  [normalise("Alistair Johnston"), "Rare"]
+  [normalise("Alistair Johnston"), "Rare"],
+  // Belgium's 2010–2022 generation: several strong internationals were
+  // incorrectly promoted to Common by the broad legacy review ledger.
+  // Explicit recognition corrections take precedence over those older batches.
+  [normalise("Toby Alderweireld"), "Rare"],
+  [normalise("Thomas Vermaelen"), "Rare"],
+  [normalise("Jan Vertonghen"), "Rare"],
+  [normalise("Axel Witsel"), "Rare"],
+  [normalise("Marouane Fellaini"), "Rare"],
+  [normalise("Simon Mignolet"), "Rare"],
+  [normalise("Koen Casteels"), "Niche"],
+  [normalise("Dries Mertens"), "Rare"],
+  [normalise("Thomas Meunier"), "Rare"],
+  [normalise("Thorgan Hazard"), "Rare"],
+  [normalise("Adnan Januzaj"), "Rare"],
+  [normalise("Mousa Dembélé"), "Rare"],
+  [normalise("Dedryck Boyata"), "Niche"],
+  [normalise("Michy Batshuayi"), "Rare"],
+  [normalise("Nacer Chadli"), "Rare"],
+  [normalise("Leander Dendoncker"), "Niche"]
 ]);
 
 
