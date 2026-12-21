@@ -13,8 +13,10 @@
     "build:public": "node scripts/build-public.mjs",
     "build": "npm run build:public",
     "test:browser": "node browser-tests/smoke.mjs",
-    "preview:ballwissen": "wrangler preview --config wrangler.ballwissen.jsonc",
-    "preview:ballwissenwc": "wrangler preview --config wrangler.ballwissenwc.jsonc"
+    "deploy:ballwissen": "npm run build && wrangler deploy --config wrangler.ballwissen.jsonc",
+    "deploy:ballwissenwc": "npm run build && wrangler deploy --config wrangler.ballwissenwc.jsonc",
+    "preview:ballwissen": "npm run build && wrangler preview --config wrangler.ballwissen.jsonc",
+    "preview:ballwissenwc": "npm run build && wrangler preview --config wrangler.ballwissenwc.jsonc"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.0"
