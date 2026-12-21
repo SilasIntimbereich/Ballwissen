@@ -101,7 +101,7 @@ test("accepts adjacent transposed letters as one typing error",()=>{
  assert.equal(matches("Greizmann",player),true);
 });
 test("keeps fuzzy surname matching unambiguous within a squad",()=>{
- const squad=[{name:"Antoine Griezmann"},{name:"Griezman Garcia"}];
+ const squad=[{name:"Antoine Griezmann"},{name:"Griezman"}];
  assert.equal(matches("Griezman",squad[0],squad),false);
  assert.equal(matches("Griezman",squad[1],squad),false);
 });
