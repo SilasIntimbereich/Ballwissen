@@ -8,8 +8,8 @@ export const RARITY_DISTRIBUTION_TARGET = Object.freeze({
   Common: 40,
   Rare: 30,
   Niche: 20,
-  Legendary: 7,
-  "Ball Knowledge": 3
+  Legendary: 7.5,
+  "Ball Knowledge": 2.5
 });
 
 export const RARITY_DISTRIBUTION_REVIEW_TOLERANCE_PP = 5;
