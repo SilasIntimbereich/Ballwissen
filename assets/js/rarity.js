@@ -1573,7 +1573,18 @@ const RARITY_MANUAL_OVERRIDES = new Map([
   [normalise("Dedryck Boyata"), "Niche"],
   [normalise("Michy Batshuayi"), "Rare"],
   [normalise("Nacer Chadli"), "Rare"],
-  [normalise("Leander Dendoncker"), "Niche"]
+  [normalise("Leander Dendoncker"), "Niche"],
+  [normalise("Arthur Theate"), "Rare"],
+  [normalise("Wout Faes"), "Rare"],
+  [normalise("Youri Tielemans"), "Rare"],
+  [normalise("Leandro Trossard"), "Rare"],
+  [normalise("Amadou Onana"), "Rare"],
+  [normalise("Hans Vanaken"), "Rare"],
+  [normalise("Timothy Castagne"), "Rare"],
+  [normalise("Charles De Ketelaere"), "Rare"],
+  [normalise("Loïs Openda"), "Rare"],
+  [normalise("Jérémy Doku"), "Rare"],
+  [normalise("Zeno Debast"), "Niche"]
 ]);
 
 
