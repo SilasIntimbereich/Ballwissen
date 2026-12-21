@@ -5,6 +5,60 @@ import {createPlayerRarityResolver} from "../scripts/player-rarity.mjs";
 
 const meta = teams => ({teams});
 
+test("Belgium World Cup generations have a balanced recognition spread",()=>{
+  const rosters={teams:[
+    {id:"belgium-2014",players:[
+      {name:"Thibaut Courtois"},{name:"Toby Alderweireld"},{name:"Thomas Vermaelen"},
+      {name:"Vincent Kompany"},{name:"Jan Vertonghen"},{name:"Axel Witsel"},
+      {name:"Kevin De Bruyne"},{name:"Marouane Fellaini"},{name:"Romelu Lukaku"},
+      {name:"Eden Hazard"},{name:"Simon Mignolet"},{name:"Dries Mertens"}
+    ]},
+    {id:"belgium-2018",players:[
+      {name:"Koen Casteels"},{name:"Thomas Meunier"},{name:"Thorgan Hazard"},
+      {name:"Youri Tielemans"},{name:"Adnan Januzaj"},{name:"Mousa Dembélé"},
+      {name:"Dedryck Boyata"},{name:"Michy Batshuayi"},{name:"Nacer Chadli"},
+      {name:"Leander Dendoncker"},{name:"Yannick Carrasco"}
+    ]}
+  ]};
+  assignRosterRarities(rosters,meta([
+    {id:"belgium-2014",year:2014,verified:true},
+    {id:"belgium-2018",year:2018,verified:true}
+  ]));
+  const first=rosters.teams[0].players.map(player=>player.rarity);
+  const second=rosters.teams[1].players.map(player=>player.rarity);
+  assert.deepEqual(first,[
+    "Common","Rare","Rare","Common","Rare","Rare",
+    "Common","Rare","Common","Common","Rare","Rare"
+  ]);
+  assert.deepEqual(second,[
+    "Niche","Rare","Rare","Rare","Rare","Rare",
+    "Niche","Rare","Rare","Niche","Rare"
+  ]);
+  assert.ok(new Set([...first,...second]).size>=3,"Belgium squads must not collapse into one rarity tier");
+});
+
+test("Belgium 2022 no longer classifies nearly the entire squad as Common",()=>{
+  const names=[
+    "Thibaut Courtois","Toby Alderweireld","Arthur Theate","Wout Faes",
+    "Jan Vertonghen","Axel Witsel","Kevin De Bruyne","Youri Tielemans",
+    "Romelu Lukaku","Eden Hazard","Yannick Carrasco","Simon Mignolet",
+    "Koen Casteels","Dries Mertens","Thomas Meunier","Thorgan Hazard",
+    "Leandro Trossard","Amadou Onana","Leander Dendoncker","Hans Vanaken",
+    "Timothy Castagne","Charles De Ketelaere","Michy Batshuayi","Loïs Openda",
+    "Jérémy Doku","Zeno Debast"
+  ];
+  const rosters={teams:[{id:"belgium-2022",players:names.map(name=>({name}))}]};
+  assignRosterRarities(rosters,meta([{id:"belgium-2022",year:2022,verified:true}]));
+  const tiers=rosters.teams[0].players.map(player=>player.rarity);
+  assert.deepEqual(tiers,[
+    "Common","Rare","Rare","Rare","Rare","Rare","Common","Rare",
+    "Common","Common","Rare","Rare","Niche","Rare","Rare","Rare",
+    "Rare","Rare","Niche","Rare","Rare","Rare","Rare","Rare","Rare","Niche"
+  ]);
+  assert.equal(tiers.filter(tier=>tier==="Common").length,4);
+  assert.equal(new Set(tiers).size,3);
+});
+
 test("distribution target is descending and sums to 100 without enforcing quotas",()=>{
   const values=Object.values(RARITY_DISTRIBUTION_TARGET);
   assert.deepEqual(RARITY_DISTRIBUTION_TARGET,{
