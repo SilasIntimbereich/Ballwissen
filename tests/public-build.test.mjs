@@ -27,9 +27,9 @@ test("all 176 squads have complete local rosters for unranked offline gameplay",
 
 test("public build includes complete data attribution and license notes",async()=>{
  const attribution=await readFile("dist/data/ATTRIBUTION.txt","utf8");
- assert.match(attribution,/CC BY-SA 4\\.0/);
+ assert.match(attribution,/CC BY-SA 4\.0/);
  assert.match(attribution,/OpenFootball/);
- assert.match(attribution,/answer rosters in dist\\/data\\/practice-rosters\\.json/);
+ assert.match(attribution,/answer rosters in dist\/data\/practice-rosters\.json/);
 });
 
 test("raw source roster files are absent from the public deployment",async()=>{
@@ -115,15 +115,15 @@ test("release documentation matches independently verified squad coverage and fa
  ]);
  assert.match(readme,/All 48 squads were reviewed player-by-player/);
  assert.match(readme,/60 teams have complete player-level/);
- assert.match(readme,/60 \\/ 128/);
- assert.match(rosterAudit,/\\*\\*60 historical teams are fully audited\\*\\*/);
+ assert.match(readme,/60 \/ 128/);
+ assert.match(rosterAudit,/\*\*60 historical teams are fully audited\*\*/);
  assert.match(rosterAudit,/108 of 176 squads/);
  assert.match(rosterAudit,/remaining 68 historical squads/);
  assert.match(dataSources,/All 48 teams have complete 26-player audits/);
  assert.match(dataSources,/does not use shirt number, position, team difficulty, squad difficulty or World Cup appearance count/);
  assert.match(setup,/All 48 teams have complete player-level review/);
  assert.match(roadmap,/All 48 teams in the 2026 snapshot have complete player-level review/);
- const combined=[readme,rosterAudit,dataSources,setup,roadmap].join("\\n");
+ const combined=[readme,rosterAudit,dataSources,setup,roadmap].join("\n");
  assert.doesNotMatch(combined,/20 teams have (?:been independently reviewed|complete player-level review|complete)/i);
  assert.doesNotMatch(dataSources,/Players appearing in three or more distinct World Cup squad editions/);
 });
