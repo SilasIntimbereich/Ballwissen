@@ -37,6 +37,28 @@ test("Belgium World Cup generations have a balanced recognition spread",()=>{
   assert.ok(new Set([...first,...second]).size>=3,"Belgium squads must not collapse into one rarity tier");
 });
 
+test("Belgium 2022 no longer classifies nearly the entire squad as Common",()=>{
+  const names=[
+    "Thibaut Courtois","Toby Alderweireld","Arthur Theate","Wout Faes",
+    "Jan Vertonghen","Axel Witsel","Kevin De Bruyne","Youri Tielemans",
+    "Romelu Lukaku","Eden Hazard","Yannick Carrasco","Simon Mignolet",
+    "Koen Casteels","Dries Mertens","Thomas Meunier","Thorgan Hazard",
+    "Leandro Trossard","Amadou Onana","Leander Dendoncker","Hans Vanaken",
+    "Timothy Castagne","Charles De Ketelaere","Michy Batshuayi","Loïs Openda",
+    "Jérémy Doku","Zeno Debast"
+  ];
+  const rosters={teams:[{id:"belgium-2022",players:names.map(name=>({name}))}]};
+  assignRosterRarities(rosters,meta([{id:"belgium-2022",year:2022,verified:true}]));
+  const tiers=rosters.teams[0].players.map(player=>player.rarity);
+  assert.deepEqual(tiers,[
+    "Common","Rare","Rare","Rare","Rare","Rare","Common","Rare",
+    "Common","Common","Rare","Rare","Niche","Rare","Rare","Rare",
+    "Rare","Rare","Niche","Rare","Rare","Rare","Rare","Rare","Rare","Niche"
+  ]);
+  assert.equal(tiers.filter(tier=>tier==="Common").length,4);
+  assert.equal(new Set(tiers).size,3);
+});
+
 test("distribution target is descending and sums to 100 without enforcing quotas",()=>{
   const values=Object.values(RARITY_DISTRIBUTION_TARGET);
   assert.deepEqual(RARITY_DISTRIBUTION_TARGET,{
