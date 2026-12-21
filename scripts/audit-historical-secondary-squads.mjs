@@ -10,9 +10,9 @@ const sources = {
       Algeria:"alg", Argentina:"arg", Australia:"aus", Brazil:"bra", Cameroon:"cmr",
       Chile:"chi", Denmark:"den", England:"eng", France:"fra", Germany:"ger", Ghana:"gha",
       Greece:"gre", Honduras:"hon", Italy:"ita", "Ivory Coast":"civ", Japan:"jpn",
-      Mexico:"mex", Netherlands:"ned", "New Zealand":"nzl", Nigeria:"nga", "North Korea":"prk",
-      Paraguay:"par", Portugal:"por", Serbia:"srb", Slovakia:"svk", Slovenia:"slo",
-      "South Africa":"rsa", "South Korea":"kor", Spain:"esp", Switzerland:"sui",
+      Mexico:"mex", Netherlands:"hol", "New Zealand":"nze", Nigeria:"ngr", "North Korea":"nko",
+      Paraguay:"par", Portugal:"por", Serbia:"ser", Slovakia:"svk", Slovenia:"svn",
+      "South Africa":"rsa", "South Korea":"kor", Spain:"spa", Switzerland:"swi",
       "United States":"usa", Uruguay:"uru"
     }
   },
@@ -23,9 +23,9 @@ const sources = {
       "Bosnia and Herzegovina":"bih", Brazil:"bra", Cameroon:"cmr", Chile:"chi",
       Colombia:"col", "Costa Rica":"crc", Croatia:"cro", Ecuador:"ecu", England:"eng",
       France:"fra", Germany:"ger", Ghana:"gha", Greece:"gre", Honduras:"hon", Iran:"irn",
-      Italy:"ita", "Ivory Coast":"civ", Japan:"jpn", Mexico:"mex", Netherlands:"ned",
-      Nigeria:"nga", Portugal:"por", Russia:"rus", "South Korea":"kor", Spain:"esp",
-      Switzerland:"sui", "United States":"usa", Uruguay:"uru"
+      Italy:"ita", "Ivory Coast":"civ", Japan:"jpn", Mexico:"mex", Netherlands:"hol",
+      Nigeria:"ngr", Portugal:"por", Russia:"rus", "South Korea":"kor", Spain:"spa",
+      Switzerland:"swi", "United States":"usa", Uruguay:"uru"
     }
   },
   2018: {
@@ -34,7 +34,7 @@ const sources = {
       Argentina:"arg", Australia:"aus", Belgium:"bel", Brazil:"bra", Colombia:"col",
       "Costa Rica":"crc", Croatia:"cro", Denmark:"den", Egypt:"egy", England:"eng",
       France:"fra", Germany:"ger", Iceland:"isl", Iran:"irn", Japan:"jpn", Mexico:"mex",
-      Morocco:"mar", Nigeria:"nga", Panama:"pan", Peru:"per", Poland:"pol", Portugal:"por",
+      Morocco:"mor", Nigeria:"ngr", Panama:"pan", Peru:"per", Poland:"pol", Portugal:"por",
       Russia:"rus", "Saudi Arabia":"ksa", Senegal:"sen", Serbia:"srb", "South Korea":"kor",
       Spain:"esp", Sweden:"swe", Switzerland:"sui", Tunisia:"tun", Uruguay:"uru"
     }

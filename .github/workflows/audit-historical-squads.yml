@@ -67,8 +67,11 @@ jobs:
         run: node scripts/audit-historical-secondary-squads.mjs
       - name: Apply only fully cross-checked historical club data
         run: node scripts/apply-verified-historical-clubs.mjs
-      - name: Validate data after verified club updates
-        run: npm test
+      # The full test suite runs in Validate FOOTBALL ARCADE against the committed snapshot.
+      # This job also generates temporary audit results in its workspace; validate those
+      # generated records and the public build without comparing them to unchanged release docs.
+      - name: Validate generated audit data and public build
+        run: npm run validate:data && npm run build:public
       - name: Upload full audit artifacts
         if: always()
         uses: actions/upload-artifact@v7
