@@ -25,6 +25,7 @@ export function preserveExistingPlayerMetadata(importedPlayers, existingPlayers)
 
     return {
       ...player,
+      position: previous.position || player.position,
       club: previous.club ?? null,
       ...(Array.isArray(previous.aliases) ? { aliases: [...previous.aliases] } : {})
     };
