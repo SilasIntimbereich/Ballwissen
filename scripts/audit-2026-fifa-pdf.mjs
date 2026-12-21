@@ -1,5 +1,6 @@
 import { mkdir, writeFile, readFile } from "node:fs/promises";
 import * as pdfjs from "pdfjs-dist/legacy/build/pdf.mjs";
+import { parseNbcSquads } from "./nbc-squad-parser.mjs";
 
 const PDF_URL = "https://fdp.fifa.org/assetspublic/ce281/pdf/SquadLists-English.pdf";
 const response = await fetch(PDF_URL, { headers: { "User-Agent": "FootballArcadeRosterAudit/1.0" } });
@@ -22,34 +23,7 @@ const NBC_URL = "https://www.nbcsports.com/soccer/news/2026-world-cup-squads-con
 const nbcResponse = await fetch(NBC_URL, { headers: { "User-Agent": "FootballArcadeRosterAudit/1.0" } });
 if (!nbcResponse.ok) throw new Error("NBC secondary squad source failed: HTTP " + nbcResponse.status);
 const nbcHtml = await nbcResponse.text();
-const htmlText = html => String(html || "")
-  .replace(/<br\s*\/?>/gi, "\n").replace(/<\/(?:p|div|li)>/gi, "\n")
-  .replace(/<[^>]+>/g, " ").replace(/&nbsp;|&#160;/gi, " ").replace(/&amp;/gi, "&")
-  .replace(/&quot;/gi, '"').replace(/&#39;|&apos;/gi, "'")
-  .replace(/[ \t]+/g, " ").replace(/\n+/g, "\n").trim();
-const teamNameKey = value => {
-  const key = normalize(value);
-  const aliases = { czechia: "czechrepublic", curacao: "curacao", cotedivoire: "ivorycoast", korearepublic: "southkorea", congodr: "drcongo", usa: "unitedstates", unitedstatesofamerica: "unitedstates", iriran: "iran" };
-  return aliases[key] || key;
-};
-const nbcTeams = new Map();
-const headings = [...nbcHtml.matchAll(/<h[2-4]\b[^>]*>([\s\S]*?)<\/h[2-4]>/gi)];
-const allTeamNames = [...new Set(data.players.map(player => player.team))];
-for (let index = 0; index < headings.length; index++) {
-  const heading = htmlText(headings[index][1]);
-  const key = teamNameKey(heading);
-  const teamName = allTeamNames.find(name => teamNameKey(name) === key);
-  if (!teamName) continue;
-  const start = headings[index].index + headings[index][0].length;
-  const end = headings[index + 1]?.index ?? nbcHtml.length;
-  const section = htmlText(nbcHtml.slice(start, end));
-  const rows = [];
-  for (const match of section.matchAll(/(Goalkeepers|Defenders|Midfielders|Forwards|Strikers)\s*:\s*([\s\S]*?)(?=(?:Goalkeepers|Defenders|Midfielders|Forwards|Strikers)\s*:|$)/gi)) {
-    const position = ({ goalkeepers: "GK", defenders: "DF", midfielders: "MF", forwards: "FW", strikers: "FW" })[match[1].toLowerCase()];
-    for (const entry of match[2].matchAll(/([^,()]+?)\s*\(([^()]*)\)/g)) rows.push({ name: entry[1].trim(), club: entry[2].trim(), position });
-  }
-  nbcTeams.set(teamName, rows);
-}
+const nbcTeams = parseNbcSquads(nbcHtml, [...new Set(data.players.map(player => player.team))]);
 const OPENFOOTBALL_URL = "https://github.com/erickalfaro/world-cup-data-2026/blob/main/data/README.md";
 const report = { source: PDF_URL, secondarySource: OPENFOOTBALL_URL, tertiarySource: NBC_URL, pages: pdf.numPages, generatedAt: new Date().toISOString(), teams: [], summary: {} };
 
@@ -157,7 +131,9 @@ report.summary = {
   pdfPages: pdf.numPages,
   parsedTeams: report.teams.filter(t => t.code && t.parsed).length,
   teamsWithNoMismatches: report.teams.filter(t => t.code && t.parsed && t.rowCountMatches && t.mismatchCount === 0).length,
-  nbcTeamsParsed: report.teams.filter(t => t.nbcPlayerRows === 26).length,
+  nbcTeamsParsed: report.teams.filter(t => t.nbcPlayerRows > 0).length,
+  nbcTeamsWith26Players: report.teams.filter(t => t.nbcPlayerRows === 26).length,
+  nbcTeamsWithUnexpectedRowCount: report.teams.filter(t => t.nbcPlayerRows !== 26).map(t => ({ team: t.datasetTeam, rows: t.nbcPlayerRows })),
   teamsWithFullSourceAgreement: report.teams.filter(t => t.fullSourceAgreement).length,
   secondaryMismatches: report.teams.reduce((n, t) => n + t.secondaryMismatchCount, 0),
   totalMismatches: report.teams.reduce((n, t) => n + t.mismatchCount, 0),
