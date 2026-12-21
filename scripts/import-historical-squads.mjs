@@ -6,6 +6,12 @@ const SOURCES = {
 };
 const YEARS = [2010, 2014, 2018, 2022];
 const difficultyData = JSON.parse(await readFile("data/team-difficulty.json", "utf8"));
+const existingData = JSON.parse(await readFile("data/historical-squads.json", "utf8"));
+const normalizeName = value => String(value ?? "").normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const existingTeams = new Map(
+  Object.values(existingData.tournaments || {}).flat().map(team => [team.id, team])
+);
 const difficultyOf = name =>
   Object.entries(difficultyData.tiers).find(([, names]) => names.includes(name))?.[0] || "niche";
 
@@ -50,7 +56,7 @@ const output = {
   generatedAt: new Date().toISOString(),
   dataNotes: [
     "The DataHub squads.csv schema contains player names, positions and shirt numbers, but no club-at-tournament field.",
-    "Club hints are therefore intentionally null, not guessed or copied from a player's current club.",
+    "The source has no club field. Existing tournament-time club annotations are preserved only for exact normalized name and shirt-number matches; no current clubs are inferred.",
     "2022 has 831 source records; Iran has 25 entries and the other 31 teams have 26."
   ],
   tournaments: {}
@@ -90,12 +96,26 @@ for (const year of YEARS) {
       throw new Error("2022: expected Iran to have 25 source-listed players and all other teams 26; found " + shortTeams.join(", "));
   }
 
-  output.tournaments[year] = [...grouped.entries()].map(([name, players]) => ({
-    id: name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + year,
-    name, year, teamDifficulty: difficultyOf(name),
-    verified: false,
-    players: players.sort((a, b) => (a.number || 99) - (b.number || 99))
-  })).sort((a, b) => a.name.localeCompare(b.name));
+  output.tournaments[year] = [...grouped.entries()].map(([name, players]) => {
+    const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + year;
+    const existing = existingTeams.get(id);
+    const existingPlayers = new Map((existing?.players || []).map(player =>
+      [String(Number(player.number)) + "|" + normalizeName(player.name), player]
+    ));
+    const preservedPlayers = players.map(player => {
+      const prior = existingPlayers.get(String(Number(player.number)) + "|" + normalizeName(player.name));
+      return prior ? {
+        ...player,
+        club: prior.club ?? null,
+        ...(Array.isArray(prior.aliases) ? { aliases: prior.aliases } : {})
+      } : player;
+    });
+    return {
+      id, name, year, teamDifficulty: difficultyOf(name),
+      verified: false,
+      players: preservedPlayers.sort((a, b) => (a.number || 99) - (b.number || 99))
+    };
+  }).sort((a, b) => a.name.localeCompare(b.name));
   console.log(year, grouped.size, "teams", rows.length, "players");
 }
 
