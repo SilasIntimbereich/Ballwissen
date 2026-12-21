@@ -96,7 +96,7 @@ test("multi-particle surnames are accepted without accepting ambiguous family na
 });
 
 test("a full squad accepts 23 consecutive guesses in one round",()=>{
-  const players=Array.from({length:23},(_,index)=>({name:"Player "+(index+1)}));
+  const players=Array.from({length:23},(_,index)=>({name:"Squad Player "+String.fromCharCode(65+index)}));
   const round=createRound(players);
   for(let index=0;index<players.length;index++){
     const result=submitGuess(round,players[index].name,matches);
@@ -107,5 +107,5 @@ test("a full squad accepts 23 consecutive guesses in one round",()=>{
     if(index<22)assert.equal(round.ended,false);
   }
   assert.equal(round.ended,true);
-  assert.equal(submitGuess(round,"Player 1",matches).status,"ended");
+  assert.equal(submitGuess(round,"Squad Player A",matches).status,"ended");
 });
