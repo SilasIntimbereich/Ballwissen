@@ -13,11 +13,12 @@ on:
       - "data/worldcup-2026.json"
       - "scripts/audit-2026-fifa-pdf.mjs"
       - "scripts/nbc-squad-parser.mjs"
+      - ".github/workflows/audit-2026-squads.yml"
   schedule:
     - cron: "17 5 * * 1"
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   audit:
     runs-on: ubuntu-latest
@@ -33,22 +34,6 @@ jobs:
           ln -s "$RUNNER_TEMP/pdf-parser/node_modules" "$GITHUB_WORKSPACE/node_modules"
       - name: Compare every FIFA final squad row
         run: node scripts/audit-2026-fifa-pdf.mjs
-      - name: Commit machine-readable audit report
-        if: always() && github.event_name != 'pull_request'
-        run: |
-          if [ -f artifacts/fifa-2026-audit.json ] && [ -f artifacts/roster-audit-updated.json ]; then
-            mkdir -p reports
-            cp artifacts/roster-audit-updated.json data/roster-audit.json
-            cp artifacts/fifa-2026-audit.json reports/fifa-2026-audit.json
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add reports/fifa-2026-audit.json data/roster-audit.json
-            if ! git diff --cached --quiet; then
-              git commit -m "Verify 2026 squads against FIFA and OpenFootball sources"
-              git pull --rebase origin main
-              git push origin HEAD:main
-            fi
-          fi
       - name: Upload complete comparison report
         if: always()
         uses: actions/upload-artifact@v7
