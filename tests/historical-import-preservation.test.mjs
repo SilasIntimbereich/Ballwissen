@@ -11,6 +11,14 @@ test("historical import preserves reviewed club and aliases for exact player ide
   }]);
 });
 
+test("historical import preserves the audited position when the source uses a broader label", () => {
+  const imported = [{ name: "Marcell Jansen", number: 2, position: "DF", club: null }];
+  const existing = [{ name: "Marcell Jansen", number: 2, position: "LB", club: "Hamburger SV" }];
+  const [player] = preserveExistingPlayerMetadata(imported, existing);
+  assert.equal(player.position, "LB");
+  assert.equal(player.club, "Hamburger SV");
+});
+
 test("historical import matches names independent of accents and case", () => {
   const imported = [{ name: "Nicolas Otamendi", number: 19, club: null }];
   const existing = [{ name: "Nicolás Otamendi", number: 19, club: "Manchester City" }];
