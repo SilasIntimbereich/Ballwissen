@@ -1,10 +1,17 @@
 name: Import historical World Cup squads (structural checks)
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/import-historical-squads.mjs'
+      - 'scripts/preserve-historical-metadata.mjs'
+      - '.github/workflows/import-historical-squads.yml'
   push:
     branches: [main]
     paths:
       - 'scripts/import-historical-squads.mjs'
+      - 'scripts/preserve-historical-metadata.mjs'
       - '.github/workflows/import-historical-squads.yml'
 permissions:
   contents: read
@@ -12,8 +19,8 @@ jobs:
   import:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Download and validate historical squad data
