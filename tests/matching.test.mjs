@@ -91,3 +91,17 @@ test("supports aliases when checking ambiguous surname forms",()=>{
  const squad=[{name:"Joao Pedro dos Santos",aliases:["João Pedro dos Santos"]},{name:"Bernardo Silva"}];
  assert.equal(matches("Dos Santos",squad[0],squad),true);
 });
+
+test("accepts a minor typo in a surname-only guess",()=>{
+ const player={name:"Antoine Griezmann"};
+ assert.equal(matches("Griezman",player),true);
+});
+test("accepts adjacent transposed letters as one typing error",()=>{
+ const player={name:"Antoine Griezmann"};
+ assert.equal(matches("Greizmann",player),true);
+});
+test("keeps fuzzy surname matching unambiguous within a squad",()=>{
+ const squad=[{name:"Antoine Griezmann"},{name:"Griezman Garcia"}];
+ assert.equal(matches("Griezman",squad[0],squad),false);
+ assert.equal(matches("Griezman",squad[1],squad),false);
+});
