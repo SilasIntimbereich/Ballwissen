@@ -40,7 +40,9 @@ test("historical import workflow is read-only and uploads a review artifact", as
   const workflow = await readFile(".github/workflows/import-historical-squads.yml", "utf8");
   const importer = await readFile("scripts/import-historical-squads.mjs", "utf8");
   assert.match(workflow, /permissions:\s+contents:\s+read/);
-  assert.doesNotMatch(workflow, /contents:\s+write|git\\s+push|git\\s+commit/);
-  assert.match(workflow, /actions\\/upload-artifact@/);
+  assert.equal(workflow.includes("contents: write"), false);
+  assert.equal(workflow.includes("git push"), false);
+  assert.equal(workflow.includes("git commit"), false);
+  assert.equal(workflow.includes("actions/upload-artifact@"), true);
   assert.match(importer, /preserveExistingPlayerMetadata/);
 });
