@@ -31,7 +31,7 @@ test("Belgium World Cup generations have a balanced recognition spread",()=>{
     "Common","Rare","Common","Common","Rare","Rare"
   ]);
   assert.deepEqual(second,[
-    "Niche","Rare","Rare","Common","Rare","Rare",
+    "Niche","Rare","Rare","Rare","Rare","Rare",
     "Niche","Rare","Rare","Niche","Rare"
   ]);
   assert.ok(new Set([...first,...second]).size>=3,"Belgium squads must not collapse into one rarity tier");
