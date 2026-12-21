@@ -24,3 +24,11 @@ test("decodes archive response using its declared charset", async () => {
   };
   assert.equal(await decodePlanetWorldCupResponse(response), "Müller");
 });
+
+
+test("strips a World Cup year suffix even when it touches the club name", () => {
+  const html = `<pre>1 DF Mats Hummels 16 Dec 1988 Borussia Dortmund (GER)2010</pre>`;
+  assert.deepEqual(parsePlanetWorldCupSquad(html), [
+    { number: 1, position: "DF", name: "Mats Hummels", club: "Borussia Dortmund" }
+  ]);
+});
