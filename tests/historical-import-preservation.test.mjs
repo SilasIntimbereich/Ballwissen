@@ -34,3 +34,13 @@ test("historical import does not attach metadata when shirt number is missing", 
   const existing = [{ name: "Manuel Neuer", number: 1, club: "Bayern Munich" }];
   assert.equal(preserveExistingPlayerMetadata(imported, existing)[0].club, null);
 });
+
+test("historical import workflow is read-only and uploads a review artifact", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const workflow = await readFile(".github/workflows/import-historical-squads.yml", "utf8");
+  const importer = await readFile("scripts/import-historical-squads.mjs", "utf8");
+  assert.match(workflow, /permissions:\s+contents:\s+read/);
+  assert.doesNotMatch(workflow, /contents:\s+write|git\\s+push|git\\s+commit/);
+  assert.match(workflow, /actions\\/upload-artifact@/);
+  assert.match(importer, /preserveExistingPlayerMetadata/);
+});
