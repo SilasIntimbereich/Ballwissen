@@ -49,3 +49,12 @@ test("historical audit workflow is read-only and cannot push to main or PR branc
   assert.doesNotMatch(workflow, /git\s+push/);
   assert.doesNotMatch(workflow, /git\s+commit/);
 });
+
+test("2026 FIFA audit workflow is read-only and publishes reports as artifacts", async () => {
+  const workflow = await readText(".github/workflows/audit-2026-squads.yml");
+  assert.match(workflow, /permissions:\s+contents:\s+read/);
+  assert.doesNotMatch(workflow, /contents:\s+write/);
+  assert.doesNotMatch(workflow, /git\s+push/);
+  assert.doesNotMatch(workflow, /git\s+commit/);
+  assert.match(workflow, /actions\/upload-artifact@/);
+});
