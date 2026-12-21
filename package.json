@@ -12,7 +12,8 @@
     "audit:2026": "node scripts/audit-2026-fifa-pdf.mjs",
     "build:public": "node scripts/build-public.mjs",
     "build": "npm run build:public",
-    "test:browser": "node browser-tests/smoke.mjs"
+    "test:browser": "node browser-tests/smoke.mjs",
+    "audit:rarity": "node scripts/audit-rarity-distribution.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.0"
