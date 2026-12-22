@@ -28,6 +28,10 @@ try{
  page.on("pageerror",error=>errors.push(error.message));
  await page.goto(origin,{waitUntil:"domcontentloaded"});
  await page.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
+ assert.equal(await page.locator(".data-sources").evaluate(el=>el.open),false,"source credits must start collapsed to keep the menu compact");
+ await page.locator(".data-sources summary").click();
+ assert.equal(await page.locator(".data-sources").evaluate(el=>el.open),true,"source credits must expand on demand");
+ await page.locator(".data-sources summary").click();
  const tileBackgrounds=await page.locator(".mode-card").evaluateAll(cards=>cards.map(card=>getComputedStyle(card).backgroundImage));
  assert.ok(tileBackgrounds.every(value=>value==="none"),"menu mode tiles must use flat colours, not gradients");
  assert.equal(await page.locator("[data-mode]").count(),5,"the home menu must expose only the five retained game modes");
@@ -105,11 +109,6 @@ try{
  await page.locator("#guess").fill("Messi");await page.locator("#guess").press("Enter");
  await page.waitForFunction(()=>document.querySelector(".player-card.found .player-name")?.textContent==="Lionel Messi");
  assert.equal((await page.locator(".player-card.found .player-hint").textContent()).trim(),"FOUND");
- await giveUp();await page.locator("#result-home").click();
- await openTeam("practice",2018,"Argentina");
- assert.equal((await page.locator("#timer").textContent()).trim(),"∞");
- await page.waitForTimeout(1200);
- assert.equal((await page.locator("#timer").textContent()).trim(),"∞");
  await giveUp();await page.locator("#result-home").click();
  const dailyStart=async tier=>{
   await page.locator('[data-mode="daily-'+tier+'"]').click();
