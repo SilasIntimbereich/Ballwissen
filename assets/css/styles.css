@@ -1089,3 +1089,68 @@ h1 span{color:var(--ui-gold);-webkit-text-fill-color:var(--ui-gold);text-shadow:
 @media(prefers-reduced-motion:reduce){
  .mode-card,.utility-card,.team-button{transition:none!important}
 }
+
+
+/* V5.2: saturated grass-green Retro Bowl home menu. Visual-only overrides. */
+body{background:#087f3d!important;color:#fff8df}
+.stadium{background:#087f3d!important;background-image:repeating-linear-gradient(90deg,#087f3d 0 120px,#0b8842 120px 240px)!important}
+.stadium:before,.stadium:after{display:none!important}
+.stands,.crowd,.scanlines{display:none!important}
+.lights{opacity:1!important;background-image:
+  radial-gradient(circle,#ffd84d 0 4px,transparent 4.5px),
+  radial-gradient(circle,#ff594d 0 3px,transparent 3.5px),
+  radial-gradient(circle,#48d7ff 0 4px,transparent 4.5px),
+  radial-gradient(circle,#fff0a6 0 3px,transparent 3.5px),
+  radial-gradient(circle,#ff79b7 0 3px,transparent 3.5px),
+  radial-gradient(circle,#f4f0dc 0 2px,transparent 2.5px)!important;
+  background-size:97px 113px,137px 149px,163px 127px,191px 173px,223px 181px,71px 83px!important;
+  background-position:8px 12px,34px 51px,77px 24px,16px 89px,104px 41px,49px 63px!important}
+.pitch{bottom:-48%!important;height:60%!important;background:repeating-linear-gradient(90deg,#087f3d 0 12%,#0b8842 12% 24%)!important;box-shadow:none!important;border-top:4px solid #f5f0cf!important}
+.pitch:before{border-color:#f5f0cf!important;opacity:.8}
+.pitch-line{background:#f5f0cf!important;opacity:.7}
+.shell{max-width:1160px}
+.topbar{border-color:#f4f0cf}
+.brand-mark{background:#ffd84d!important;color:#173b25!important;box-shadow:4px 4px 0 #064d2a!important;outline:2px solid #f4f0cf}
+.top-tag{background:#075b30!important;border:2px solid #f4f0cf!important;color:#ffe36b!important}
+.hero{min-height:440px;padding:34px 0 205px!important}
+.hero:before{display:none!important}
+.hero:after{content:"";position:absolute;z-index:0;left:50%;bottom:0;transform:translateX(-50%);width:190px;height:220px;background:url("../images/world-cup-trophy-pixel.svg") center bottom/contain no-repeat;image-rendering:pixelated;filter:drop-shadow(7px 8px 0 #064d2a)}
+.hero>*{position:relative;z-index:1}
+.hero .eyebrow{color:#fff0a6;text-shadow:2px 2px 0 #075b30}
+h1{color:#fff8df;text-shadow:3px 3px 0 #075b30,6px 6px 0 #064d2a!important}
+h1 span{color:#ffe36b!important;-webkit-text-fill-color:#ffe36b!important;text-shadow:3px 3px 0 #9c4a16,6px 6px 0 #064d2a!important}
+.hero-copy{color:#fff8df!important;text-shadow:2px 2px 0 #075b30!important}
+.mode-section{background:#075b30!important;border:2px solid #f4f0cf!important;box-shadow:5px 5px 0 #064d2a!important;border-radius:4px!important}
+.mode-section-head{border-color:#f4f0cf!important;color:#ffe36b!important}
+.mode-section-head small{color:#fff8df!important}
+.mode-card,.mode-card:nth-child(n){border:2px solid #f4f0cf!important;border-radius:3px!important;box-shadow:4px 4px 0 #064d2a!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.mode-card:nth-child(1),.daily-grid .mode-card:nth-child(1){background:#147b43!important;border-top:4px solid #9af27c!important}
+.mode-card:nth-child(2),.daily-grid .mode-card:nth-child(2){background:#2457a5!important;border-top:4px solid #78dfff!important}
+.mode-card:nth-child(3),.daily-grid .mode-card:nth-child(3){background:#9c4d20!important;border-top:4px solid #ffe36b!important}
+.normal-grid .mode-card:nth-child(1){background:#147b43!important;border-top:4px solid #9af27c!important}
+.normal-grid .mode-card:nth-child(2){background:#3e397f!important;border-top:4px solid #d5b5ff!important}
+.mode-card:before{display:none!important}
+.mode-card:after{display:none!important}
+.mode-card strong{color:#fff8df!important;text-shadow:2px 2px 0 #173b25!important}
+.mode-card small{color:#fff8df!important}
+.mode-card b{color:#ffe36b!important}
+.mode-kicker{color:#fff0a6!important}
+.mode-card:hover,.mode-card:focus-visible{transform:translateY(-3px)!important;filter:brightness(1.12);box-shadow:6px 7px 0 #064d2a!important}
+.utility-grid{gap:12px}
+.utility-card,.utility-card.practice,.utility-card.tournament,.utility-card.stats-link,.utility-card.settings-link{background:#075b30!important;border:2px solid #f4f0cf!important;border-radius:3px!important;box-shadow:4px 4px 0 #064d2a!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.utility-card strong{color:#fff8df!important}
+.utility-card small{color:#e6f4d8!important}
+.utility-card b,.utility-card .utility-icon{color:#ffe36b!important}
+.local-play-panel{background:#075b30!important;border:2px solid #f4f0cf!important;border-radius:3px!important}
+.local-play-copy,.leaderboard-copy{color:#fff8df!important}
+.home-footer,.site-footer{color:#fff0c4!important}
+.back,.team-button,.selector-row select{background:#075b30!important;color:#fff8df!important;border:2px solid #f4f0cf!important;border-radius:3px!important;box-shadow:3px 3px 0 #064d2a!important}
+.back:hover,.team-button:hover{color:#ffe36b!important;border-color:#ffe36b!important}
+#game .game-head,#game .guess-form,#game .rarity-legend,#stats .stats-dashboard,#settings .settings-panel{background:#075b30!important;border:2px solid #f4f0cf!important;border-radius:3px!important}
+#game .guess-form button,.primary-btn{background:#ffe36b!important;color:#173b25!important;border:2px solid #173b25!important;border-radius:3px!important;box-shadow:3px 3px 0 #064d2a!important}
+.give-up{background:#b93d42!important;color:#fff8df!important;border:2px solid #f4f0cf!important;border-radius:3px!important}
+#game .player-card{background:#075b30!important;border:1px solid #f4f0cf!important}
+#game .player-card.found{background:#147b43!important}
+#game .player-card.missed{background:#963b43!important}
+@media(max-width:650px){.hero{min-height:360px;padding:25px 0 170px!important}.hero:after{width:148px;height:174px}.daily-grid .mode-card{min-height:126px}}
+@media(prefers-reduced-motion:reduce){.lights:before{animation:none!important}}
