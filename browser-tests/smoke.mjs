@@ -230,6 +230,9 @@ try{
 
  // Practice is intentionally no longer exposed in the home menu.
 
+ // Return to the home menu after the timeout result before starting the next round.
+ await timerPage.locator("#result-home").click();
+
  // Background time is charged when the page becomes visible again.
  await timerPage.locator('[data-mode="easy"]').click();
  await timerPage.locator("#year").selectOption("2018");
