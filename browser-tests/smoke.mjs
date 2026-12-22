@@ -106,11 +106,8 @@ try{
  await page.waitForFunction(()=>document.querySelector(".player-card.found .player-name")?.textContent==="Lionel Messi");
  assert.equal((await page.locator(".player-card.found .player-hint").textContent()).trim(),"FOUND");
  await giveUp();await page.locator("#result-home").click();
- await openTeam("practice",2018,"Argentina");
- assert.equal((await page.locator("#timer").textContent()).trim(),"∞");
- await page.waitForTimeout(1200);
- assert.equal((await page.locator("#timer").textContent()).trim(),"∞");
- await giveUp();await page.locator("#result-home").click();
+ assert.equal(await page.locator('[data-mode="practice"]').count(),0,"Practice must stay hidden from the home menu");
+ assert.equal(await page.locator('[data-mode="tournament"]').count(),0,"Challenge must stay hidden from the home menu");
  const dailyStart=async tier=>{
   await page.locator('[data-mode="daily-'+tier+'"]').click();
   await page.waitForFunction(()=>document.querySelector("#game").classList.contains("active"));
