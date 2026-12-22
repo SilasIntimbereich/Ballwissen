@@ -137,7 +137,7 @@ function startDaily(modeName){
   players:selected.players,
   hints:selected.players.map((player,playerIndex)=>({id:selected.id+":"+playerIndex,position:player.position,club:player.club,number:player.number}))
  }));
- dailyState={mode:modeName,teams,current:1,score:0,total:0,finalShown:false,results:[]};
+ dailyState={mode:modeName,teams,current:1,score:0,total:0,finalShown:false,recorded:false,results:[]};
  mode=modeName;startDailyTeam(1);
 }
 function startDailyTeam(sequence){
@@ -183,6 +183,7 @@ async function finishDailyTeam(giveUp){
  const perfect=revealed.score===revealed.total;
  dailyState.score+=revealed.score;dailyState.total+=revealed.total;
  dailyState.results.push({sequence:dailyState.current,teamName:team.name,year:team.year,score:revealed.score,total:revealed.total});
+ if(dailyState.current>=dailyState.teams.length)recordDailyResultOnce();
  $("#game-team").textContent=team.name.toUpperCase();
  $("#feedback").textContent="Daily team score: "+revealed.score+" / "+revealed.total+" · unranked";
  $("#result-score").textContent=revealed.score+" / "+revealed.total;
@@ -218,6 +219,11 @@ function recordLocalResult(score,total){
  if(!Number.isFinite(score)||!Number.isFinite(total)||total<=0)return;
  window.dispatchEvent(new CustomEvent("football-arcade:result",{detail:{score,total}}));
 }
+function recordDailyResultOnce(){
+ if(!dailyState||dailyState.recorded||!dailyState.total)return;
+ dailyState.recorded=true;
+ recordLocalResult(dailyState.score,dailyState.total);
+}
 function finishDailyOverall(){
  if(!dailyState||dailyState.finalShown)return;
  dailyState.finalShown=true;
@@ -236,7 +242,7 @@ function finishDailyOverall(){
  $("#result").classList.remove("hidden");
  $("#result").scrollIntoView({behavior:"smooth",block:"center"});
  $("#guess").disabled=true;$("#guess-btn").disabled=true;$("#give-up").disabled=true;
- recordLocalResult(dailyState.score,dailyState.total);
+ recordDailyResultOnce();
 }
 async function finish(giveUp,completed=false){
  if(dailyState){await finishDailyTeam(giveUp);return;}
