@@ -29,6 +29,7 @@ try{
  await page.goto(origin,{waitUntil:"domcontentloaded"});
  await page.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
  assert.equal(await page.locator(".data-sources").evaluate(el=>el.open),false,"source credits must start collapsed to keep the menu compact");
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollHeight<=window.innerHeight+1),"the home menu must fit on one 390x844 mobile viewport without vertical scrolling");
  await page.locator(".data-sources summary").click();
  assert.equal(await page.locator(".data-sources").evaluate(el=>el.open),true,"source credits must expand on demand");
  await page.locator(".data-sources summary").click();
