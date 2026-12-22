@@ -1136,7 +1136,7 @@ h1 span{color:#ffe36b!important;-webkit-text-fill-color:#ffe36b!important;text-s
 .mode-card b{color:#ffe36b!important}
 .mode-kicker{color:#fff0a6!important}
 .mode-card:hover,.mode-card:focus-visible{transform:translateY(-3px)!important;filter:brightness(1.12);box-shadow:6px 7px 0 #064d2a!important}
-.utility-grid{gap:12px}
+.utility-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .utility-card,.utility-card.practice,.utility-card.tournament,.utility-card.stats-link,.utility-card.settings-link{background:#075b30!important;border:2px solid #f4f0cf!important;border-radius:3px!important;box-shadow:4px 4px 0 #064d2a!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .utility-card strong{color:#fff8df!important}
 .utility-card small{color:#e6f4d8!important}
