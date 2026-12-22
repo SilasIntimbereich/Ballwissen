@@ -20,6 +20,7 @@ function renderTeams(){
  });
 }
 function formatHint(position,club){return [position,club].filter(value=>typeof value==="string"&&value.trim()&&value.trim().toLowerCase()!=="null").join(" · ")||"HIDDEN PLAYER";}
+function formatRevealedDetails(position,club){return [position,club].filter(value=>typeof value==="string"&&value.trim()&&value.trim().toLowerCase()!=="null").join(" · ")||"DETAILS UNAVAILABLE";}
 function updateTimer(){
  const timer=$("#timer");
  const display=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");
@@ -117,7 +118,7 @@ function startDaily(modeName){
   players:selected.players,
   hints:selected.players.map((player,playerIndex)=>({id:selected.id+":"+playerIndex,position:player.position,club:player.club,number:player.number}))
  }));
- dailyState={mode:modeName,teams,current:1,score:0,total:0,finalShown:false};
+ dailyState={mode:modeName,teams,current:1,score:0,total:0,finalShown:false,results:[]};
  mode=modeName;startDailyTeam(1);
 }
 function startDailyTeam(sequence){
@@ -126,7 +127,7 @@ function startDailyTeam(sequence){
  dailyState.current=sequence;
  team={id:dailyTeam.teamId,name:dailyTeam.teamName,year:dailyTeam.year,total:dailyTeam.total,players:dailyTeam.players,hints:dailyTeam.hints};
  resetGameView();roundState=createRound(team.players);found=roundState.found;
- $("#game-team").textContent=dailyTeam.teamName.toUpperCase();
+ $("#game-team").textContent=dailyState.mode==="daily-legendary"?"MYSTERY SQUAD":dailyTeam.teamName.toUpperCase();
  const dailyLabel=dailyState.mode.replace("daily-","").toUpperCase();
  $("#game-tournament").textContent="WORLD CUP "+dailyTeam.year+" · DAILY "+dailyLabel+" · "+sequence+"/3";
  $("#game-mode").textContent="DAILY · "+dailyState.mode.replace("daily-","").toUpperCase();
@@ -153,16 +154,21 @@ async function finishDailyTeam(giveUp){
  if(ended)return;
  ended=true;clearInterval(tick);$("#guess").disabled=true;$("#guess-btn").disabled=true;$("#give-up").disabled=true;
  const revealed=revealRound(roundState);
- revealed.missed.forEach(({player,index})=>{
+ const missedIndices=new Set(revealed.missed.map(item=>item.index));
+ team.players.forEach((player,index)=>{
   const card=cardForPlayer(team.id+":"+index);if(!card)return;
-  card.classList.add("missed");setPlayerRarity(card,player.rarity,index);
+  if(missedIndices.has(index)){card.classList.add("missed");setPlayerRarity(card,player.rarity,index);}
   card.querySelector(".player-name").textContent=player.name;
-  card.querySelector(".player-hint").textContent=dailyState.mode==="daily-legendary"?"NOT FOUND":formatHint(player.position,player.club);
+  card.querySelector(".player-hint").textContent=formatRevealedDetails(player.position,player.club);
  });
+ const perfect=revealed.score===revealed.total;
  dailyState.score+=revealed.score;dailyState.total+=revealed.total;
+ dailyState.results.push({sequence:dailyState.current,teamName:team.name,year:team.year,score:revealed.score,total:revealed.total});
+ $("#game-team").textContent=team.name.toUpperCase();
  $("#feedback").textContent="Daily team score: "+revealed.score+" / "+revealed.total+" · unranked";
  $("#result-score").textContent=revealed.score+" / "+revealed.total;
- $("#result-message").textContent="Daily team "+dailyState.current+" of 3 complete. Your missed players are shown above. This round is unranked.";
+ const finishMessage=perfect?"Perfect run! Every player found.":giveUp?"You gave up. Every squad member is now revealed.":"Time is up. The full squad has been revealed.";
+ $("#result-message").textContent=team.name+" · World Cup "+team.year+". "+finishMessage+" This round is unranked.";
  $("#result-stats").innerHTML="<div class=\"stat-percentile\">TEAM ACCURACY · "+Math.round(revealed.score/revealed.total*100)+"%</div>";
  $("#result-home").textContent=dailyState.current>=3?"VIEW FINAL RESULTS":"NEXT TEAM";
  $("#result").classList.remove("hidden");$("#result").scrollIntoView({behavior:"smooth",block:"center"});
@@ -176,8 +182,16 @@ function finishDailyOverall(){
  dailyState.finalShown=true;
  $("#result-home").textContent="BACK TO MENU";
  $("#result-score").textContent=dailyState.score+" / "+dailyState.total;
- $("#result-message").textContent="Daily challenge complete. Three local squads played. Unranked.";
- $("#result-stats").innerHTML=dailyState.total?"<div class=\"stat-percentile\">OVERALL ACCURACY · "+Math.round(dailyState.score/dailyState.total*100)+"%</div>":"";
+ $("#result-message").textContent="Daily challenge complete. All three squads and their players are revealed. Unranked.";
+ const stats=$("#result-stats");stats.replaceChildren();
+ if(dailyState.total){
+  const accuracy=document.createElement("div");accuracy.className="stat-percentile";accuracy.textContent="OVERALL ACCURACY · "+Math.round(dailyState.score/dailyState.total*100)+"%";stats.append(accuracy);
+ }
+ dailyState.results.forEach(result=>{
+  const row=document.createElement("div");row.className="stat-row daily-final-team";
+  row.textContent=result.sequence+". "+result.teamName+" · "+result.year+" · "+result.score+" / "+result.total;
+  stats.append(row);
+ });
  $("#result").classList.remove("hidden");
  $("#result").scrollIntoView({behavior:"smooth",block:"center"});
  $("#guess").disabled=true;$("#guess-btn").disabled=true;$("#give-up").disabled=true;
