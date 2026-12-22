@@ -1,7 +1,7 @@
 import {createRound,submitGuess,revealRound} from "./gameplay.js";
 import {tournaments,matches,dailyExclusions} from "./data.js";
 const $=selector=>document.querySelector(selector);
-let mode="easy",team=null,found=new Set(),roundState=null,submitting=false,seconds=120,tick=null,ended=false,dailyState=null,practiceOnly=false;
+let mode="easy",team=null,found=new Set(),roundState=null,submitting=false,seconds=120,tick=null,deadlineAt=0,ended=false,dailyState=null,practiceOnly=false;
 function show(id){["home","select","game","online","stats","settings"].forEach(screen=>$("#"+screen)?.classList.toggle("active",screen===id));window.scrollTo(0,0);}
 function renderTeams(){
  const year=Number($("#year").value),allTeams=tournaments[year]||[],teams=allTeams.filter(item=>item.players.length);
@@ -30,7 +30,7 @@ function updateTimer(){
  timer.setAttribute("aria-label","Time remaining "+Math.floor(seconds/60)+" minutes "+(seconds%60)+" seconds");
  }
 function enableGuessControls(){const input=$("#guess"),button=$("#guess-btn");input.disabled=false;input.readOnly=false;input.removeAttribute("disabled");button.disabled=false;button.removeAttribute("disabled");}
-function resetGameView(){found=new Set();roundState=null;submitting=false;seconds=120;ended=false;$("#result").classList.remove("perfect-run-celebration");$("#result .perfect-celebration")?.remove();$("#result").classList.add("hidden");$("#result-stats").innerHTML="";$("#score").textContent="0";$("#guess").value="";enableGuessControls();$("#give-up").disabled=false;$("#give-up").textContent="GIVE UP";$("#roster").innerHTML="";$("#rarity-alert")?.classList.add("hidden");document.body.classList.remove("ball-knowledge-hit");$("#feedback").textContent="Type a player name. Add the shirt number if names overlap.";}
+function resetGameView(){found=new Set();roundState=null;submitting=false;seconds=120;deadlineAt=0;ended=false;$("#result").classList.remove("perfect-run-celebration");$("#result .perfect-celebration")?.remove();$("#result").classList.add("hidden");$("#result-stats").innerHTML="";$("#score").textContent="0";$("#guess").value="";enableGuessControls();$("#give-up").disabled=false;$("#give-up").textContent="GIVE UP";$("#roster").innerHTML="";$("#rarity-alert")?.classList.add("hidden");document.body.classList.remove("ball-knowledge-hit");$("#feedback").textContent="Type a player name. Add the shirt number if names overlap.";}
 function cardForPlayer(id){return [...document.querySelectorAll(".player-card[data-player-id]")].find(card=>card.dataset.playerId===id)||null;}
 function setPlayerRarity(card,rarity,revealIndex=0){
  if(!card||!rarity)return;
@@ -106,7 +106,7 @@ async function startGame(selected){
  $("#feedback").textContent="Local practice round · unranked.";
  enableGuessControls();$("#guess").focus();startClock();
 }
-function startClock(){clearInterval(tick);if(practiceOnly){const timer=$("#timer");timer.textContent="∞";timer.classList.remove("timer-warning","timer-critical");timer.setAttribute("aria-label","Practice mode, no time limit");return;}tick=setInterval(()=>{seconds=Math.max(0,seconds-1);updateTimer();if(seconds<=0)finish(false);},1000);}
+function syncClock(){if(!deadlineAt||ended)return;seconds=Math.max(0,Math.ceil((deadlineAt-Date.now())/1000));updateTimer();if(seconds<=0){clearInterval(tick);tick=null;deadlineAt=0;finish(false);}}\nfunction startClock(){clearInterval(tick);tick=null;if(practiceOnly){deadlineAt=0;const timer=$("#timer");timer.textContent="∞";timer.classList.remove("timer-warning","timer-critical");timer.setAttribute("aria-label","Practice mode, no time limit");return;}deadlineAt=Date.now()+seconds*1000;tick=setInterval(syncClock,1000);}
 function dailyRandom(tier){
  const now=new Date();
  const key=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0"),tier].join("-");
@@ -171,7 +171,7 @@ async function acceptDailyGuess(value){
 }
 async function finishDailyTeam(giveUp){
  if(ended)return;
- ended=true;clearInterval(tick);$("#guess").disabled=true;$("#guess-btn").disabled=true;$("#give-up").disabled=true;
+ ended=true;clearInterval(tick);tick=null;deadlineAt=0;$("#guess").disabled=true;$("#guess-btn").disabled=true;$("#give-up").disabled=true;
  const revealed=revealRound(roundState);
  const missedIndices=new Set(revealed.missed.map(item=>item.index));
  team.players.forEach((player,index)=>{
@@ -247,7 +247,7 @@ function finishDailyOverall(){
 async function finish(giveUp,completed=false){
  if(dailyState){await finishDailyTeam(giveUp);return;}
  if(ended)return;
- ended=true;clearInterval(tick);$("#guess").disabled=true;$("#guess-btn").disabled=true;$("#give-up").disabled=true;
+ ended=true;clearInterval(tick);tick=null;deadlineAt=0;$("#guess").disabled=true;$("#guess-btn").disabled=true;$("#give-up").disabled=true;
  const revealed=revealRound(roundState);
  revealed.missed.forEach(({player,index})=>{
   const card=document.querySelector('.player-card[data-index="'+index+'"]');if(!card)return;
@@ -288,9 +288,9 @@ $("#guess-form").addEventListener("submit",async event=>{
  }catch(error){$("#feedback").textContent=error.message||"Could not check this guess.";}
  finally{submitting=false;if(!ended){$("#guess-btn").disabled=false;$("#guess").focus();}}
 });
-$("#give-up").onclick=()=>finish(true).catch(error=>{$("#feedback").textContent=error.message||"Could not finish this round.";$("#give-up").disabled=false;});
+$("#give-up").onclick=()=>finish(true).catch(error=>{$("#feedback").textContent=error.message||"Could not finish this round.";$("#give-up").disabled=false;});\ndocument.addEventListener("visibilitychange",()=>{if(!document.hidden)syncClock();});
 $("#result-home").onclick=()=>{if(dailyState){if(dailyState.current<3){startDailyTeam(dailyState.current+1);return;}if(!dailyState.finalShown){finishDailyOverall();return;}}dailyState=null;clearInterval(tick);show("home");};
-document.querySelectorAll("[data-back]").forEach(button=>button.onclick=()=>{clearInterval(tick);dailyState=null;show("home");});
+document.querySelectorAll("[data-back]").forEach(button=>button.onclick=()=>{clearInterval(tick);tick=null;deadlineAt=0;dailyState=null;show("home");});
 $("#year").onchange=renderTeams;
 document.querySelectorAll("[data-mode]").forEach(button=>button.onclick=()=>{const selected=button.dataset.mode;if(selected.startsWith("daily")){startDaily(selected);return;}practiceOnly=selected==="practice";mode=selected==="hard"?"hard":"easy";show("select");renderTeams();});
 const allTeams=Object.values(tournaments).flat();
