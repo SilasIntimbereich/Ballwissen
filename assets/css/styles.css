@@ -967,3 +967,20 @@ body.reduce-motion .player-card.rarity-reveal-common,body.reduce-motion .player-
  .perfect-celebration::before,.perfect-celebration::after,.perfect-burst,.perfect-halo,.perfect-halo::before,.perfect-halo::after,.perfect-celebration-title,.perfect-celebration-subtitle,.perfect-confetti i,.result.perfect-run-celebration #result-score{animation:none!important}
  .perfect-burst{opacity:.55}.perfect-halo{opacity:.7}.perfect-celebration-title,.perfect-celebration-subtitle{opacity:1}
 }
+
+/* Rarity-scaled pixel explosions inside the player-found ticker. Particle counts grow exponentially by tier. */
+.rarity-alert .rarity-burst{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+.rarity-alert .rarity-burst i{position:absolute;left:50%;top:50%;display:block;width:var(--burst-size);height:var(--burst-size);background:currentColor;box-shadow:0 0 7px currentColor;opacity:0;transform:translate(-50%,-50%);animation:rarity-mini-explosion var(--burst-duration) cubic-bezier(.12,.72,.24,1) var(--burst-delay) both}
+.rarity-alert .rarity-alert-icon,.rarity-alert .rarity-alert-copy,.rarity-alert>small{position:relative;z-index:3}
+.rarity-alert.rarity-common .rarity-burst{color:#a9f56b}
+.rarity-alert.rarity-rare .rarity-burst{color:#72c9ff}
+.rarity-alert.rarity-niche .rarity-burst{color:#d2a3ff}
+.rarity-alert.rarity-legendary .rarity-burst{color:#ffe27a}
+.rarity-alert.rarity-ball-knowledge .rarity-burst{color:#fff0a8}
+@keyframes rarity-mini-explosion{
+ 0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--burst-angle)) translateX(0) scale(.2)}
+ 16%{opacity:1;transform:translate(-50%,-50%) rotate(var(--burst-angle)) translateX(5px) scale(1.25)}
+ 100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--burst-angle)) translateX(var(--burst-distance)) scale(.1)}
+}
+@media(prefers-reduced-motion:reduce){.rarity-alert .rarity-burst{display:none!important}}
+body.reduce-motion .rarity-alert .rarity-burst{display:none!important}
