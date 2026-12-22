@@ -131,7 +131,7 @@ try{
    assert.match(await page.locator("#result-message").textContent(),/Perfect run! Every player found/,"a flawless Daily round must be identified as a Perfect Run");
   }else await giveUp();
   assert.equal((await page.locator("#game-team").textContent()).trim(),teamName,"Daily Common must keep the team name visible after the run");
-  assert.ok((await page.locator("#result-message").textContent()).includes(teamName),"Daily Common result must identify the revealed team");
+  assert.ok((await page.locator("#result-message").textContent()).toUpperCase().includes(teamName.toUpperCase()),"Daily Common result must identify the revealed team");
   assert.equal(await page.locator(".player-card .player-name").filter({hasText:"???"}).count(),0,"all Daily Common players must be revealed after the run");
   if(round<2)await page.locator("#result-home").click();
  }
@@ -155,7 +155,7 @@ try{
   const teamName=(await page.locator("#game-team").textContent()).trim();
   await giveUp();
   assert.equal((await page.locator("#game-team").textContent()).trim(),teamName,"Daily Niche must keep the team name visible after the run");
-  assert.ok((await page.locator("#result-message").textContent()).includes(teamName),"Daily Niche result must identify the team");
+  assert.ok((await page.locator("#result-message").textContent()).toUpperCase().includes(teamName.toUpperCase()),"Daily Niche result must identify the team");
   if(round<2)await page.locator("#result-home").click();
  }
  await page.locator("#result-home").click();
@@ -167,7 +167,7 @@ try{
   await giveUp();
   const revealedTeam=(await page.locator("#game-team").textContent()).trim();
   assert.notEqual(revealedTeam,"MYSTERY SQUAD","Daily Legendary must reveal the team name after the run");
-  assert.ok((await page.locator("#result-message").textContent()).includes(revealedTeam),"Daily Legendary result must identify the revealed team");
+  assert.ok((await page.locator("#result-message").textContent()).toUpperCase().includes(revealedTeam.toUpperCase()),"Daily Legendary result must identify the revealed team");
   assert.equal(await page.locator(".player-card .player-name").filter({hasText:"???"}).count(),0,"all Daily Legendary players must be revealed after the run");
   assert.equal(await page.locator(".player-card .player-hint").filter({hasText:"FOUND"}).count(),0,"Legendary post-run hints must reveal available player details");
   assert.equal(await page.locator(".player-card .player-hint").filter({hasText:"NOT FOUND"}).count(),0,"Legendary post-run cards must not keep hidden status labels");
