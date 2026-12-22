@@ -88,9 +88,9 @@ test("Daily modes are local, stable, tier-specific and respect exclusions", asyn
   assert.match(main, /Local unranked challenge with three squads from this tier/);
   assert.match(main, /function dailyRandom\(tier\)/);
   assert.match(main, /const random=dailyRandom\(tier\)/);
-  assert.match(main, /dailyState=\{mode:modeName,teams,current:1,score:0,total:0,finalShown:false\}/);
+  assert.match(main, /dailyState=\{mode:modeName,teams,current:1,score:0,total:0,finalShown:false,results:\[\]\}/);
   assert.match(main, /submitGuess\(roundState,value,matches\)/);
-  assert.match(main, /Three local squads played/);
+  assert.match(main, /All three squads and their players are revealed/);
   assert.match(main, /!dailyExclusions\.has\(item\.id\)/);
   assert.match(main, /startDailyTeam\(1\)/);
   assert.match(main, /VIEW FINAL RESULTS/);
