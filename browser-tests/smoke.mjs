@@ -280,7 +280,31 @@ try{
  assert.equal(await dailyTimerPage.locator(".player-card .player-hint").filter({hasText:"NOT FOUND"}).count(),0,"Daily timeout must reveal available player details");
  assert.deepEqual(dailyTimerErrors,[]);
  await dailyTimerContext.close();
- console.log("Browser smoke suite passed: Chromium mobile/offline plus WebKit gameplay, all modes, daily Perfect/Give Up/timeout reveals, results, timer, stats and settings.");
+ const perfectContext=await browser.newContext({viewport:{width:390,height:844},reducedMotion:"reduce"});
+ const perfectPage=await perfectContext.newPage();
+ const perfectErrors=[];
+ perfectPage.on("pageerror",error=>perfectErrors.push(error.message));
+ await perfectPage.goto(origin,{waitUntil:"domcontentloaded"});
+ await perfectPage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
+ await perfectPage.locator('[data-mode="easy"]').click();
+ await perfectPage.locator("#year").selectOption("2018");
+ await perfectPage.locator("#team-grid .team-button").getByText("France",{exact:true}).click();
+ const perfectNames=await perfectPage.evaluate(async()=>{
+  const data=await fetch("./data/practice-rosters.json").then(response=>response.json());
+  return data.teams.find(item=>item.id==="2018-france").players.map(player=>player.name);
+ });
+ for(let index=0;index<perfectNames.length;index++){
+  await perfectPage.locator("#guess").fill(perfectNames[index]);
+  await perfectPage.locator("#guess").press("Enter");
+  await perfectPage.waitForFunction(value=>document.querySelector("#score").textContent===value,String(index+1));
+ }
+ await perfectPage.waitForFunction(()=>!document.querySelector("#result").classList.contains("hidden"));
+ assert.equal(await perfectPage.locator("#result").evaluate(el=>el.classList.contains("perfect-run-celebration")),true,"a normal Perfect Run must trigger the gold celebration");
+ assert.equal(await perfectPage.locator("#result .perfect-confetti i").count(),64);
+ assert.equal(await perfectPage.locator("#result .perfect-celebration").evaluate(el=>getComputedStyle(el).animationName),"none","reduced-motion preference must disable the celebration animation");
+ assert.deepEqual(perfectErrors,[],"normal Perfect Run celebration must not throw runtime errors");
+ await perfectContext.close();
+ console.log("Browser smoke suite passed: Chromium mobile/offline plus WebKit gameplay, all modes, Daily Perfect/Give Up/timeout reveals, normal Perfect Run gold celebration, reduced-motion handling, results, timer, stats and settings.");
 }finally{
  if(webkitBrowser)await webkitBrowser.close();
  await browser.close();
