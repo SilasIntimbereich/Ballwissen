@@ -233,6 +233,31 @@ try{
  assert.match(await timerPage.locator("#result-message").textContent(),/Time is up/);
  assert.equal(await timerPage.locator(".player-card.missed").count(),23);
  assert.deepEqual(timerErrors,[]);
+
+ // Practice must remain untimed even after more than the normal round duration.
+ await timerPage.locator("#result-home").click();
+ await timerPage.locator('[data-mode="practice"]').click();
+ await timerPage.locator("#year").selectOption("2018");
+ await timerPage.locator("#team-grid .team-button").getByText("Argentina",{exact:true}).click();
+ await timerPage.clock.fastForward(180_000);
+ assert.equal((await timerPage.locator("#timer").textContent()).trim(),"∞","practice mode must never expire");
+ assert.equal(await timerPage.locator("#result").evaluate(el=>el.classList.contains("hidden")),true,"practice mode must not auto-finish");
+ await timerPage.locator("#give-up").click();
+ await timerPage.waitForFunction(()=>!document.querySelector("#result").classList.contains("hidden"));
+ await timerPage.locator("#result-home").click();
+
+ // Background time is charged when the page becomes visible again.
+ await timerPage.locator('[data-mode="easy"]').click();
+ await timerPage.locator("#year").selectOption("2018");
+ await timerPage.locator("#team-grid .team-button").getByText("Argentina",{exact:true}).click();
+  await timerPage.evaluate(()=>Object.defineProperty(document,"hidden",{configurable:true,get:()=>window.__simulatedHidden}));
+ await timerPage.evaluate(()=>{window.__simulatedHidden=true;});
+ await timerPage.clock.fastForward(45_000);
+ await timerPage.evaluate(()=>{window.__simulatedHidden=false;document.dispatchEvent(new Event("visibilitychange"));});
+ assert.equal((await timerPage.locator("#timer").textContent()).trim(),"01:15","returning from background must charge elapsed wall-clock time");
+ await timerPage.clock.fastForward(75_000);
+ await timerPage.waitForFunction(()=>!document.querySelector("#result").classList.contains("hidden"));
+ assert.match(await timerPage.locator("#result-message").textContent(),/Time is up/);
  await timerContext.close();
 
  const offlineContext=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:"allow"});
