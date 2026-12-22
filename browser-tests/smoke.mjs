@@ -291,7 +291,7 @@ try{
  await perfectPage.locator("#team-grid .team-button").getByText("France",{exact:true}).click();
  const perfectNames=await perfectPage.evaluate(async()=>{
   const data=await fetch("./data/practice-rosters.json").then(response=>response.json());
-  return data.teams.find(item=>item.id==="2018-france").players.map(player=>player.name);
+  return data.teams.find(item=>item.id==="france-2018").players.map(player=>player.name);
  });
  for(let index=0;index<perfectNames.length;index++){
   await perfectPage.locator("#guess").fill(perfectNames[index]);
