@@ -30,11 +30,8 @@ try{
  await page.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
  const tileBackgrounds=await page.locator(".mode-card").evaluateAll(cards=>cards.map(card=>getComputedStyle(card).backgroundImage));
  assert.ok(tileBackgrounds.every(value=>value==="none"),"menu mode tiles must use flat colours, not gradients");
- assert.equal(await page.locator("[data-mode]").count(),7);
+ assert.equal(await page.locator("[data-mode]").count(),5,"the home menu must expose only the five retained game modes");
  assert.equal(await page.locator("[data-mode^='daily-']:not(:disabled)").count(),3);
- await page.locator('[data-mode="tournament"]').click();
- assert.equal(await page.locator("#select").evaluate(el=>el.classList.contains("active")),true);
- await page.locator("#select [data-back]").click();
  for(const [year,count] of [[2010,32],[2014,32],[2018,32],[2022,32],[2026,48]]){
   await page.locator('[data-mode="easy"]').click();
   await page.locator("#year").selectOption(String(year));
@@ -234,17 +231,7 @@ try{
  assert.equal(await timerPage.locator(".player-card.missed").count(),23);
  assert.deepEqual(timerErrors,[]);
 
- // Practice must remain untimed even after more than the normal round duration.
- await timerPage.locator("#result-home").click();
- await timerPage.locator('[data-mode="practice"]').click();
- await timerPage.locator("#year").selectOption("2018");
- await timerPage.locator("#team-grid .team-button").getByText("Argentina",{exact:true}).click();
- await timerPage.clock.fastForward(180_000);
- assert.equal((await timerPage.locator("#timer").textContent()).trim(),"∞","practice mode must never expire");
- assert.equal(await timerPage.locator("#result").evaluate(el=>el.classList.contains("hidden")),true,"practice mode must not auto-finish");
- await timerPage.locator("#give-up").click();
- await timerPage.waitForFunction(()=>!document.querySelector("#result").classList.contains("hidden"));
- await timerPage.locator("#result-home").click();
+ // Practice is intentionally no longer exposed in the home menu.
 
  // Background time is charged when the page becomes visible again.
  await timerPage.locator('[data-mode="easy"]').click();
