@@ -30,7 +30,7 @@ function updateTimer(){
  timer.setAttribute("aria-label","Time remaining "+Math.floor(seconds/60)+" minutes "+(seconds%60)+" seconds");
  }
 function enableGuessControls(){const input=$("#guess"),button=$("#guess-btn");input.disabled=false;input.readOnly=false;input.removeAttribute("disabled");button.disabled=false;button.removeAttribute("disabled");}
-function resetGameView(){found=new Set();roundState=null;submitting=false;seconds=120;ended=false;$("#result").classList.add("hidden");$("#result-stats").innerHTML="";$("#score").textContent="0";$("#guess").value="";enableGuessControls();$("#give-up").disabled=false;$("#give-up").textContent="GIVE UP";$("#roster").innerHTML="";$("#rarity-alert")?.classList.add("hidden");document.body.classList.remove("ball-knowledge-hit");$("#feedback").textContent="Type a player name. Add the shirt number if names overlap.";}
+function resetGameView(){found=new Set();roundState=null;submitting=false;seconds=120;ended=false;$("#result").classList.remove("perfect-run-celebration");$("#result .perfect-celebration")?.remove();$("#result").classList.add("hidden");$("#result-stats").innerHTML="";$("#score").textContent="0";$("#guess").value="";enableGuessControls();$("#give-up").disabled=false;$("#give-up").textContent="GIVE UP";$("#roster").innerHTML="";$("#rarity-alert")?.classList.add("hidden");document.body.classList.remove("ball-knowledge-hit");$("#feedback").textContent="Type a player name. Add the shirt number if names overlap.";}
 function cardForPlayer(id){return [...document.querySelectorAll(".player-card[data-player-id]")].find(card=>card.dataset.playerId===id)||null;}
 function setPlayerRarity(card,rarity,revealIndex=0){
  if(!card||!rarity)return;
@@ -167,11 +167,33 @@ async function finishDailyTeam(giveUp){
  $("#game-team").textContent=team.name.toUpperCase();
  $("#feedback").textContent="Daily team score: "+revealed.score+" / "+revealed.total+" · unranked";
  $("#result-score").textContent=revealed.score+" / "+revealed.total;
+ if(perfect)showPerfectRunCelebration();
  const finishMessage=perfect?"Perfect run! Every player found.":giveUp?"You gave up. Every squad member is now revealed.":"Time is up. The full squad has been revealed.";
  $("#result-message").textContent=team.name+" · World Cup "+team.year+". "+finishMessage+" This round is unranked.";
  $("#result-stats").innerHTML="<div class=\"stat-percentile\">TEAM ACCURACY · "+Math.round(revealed.score/revealed.total*100)+"%</div>";
  $("#result-home").textContent=dailyState.current>=3?"VIEW FINAL RESULTS":"NEXT TEAM";
  $("#result").classList.remove("hidden");$("#result").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function showPerfectRunCelebration(){
+ const result=$("#result");if(!result)return;
+ result.classList.remove("perfect-run-celebration");
+ result.querySelector(".perfect-celebration")?.remove();
+ const celebration=document.createElement("div");celebration.className="perfect-celebration";celebration.setAttribute("aria-hidden","true");
+ const burst=document.createElement("div");burst.className="perfect-burst";
+ const halo=document.createElement("div");halo.className="perfect-halo";
+ const title=document.createElement("div");title.className="perfect-celebration-title";title.textContent="PERFECT RUN";
+ const subtitle=document.createElement("div");subtitle.className="perfect-celebration-subtitle";subtitle.textContent="FLAWLESS · EVERY PLAYER FOUND";
+ const confetti=document.createElement("div");confetti.className="perfect-confetti";
+ for(let index=0;index<64;index++){
+  const piece=document.createElement("i");piece.style.setProperty("--piece",String(index));
+  piece.style.setProperty("--angle",(index*137.5%360)+"deg");
+  piece.style.setProperty("--distance",(34+(index%8)*8)+"vw");
+  piece.style.setProperty("--delay",((index%13)*-0.075)+"s");
+  piece.style.setProperty("--spin",(index%2===0?"720deg":"-540deg"));
+  confetti.append(piece);
+ }
+ celebration.append(burst,halo,title,subtitle,confetti);result.prepend(celebration);
+ result.classList.add("perfect-run-celebration");
 }
 function recordLocalResult(score,total){
  if(!Number.isFinite(score)||!Number.isFinite(total)||total<=0)return;
@@ -210,6 +232,7 @@ async function finish(giveUp,completed=false){
  });
  $("#result-score").textContent=revealed.score+" / "+revealed.total;
  $("#result-stats").innerHTML="<div class=\"stat-percentile\">ACCURACY · "+Math.round(revealed.score/revealed.total*100)+"%</div>";
+ if(completed)showPerfectRunCelebration();
  $("#result-message").textContent=completed?"Perfect run! You found every player.":giveUp?"You gave up. Every squad member is now revealed.":"Time is up. The full squad has been revealed.";
  $("#result").classList.remove("hidden");$("#result").scrollIntoView({behavior:"smooth",block:"center"});
  recordLocalResult(revealed.score,revealed.total);
