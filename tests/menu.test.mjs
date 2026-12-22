@@ -9,7 +9,7 @@ test("home menu exposes every offline mode and utility screen", async () => {
   const main = await read("dist/assets/js/main.js");
   const css = await read("dist/assets/css/styles.css");
   const modes = [...html.matchAll(/data-mode="([^"]+)"/g)].map(match => match[1]);
-  assert.deepEqual(modes, ["daily-common", "daily-niche", "daily-legendary", "easy", "hard", "practice", "tournament"]);
+  assert.deepEqual(modes, ["daily-common", "daily-niche", "daily-legendary", "easy", "hard"]);
   assert.match(html, /data-open-screen="stats"/);
   assert.match(html, /data-open-screen="settings"/);
   assert.match(html, /id="stats" class="screen"/);
