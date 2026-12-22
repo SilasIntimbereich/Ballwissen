@@ -116,7 +116,20 @@ try{
  assert.notEqual((await page.locator(".player-hint").first().textContent()).trim(),"HIDDEN PLAYER");
  for(let round=0;round<3;round++){
   const teamName=(await page.locator("#game-team").textContent()).trim();
-  await giveUp();
+  if(round===0){
+   const teamId=(await page.locator(".player-card").first().getAttribute("data-player-id")).split(":")[0];
+   const playerNames=await page.evaluate(async id=>{
+    const data=await fetch("./data/practice-rosters.json").then(response=>response.json());
+    return data.teams.find(item=>item.id===id).players.map(player=>player.name);
+   },teamId);
+   for(let index=0;index<playerNames.length;index++){
+    await page.locator("#guess").fill(playerNames[index]);
+    await page.locator("#guess").press("Enter");
+    await page.waitForFunction(value=>document.querySelector("#score").textContent===value,String(index+1));
+   }
+   await page.waitForFunction(()=>!document.querySelector("#result").classList.contains("hidden"));
+   assert.match(await page.locator("#result-message").textContent(),/Perfect run! Every player found/,"a flawless Daily round must be identified as a Perfect Run");
+  }else await giveUp();
   assert.equal((await page.locator("#game-team").textContent()).trim(),teamName,"Daily Common must keep the team name visible after the run");
   assert.ok((await page.locator("#result-message").textContent()).includes(teamName),"Daily Common result must identify the revealed team");
   assert.equal(await page.locator(".player-card .player-name").filter({hasText:"???"}).count(),0,"all Daily Common players must be revealed after the run");
