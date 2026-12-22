@@ -1154,3 +1154,77 @@ h1 span{color:#ffe36b!important;-webkit-text-fill-color:#ffe36b!important;text-s
 #game .player-card.missed{background:#963b43!important}
 @media(max-width:650px){.hero{min-height:360px;padding:25px 0 170px!important}.hero:after{width:148px;height:174px}.daily-grid .mode-card{min-height:126px}}
 @media(prefers-reduced-motion:reduce){.lights:before{animation:none!important}}
+
+
+/* V5.3 identity pass: punchier pixel borders, compact masthead and a true World Cup trophy watermark. */
+:root{
+  --pixel-ink:#062d1b;
+  --pixel-cream:#fff7d6;
+  --pixel-yellow:#ffe34f;
+}
+.shell{max-width:1120px;padding-top:10px;padding-bottom:18px}
+.topbar{padding:5px 0 9px;border-bottom:3px solid var(--pixel-cream);gap:10px}
+.brand{gap:9px;font-size:clamp(7px,.8vw,9px);line-height:1.55}
+.brand-mark{width:38px;height:38px;font-size:12px;border:3px solid var(--pixel-ink);outline:2px solid var(--pixel-yellow);box-shadow:3px 3px 0 var(--pixel-ink)}
+.top-tag{padding:5px 8px;border:3px solid var(--pixel-cream)!important;box-shadow:3px 3px 0 var(--pixel-ink);font-size:6px}
+.hero{min-height:0!important;padding:13px 0 16px!important}
+.hero:after{display:none!important}
+.hero .eyebrow{margin-bottom:8px;font-size:7px;color:#fff7b0}
+h1{font-size:clamp(16px,3vw,27px)!important;line-height:1.45!important;text-shadow:3px 3px 0 #064d2a,5px 5px 0 #032c19!important}
+h1 span{color:#fff15c!important;-webkit-text-fill-color:#fff15c!important;text-shadow:3px 3px 0 #9c3e13,5px 5px 0 #032c19!important}
+.hero-copy{font-size:clamp(15px,1.8vw,18px)!important;margin:7px auto 0!important}
+.mode-groups{gap:12px!important}
+.mode-section{padding:12px!important;border:3px solid var(--pixel-cream)!important;box-shadow:5px 5px 0 var(--pixel-ink)!important}
+.mode-section-head{margin-bottom:9px!important;padding-bottom:8px!important;border-bottom:2px solid var(--pixel-cream)!important}
+.daily-grid,.normal-grid{gap:10px!important}
+.daily-grid .mode-card,.normal-grid .mode-card{min-height:130px!important;padding:13px!important}
+.mode-card,.mode-card:nth-child(n){
+  border:4px solid var(--pixel-cream)!important;
+  outline:2px solid var(--pixel-ink);
+  outline-offset:-7px;
+  border-radius:0!important;
+  box-shadow:5px 5px 0 var(--pixel-ink),inset 0 0 0 2px rgba(255,255,255,.25)!important;
+}
+.daily-grid .mode-card:nth-child(1){background:#00a94f!important;border-top:6px solid #b8ff65!important}
+.daily-grid .mode-card:nth-child(2){background:#075edb!important;border-top:6px solid #71edff!important}
+.daily-grid .mode-card:nth-child(3){background:#c13a13!important;border-top:6px solid #ffe65b!important}
+.normal-grid .mode-card:nth-child(1){background:#00a94f!important;border-top:6px solid #b8ff65!important}
+.normal-grid .mode-card:nth-child(2){background:#7028bd!important;border-top:6px solid #e5a5ff!important}
+.mode-card strong{color:#fff!important;font-size:10px!important;text-shadow:2px 2px 0 #062d1b,3px 3px 0 #062d1b!important}
+.mode-card small{color:#fff!important;font-weight:700!important;text-shadow:1px 1px 0 #062d1b}
+.mode-card b{color:#fff36a!important;text-shadow:2px 2px 0 #062d1b}
+.mode-kicker{color:#fff!important;text-shadow:1px 1px 0 #062d1b}
+.mode-card:hover,.mode-card:focus-visible{filter:brightness(1.16) saturate(1.2)!important;box-shadow:7px 7px 0 var(--pixel-ink),0 0 0 3px var(--pixel-yellow)!important}
+.utility-grid{margin-top:13px!important;gap:10px!important}
+.utility-card,.utility-card.practice,.utility-card.tournament,.utility-card.stats-link,.utility-card.settings-link{
+  border:3px solid var(--pixel-cream)!important;border-radius:0!important;
+  box-shadow:4px 4px 0 var(--pixel-ink)!important;background:#064f2c!important
+}
+.utility-card strong,.utility-card small,.utility-card b{color:#fff!important}
+.utility-card b,.utility-card .utility-icon{color:#fff36a!important}
+.local-play-panel{margin-top:12px!important;border:3px solid var(--pixel-cream)!important;box-shadow:4px 4px 0 var(--pixel-ink)!important}
+.home-footer{margin-top:12px!important}
+.stadium:after{
+  display:block!important;content:""!important;position:absolute!important;
+  width:min(66vw,720px)!important;height:min(78vh,760px)!important;
+  left:50%!important;top:51%!important;right:auto!important;
+  transform:translate(-50%,-50%)!important;
+  background:url("../images/world-cup-trophy-pixel.svg") center/contain no-repeat!important;
+  opacity:.30!important;filter:drop-shadow(9px 10px 0 rgba(0,35,18,.5))!important;
+  animation:none!important;border-radius:0!important;max-width:none!important;max-height:none!important
+}
+.stadium:before{display:none!important}
+@media(max-width:650px){
+ .shell{padding-top:7px!important}
+ .topbar{padding-bottom:7px!important}
+ .brand{font-size:6px!important}
+ .brand-mark{width:32px;height:32px;font-size:10px}
+ .top-tag{max-width:120px;font-size:5px!important}
+ .hero{padding:10px 0 12px!important}
+ .hero-copy{font-size:14px!important}
+ .daily-grid .mode-card{min-height:112px!important}
+ .normal-grid .mode-card{min-height:112px!important}
+ .mode-section{padding:10px!important}
+ .stadium:after{width:92vw!important;height:66vh!important;top:48%!important;opacity:.24!important}
+}
+@media(prefers-reduced-motion:reduce){.mode-card,.utility-card{transition:none!important}}
