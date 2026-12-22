@@ -28,6 +28,11 @@ try{
  page.on("pageerror",error=>errors.push(error.message));
  await page.goto(origin,{waitUntil:"domcontentloaded"});
  await page.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
+ assert.equal(await page.locator(".data-sources").evaluate(el=>el.open),false,"source credits must start collapsed to keep the menu compact");
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollHeight<=window.innerHeight+1),"the home menu must fit on one 390x844 mobile viewport without vertical scrolling");
+ await page.locator(".data-sources summary").click();
+ assert.equal(await page.locator(".data-sources").evaluate(el=>el.open),true,"source credits must expand on demand");
+ await page.locator(".data-sources summary").click();
  const tileBackgrounds=await page.locator(".mode-card").evaluateAll(cards=>cards.map(card=>getComputedStyle(card).backgroundImage));
  assert.ok(tileBackgrounds.every(value=>value==="none"),"menu mode tiles must use flat colours, not gradients");
  assert.equal(await page.locator("[data-mode]").count(),5,"the home menu must expose only the five retained game modes");
@@ -106,8 +111,8 @@ try{
  await page.waitForFunction(()=>document.querySelector(".player-card.found .player-name")?.textContent==="Lionel Messi");
  assert.equal((await page.locator(".player-card.found .player-hint").textContent()).trim(),"FOUND");
  await giveUp();await page.locator("#result-home").click();
- assert.equal(await page.locator('[data-mode="practice"]').count(),0,"Practice must stay hidden from the home menu");
- assert.equal(await page.locator('[data-mode="tournament"]').count(),0,"Challenge must stay hidden from the home menu");
+  assert.equal(await page.locator('[data-mode="practice"]').count(),0,"Practice must stay hidden from the home menu");
+assert.equal(await page.locator('[data-mode="tournament"]').count(),0,"Challenge must stay hidden from the home menu");
  const dailyStart=async tier=>{
   await page.locator('[data-mode="daily-'+tier+'"]').click();
   await page.waitForFunction(()=>document.querySelector("#game").classList.contains("active"));
@@ -146,7 +151,7 @@ try{
   if(round<2)await page.locator("#result-home").click();
  }
  const dailySavedBeforeSummary=await page.evaluate(()=>JSON.parse(localStorage.getItem("football-arcade-local-stats-v1")));
- assert.equal(dailySavedBeforeSummary.played,3,"the two normal games and one completed three-team Daily challenge must be saved before opening the final summary");
+ assert.equal(dailySavedBeforeSummary.played,3,"finishing the third Daily team must persist the result before opening the final summary");
  await page.locator("#result-home").click();
  assert.match(await page.locator("#result-message").textContent(),/All three squads and their players are revealed/);
  assert.equal(await page.locator("#result-stats .daily-final-team").count(),3,"final Daily results must list all three team names");
@@ -230,9 +235,8 @@ try{
 
  // Practice is intentionally no longer exposed in the home menu.
 
- // Return to the home menu after the timeout result before starting the next round.
+ // Return to the home menu before starting the background-time scenario.
  await timerPage.locator("#result-home").click();
-
  // Background time is charged when the page becomes visible again.
  await timerPage.locator('[data-mode="easy"]').click();
  await timerPage.locator("#year").selectOption("2018");

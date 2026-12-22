@@ -1154,3 +1154,186 @@ h1 span{color:#ffe36b!important;-webkit-text-fill-color:#ffe36b!important;text-s
 #game .player-card.missed{background:#963b43!important}
 @media(max-width:650px){.hero{min-height:360px;padding:25px 0 170px!important}.hero:after{width:148px;height:174px}.daily-grid .mode-card{min-height:126px}}
 @media(prefers-reduced-motion:reduce){.lights:before{animation:none!important}}
+
+
+/* V5.3: World Cup Ball Knowledge identity, trophy backdrop and compact fixed-grid home menu. */
+.topbar{padding:5px 0 9px!important;border-bottom:2px solid #fff0a6!important}
+.brand{gap:10px!important;font-size:clamp(6px,.72vw,8px)!important;line-height:1.75!important}
+.brand-mark{width:38px!important;height:38px!important;font-size:11px!important;border:3px solid #fff0a6!important;outline:2px solid #064d2a!important}
+.top-tag{font-size:6px!important;padding:5px 8px!important}
+.shell{max-width:1240px!important;padding-top:10px!important;padding-bottom:10px!important}
+#home.active{padding:8px 0 6px!important;display:flex!important;flex-direction:column;min-height:0}
+#home .hero{padding:9px 0 12px!important;min-height:0!important}
+#home .hero .eyebrow{font-size:6px!important;margin-bottom:5px!important}
+#home .hero h1{font-size:clamp(14px,2.1vw,22px)!important;line-height:1.42!important;letter-spacing:0!important}
+#home .hero-copy{font-size:clamp(13px,1.35vw,16px)!important;margin:5px auto 0!important}
+#home .hero:after{display:none!important}
+.mode-groups{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)!important;gap:12px!important;max-width:100%!important;align-items:stretch}
+.mode-section{padding:11px!important;min-width:0}
+.mode-section-head{margin-bottom:8px!important;padding-bottom:7px!important;font-size:7px!important}
+.mode-section-head small{font-size:11px!important}
+.daily-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+.normal-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+.daily-grid .mode-card,.normal-grid .mode-card{min-height:126px!important;padding:11px!important}
+.mode-card,.mode-card:nth-child(n){border:4px solid #fff0a6!important;outline:2px solid #063d22!important;outline-offset:1px!important;box-shadow:4px 4px 0 #04391f, inset 0 0 0 2px rgba(255,255,255,.16)!important;border-radius:0!important}
+.daily-grid .mode-card:nth-child(1),.normal-grid .mode-card:nth-child(1){background:#00a94f!important;border-color:#c8ff85!important}
+.daily-grid .mode-card:nth-child(2){background:#075fe8!important;border-color:#8beaff!important}
+.daily-grid .mode-card:nth-child(3){background:#f06b00!important;border-color:#fff18a!important}
+.normal-grid .mode-card:nth-child(2){background:#7628d9!important;border-color:#e4b7ff!important}
+.mode-card strong{font-size:clamp(7px,.8vw,9px)!important;line-height:1.65!important;margin:8px 0 4px!important;color:#fff!important;text-shadow:2px 2px 0 #102b20,3px 3px 0 #102b20!important}
+.mode-card small{font-size:clamp(12px,1.2vw,15px)!important;line-height:1.1!important;color:#fff!important;text-shadow:1px 1px 0 #102b20!important}
+.mode-card b{font-size:6px!important;padding-top:8px!important;color:#fff18a!important;text-shadow:1px 1px 0 #102b20!important}
+.mode-kicker{font-size:5px!important;color:#fff!important;text-shadow:1px 1px 0 #102b20!important}
+.mode-card:hover,.mode-card:focus-visible{transform:translate(-2px,-2px)!important;filter:brightness(1.13) saturate(1.18)!important;box-shadow:6px 6px 0 #04391f,0 0 0 2px #fff!important}
+.utility-grid{margin:11px auto 0!important;gap:9px!important;max-width:100%!important}
+.utility-card,.utility-card.practice,.utility-card.tournament,.utility-card.stats-link,.utility-card.settings-link{padding:9px 12px!important;border:3px solid #fff0a6!important;outline:2px solid #063d22!important;outline-offset:1px!important;box-shadow:3px 3px 0 #04391f!important;border-radius:0!important;background:#064d2a!important}
+.utility-card strong{font-size:6px!important}
+.utility-card small{font-size:12px!important}
+.utility-card b{font-size:5px!important}
+.local-play-panel{margin:10px auto 0!important;padding:8px 12px!important;border:2px solid #fff0a6!important}
+.local-play-panel .eyebrow{margin-bottom:3px!important;font-size:5px!important}
+.leaderboard-copy{font-size:12px!important;margin:0!important}
+.local-play-stamp{font-size:5px!important}
+.home-footer{margin:8px auto 0!important;font-size:5px!important}
+.stadium:after{display:block!important;content:""!important;position:absolute!important;left:50%!important;top:48%!important;right:auto!important;bottom:auto!important;width:clamp(270px,34vw,470px)!important;height:clamp(320px,74vh,570px)!important;max-width:none!important;max-height:none!important;border-radius:0!important;transform:translate(-50%,-50%)!important;background:url("../images/world-cup-trophy-pixel.svg") center/contain no-repeat!important;opacity:.22!important;filter:drop-shadow(8px 10px 0 #034522)!important;animation:none!important;pointer-events:none!important}
+.stadium:before{display:none!important}
+@media(max-width:760px){
+ .mode-groups{grid-template-columns:1fr!important}
+ .daily-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .daily-grid .mode-card,.normal-grid .mode-card{min-height:112px!important}
+ #home .hero{padding:7px 0 9px!important}
+}
+@media(max-width:520px){
+ .shell{padding-inline:10px!important}
+ .brand{font-size:6px!important}
+ .brand-mark{width:32px!important;height:32px!important}
+ .mode-section{padding:8px!important}
+ .daily-grid{grid-template-columns:1fr!important}
+ .daily-grid .mode-card{min-height:92px!important}
+ .normal-grid .mode-card{min-height:92px!important}
+ .mode-card strong{font-size:8px!important}
+ .mode-card small{font-size:13px!important}
+ .utility-grid{margin-top:8px!important}
+ .local-play-panel{display:none!important}
+}
+@media(max-height:620px) and (min-width:600px){
+ .shell{height:100svh;min-height:0!important;overflow:hidden;padding-top:5px!important;padding-bottom:5px!important}
+ #home.active{height:calc(100svh - 48px);overflow:hidden;padding:3px 0!important}
+ #home .hero{padding:2px 0 5px!important}
+ #home .hero .eyebrow{display:none!important}
+ #home .hero h1{font-size:14px!important;line-height:1.25!important}
+ #home .hero-copy{display:none!important}
+ .mode-groups{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;gap:8px!important}
+ .mode-section{padding:6px!important}
+ .mode-section-head{margin-bottom:4px!important;padding-bottom:4px!important}
+ .mode-section-head small{font-size:9px!important}
+ .daily-grid,.normal-grid{gap:5px!important}
+ .daily-grid .mode-card,.normal-grid .mode-card{min-height:84px!important;padding:6px!important}
+ .mode-card strong{font-size:6px!important;margin:4px 0 2px!important}
+ .mode-card small{font-size:11px!important}
+ .mode-card b{font-size:5px!important;padding-top:3px!important}
+ .mode-kicker{font-size:4px!important}
+ .utility-grid{margin-top:7px!important;gap:7px!important}
+ .utility-card,.utility-card.practice,.utility-card.tournament,.utility-card.stats-link,.utility-card.settings-link{padding:5px 8px!important}
+ .utility-card small{display:none!important}
+ .local-play-panel,.home-footer{display:none!important}
+ .stadium:after{width:250px!important;height:300px!important;opacity:.18!important}
+}
+@media(prefers-reduced-motion:reduce){.mode-card,.utility-card{transition:none!important}}
+
+/* Narrow portrait layout: keep every game mode visible together without a tall card stack. */
+@media(max-width:520px){
+ .mode-groups{grid-template-columns:1fr!important;gap:7px!important}
+ .mode-section{padding:7px!important}
+ .mode-section-head{flex-direction:row!important;align-items:center!important;gap:5px!important;font-size:6px!important}
+ .mode-section-head small{font-size:9px!important;text-align:right!important}
+ .daily-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important}
+ .normal-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}
+ .daily-grid .mode-card,.normal-grid .mode-card{min-height:84px!important;padding:6px 5px!important}
+ .mode-card strong{font-size:6px!important;line-height:1.55!important;overflow-wrap:anywhere!important}
+ .mode-card small{font-size:10px!important;line-height:1.05!important}
+ .mode-card b{font-size:5px!important;padding-top:5px!important}
+ .mode-kicker{font-size:4px!important}
+ .utility-grid{margin-top:7px!important}
+ .local-play-panel,.home-footer{display:none!important}
+ #home .hero{padding:4px 0 7px!important}
+ #home .hero h1{font-size:13px!important}
+ #home .hero-copy{font-size:12px!important}
+ .stadium:after{width:230px!important;height:280px!important;opacity:.16!important}
+}
+
+
+/* V5.4: bold, high-contrast Retro Bowl finish and compact source disclosure. */
+body{font-weight:700!important;-webkit-font-smoothing:antialiased}
+.top-tag,.eyebrow,.mode-section-head,.mode-kicker,.home-footer,.site-footer,
+.utility-card strong,.utility-card b,.mode-card b,.mode-card strong{
+ font-weight:900!important;
+}
+#home .hero h1{font-weight:900!important;letter-spacing:-.045em!important}
+#home .hero-copy{font-weight:800!important;color:#fff!important;text-shadow:2px 2px 0 #064522,3px 3px 0 #064522!important}
+.mode-section{
+ background:#034d2a!important;border:3px solid #fff3bd!important;
+ box-shadow:5px 5px 0 #022f1a!important;
+}
+.mode-section-head{color:#fff3a1!important;text-shadow:2px 2px 0 #032f1b!important}
+.mode-section-head small{font-weight:800!important;color:#fff!important}
+.mode-card,.mode-card:nth-child(n){
+ border:4px solid #fff!important;outline:2px solid #032f1b!important;
+ box-shadow:5px 5px 0 #022f1a,inset 0 0 0 2px rgba(255,255,255,.2)!important;
+}
+.daily-grid .mode-card:nth-child(1),.normal-grid .mode-card:nth-child(1){background:#00b84f!important}
+.daily-grid .mode-card:nth-child(2){background:#0757f5!important}
+.daily-grid .mode-card:nth-child(3){background:#f47700!important}
+.normal-grid .mode-card:nth-child(2){background:#7929e8!important}
+.mode-card strong{
+ font-weight:900!important;color:#fff!important;
+ text-shadow:2px 2px 0 #082b1c,3px 3px 0 #082b1c!important;
+}
+.mode-card small{font-weight:800!important;color:#fff!important;text-shadow:1px 1px 0 #082b1c!important}
+.mode-card b{font-weight:900!important;color:#fff59a!important}
+.mode-kicker{font-weight:900!important;color:#fff!important}
+.utility-card,.utility-card.practice,.utility-card.tournament,.utility-card.stats-link,.utility-card.settings-link{
+ border:3px solid #fff!important;box-shadow:4px 4px 0 #022f1a!important;
+}
+.utility-card strong{font-weight:900!important;color:#fff!important}
+.utility-card small{font-weight:700!important;color:#fff!important}
+.utility-card b{font-weight:900!important;color:#fff59a!important}
+.site-footer{font-weight:800!important;color:#fff!important}
+.data-sources{margin:3px auto 0;max-width:min(760px,100%);font:600 10px/1.45 "Barlow Condensed",sans-serif;color:#fff}
+.data-sources summary{
+ display:inline-block;cursor:pointer;list-style:none;padding:2px 7px;
+ color:#fff3a1;font:800 8px/1.5 "Press Start 2P",monospace;
+ border:1px solid #fff3a1;background:#034d2a;
+}
+.data-sources summary::-webkit-details-marker{display:none}
+.data-attribution{display:block;margin:4px auto 0;max-width:760px;font:600 9px/1.4 "Barlow Condensed",sans-serif;color:#fff!important}
+.data-attribution a{color:#fff3a1!important;font-weight:800;text-decoration:underline}
+@media(max-width:760px){
+ #home .hero{padding:3px 0 6px!important}
+ #home .hero .eyebrow{font-size:5px!important;margin-bottom:3px!important}
+ #home .hero h1{font-size:clamp(12px,3.1vw,16px)!important;line-height:1.28!important}
+ #home .hero-copy{font-size:12px!important;margin:3px auto 0!important}
+ .mode-section{padding:6px!important}
+ .mode-section-head{margin-bottom:5px!important;padding-bottom:4px!important}
+ .daily-grid .mode-card,.normal-grid .mode-card{min-height:78px!important;padding:5px 4px!important}
+ .mode-card strong{font-size:clamp(5px,1.65vw,7px)!important;margin:4px 0 2px!important}
+ .mode-card small{font-size:clamp(9px,2.7vw,11px)!important}
+ .mode-card b{font-size:4px!important;padding-top:4px!important}
+ .mode-kicker{font-size:3.5px!important}
+ .utility-grid{margin-top:6px!important;gap:6px!important}
+ .utility-card,.utility-card.practice,.utility-card.tournament,.utility-card.stats-link,.utility-card.settings-link{padding:6px 8px!important}
+ .utility-card strong{font-size:5px!important}
+ .utility-card small{font-size:10px!important}
+ .utility-card b{font-size:4px!important}
+ .site-footer{padding-top:5px!important;font-size:5px!important}
+ .data-sources summary{font-size:6px!important}
+ .data-attribution{font-size:8px!important}
+}
+@media(max-width:390px){
+ .mode-section-head{font-size:5px!important}
+ .mode-section-head small{font-size:8px!important}
+ .daily-grid .mode-card,.normal-grid .mode-card{min-height:72px!important}
+ .mode-card strong{font-size:5px!important}
+ .mode-card small{font-size:9px!important}
+ .utility-card strong{font-size:4.5px!important}
+}
