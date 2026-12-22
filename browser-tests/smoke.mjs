@@ -146,18 +146,18 @@ try{
   if(round<2)await page.locator("#result-home").click();
  }
  const dailySavedBeforeSummary=await page.evaluate(()=>JSON.parse(localStorage.getItem("football-arcade-local-stats-v1")));
- assert.equal(dailySavedBeforeSummary.played,4,"finishing the third Daily team must persist the result before opening the final summary");
+ assert.equal(dailySavedBeforeSummary.played,3,"the two normal games and one completed three-team Daily challenge must be saved before opening the final summary");
  await page.locator("#result-home").click();
  assert.match(await page.locator("#result-message").textContent(),/All three squads and their players are revealed/);
  assert.equal(await page.locator("#result-stats .daily-final-team").count(),3,"final Daily results must list all three team names");
  await page.locator("#result-home").click();
  await page.locator('[data-open-screen="stats"]').click();
- assert.equal((await page.locator("#local-played").textContent()).trim(),"4");
+ assert.equal((await page.locator("#local-played").textContent()).trim(),"3");
  await page.locator("#stats [data-back]").click();
  await page.reload({waitUntil:"domcontentloaded"});
  await page.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
  await page.locator('[data-open-screen="stats"]').click();
- assert.equal((await page.locator("#local-played").textContent()).trim(),"4","local stats must survive a reload");
+ assert.equal((await page.locator("#local-played").textContent()).trim(),"3","local stats must survive a reload");
  await page.locator("#stats [data-back]").click();
  await dailyStart("common");
  assert.equal((await page.locator("#game-team").textContent()).trim(),dailyFirstTeam);
