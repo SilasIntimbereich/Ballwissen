@@ -63,6 +63,25 @@ function announcePlayer(player,rarity){
  const name=document.createElement("b");name.textContent=player.name;
  const tier=document.createElement("small");tier.textContent=rarity.toUpperCase();
  copy.append(heading,name);alert.append(icon,copy,tier);
+ const burstSettings={
+  "Common":{particles:6,radius:18,size:2,duration:360},
+  "Rare":{particles:12,radius:25,size:2.5,duration:430},
+  "Niche":{particles:24,radius:35,size:3,duration:520},
+  "Legendary":{particles:48,radius:49,size:3.5,duration:660},
+  "Ball Knowledge":{particles:80,radius:68,size:4,duration:820}
+ };
+ const burstConfig=burstSettings[rarity]||burstSettings.Common;
+ const burst=document.createElement("span");burst.className="rarity-burst";burst.dataset.rarity=rarity;
+ for(let index=0;index<burstConfig.particles;index++){
+  const particle=document.createElement("i");
+  particle.style.setProperty("--burst-angle",(index*137.508%360)+"deg");
+  particle.style.setProperty("--burst-distance",(burstConfig.radius*(.72+(index%5)*.07))+"px");
+  particle.style.setProperty("--burst-size",burstConfig.size+"px");
+  particle.style.setProperty("--burst-duration",burstConfig.duration+"ms");
+  particle.style.setProperty("--burst-delay",(index%4*12)+"ms");
+  burst.append(particle);
+ }
+ alert.append(burst);
  void alert.offsetWidth;alert.classList.add("is-active");
  document.body.classList.remove("ball-knowledge-hit");
  if(rarity==="Ball Knowledge"){

@@ -51,6 +51,15 @@ try{
   await page.locator("#give-up").click();
   await page.waitForFunction(()=>!document.querySelector("#result").classList.contains("hidden"));
  };
+ const assertRarityBurst=async()=>{
+  const alert=page.locator("#rarity-alert");
+  const classes=await alert.getAttribute("class");
+  const counts={"rarity-common":6,"rarity-rare":12,"rarity-niche":24,"rarity-legendary":48,"rarity-ball-knowledge":80};
+  const tier=Object.keys(counts).find(name=>classes.includes(name));
+  assert.ok(tier,"every accepted player must have a recognised rarity class");
+  assert.equal(await alert.locator(".rarity-burst").getAttribute("data-rarity"),tier==="rarity-ball-knowledge"?"Ball Knowledge":tier.slice(7).replace(/^./,letter=>letter.toUpperCase()));
+  assert.equal(await alert.locator(".rarity-burst i").count(),counts[tier],"particle count must scale sharply with player rarity");
+ };
  await openTeam("easy",2018,"France");
  assert.equal((await page.locator("#game-team").textContent()).trim(),"FRANCE");
  assert.match((await page.locator("#game-tournament").textContent()).trim(),/WORLD CUP 2018/);
@@ -61,9 +70,11 @@ try{
  assert.ok(await page.locator(".player-card.found .player-rarity").count()===1,"found players must show their rarity label");
  assert.ok(["COMMON","RARE","NICHE","LEGENDARY","BALL KNOWLEDGE"].includes((await page.locator(".player-card.found .player-rarity").textContent()).trim()));
  assert.equal(await page.locator("#rarity-alert").isVisible(),true,"the top reveal ticker must appear after a correct guess");
+ await assertRarityBurst();
  assert.match(await page.locator("#rarity-alert").textContent(),/Kylian Mbappé/);
  await page.locator("#guess").fill("Giroud");await page.locator("#guess").press("Enter");
  await page.waitForFunction(()=>document.querySelector("#score").textContent==="2");
+ await assertRarityBurst();
  // Regression: the input must remain usable for a full sequence of guesses.
  for(const [name,expected] of [
   ["Griezman","3"],["Llrois","4"],["Varane","5"],
@@ -72,6 +83,7 @@ try{
   await page.locator("#guess").fill(name);
   await page.locator("#guess").press("Enter");
   await page.waitForFunction(value=>document.querySelector("#score").textContent===value,expected);
+  await assertRarityBurst();
   assert.equal(await page.locator("#guess").isEnabled(),true,"input must remain enabled after each accepted guess");
   assert.equal(await page.locator("#guess").inputValue(),"","input should clear after a correct guess");
  }
@@ -297,6 +309,7 @@ try{
   await perfectPage.locator("#guess").fill(perfectNames[index]);
   await perfectPage.locator("#guess").press("Enter");
   await perfectPage.waitForFunction(value=>document.querySelector("#score").textContent===value,String(index+1));
+  if(index===0)assert.equal(await perfectPage.locator("#rarity-alert .rarity-burst").evaluate(el=>getComputedStyle(el).display),"none","reduced-motion must suppress the rarity explosion");
  }
  await perfectPage.waitForFunction(()=>!document.querySelector("#result").classList.contains("hidden"));
  assert.equal(await perfectPage.locator("#result").evaluate(el=>el.classList.contains("perfect-run-celebration")),true,"a normal Perfect Run must trigger the gold celebration");
