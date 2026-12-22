@@ -864,3 +864,106 @@ body.reduce-motion .player-card.rarity-reveal-common,body.reduce-motion .player-
 
 /* Override the legacy Legendary-only reveal so the new tier ladder wins. */
 .player-card.rarity-legendary.found.rarity-reveal-legendary{animation:reveal-legendary .68s cubic-bezier(.16,.84,.3,1) both;animation-delay:var(--reveal-delay,0ms)}
+
+
+/* Perfect Run: full-screen gold trophy burst, layered rays, rings and confetti. */
+.result.perfect-run-celebration{
+ position:relative;isolation:isolate;overflow:visible;background:transparent!important;
+ border:0!important;box-shadow:none!important;
+}
+.result.perfect-run-celebration>*:not(.perfect-celebration){position:relative;z-index:3}
+.result.perfect-run-celebration #result-score{
+ color:#fff1a6;font-size:clamp(38px,9vw,76px);
+ text-shadow:0 3px 0 #9c5b08,0 0 12px #ffd84c,0 0 32px #ffb000,0 0 70px #ffdf62;
+ animation:perfect-score-impact .85s cubic-bezier(.16,1.3,.3,1) both;
+}
+.result.perfect-run-celebration #result-message{
+ color:#fff7d1;font-weight:800;text-shadow:0 2px 0 #774100,0 0 16px #f7b600;
+}
+.perfect-celebration{
+ position:fixed;inset:0;z-index:2;overflow:hidden;pointer-events:none;
+ display:grid;place-items:center;
+ background:radial-gradient(ellipse at 50% 46%,#a75b0bd9 0%,#5a3109ee 35%,#15202ff5 100%);
+ animation:perfect-screen-flash 4.9s ease-out both;
+}
+.perfect-celebration::before,.perfect-celebration::after{
+ content:"";position:absolute;inset:-65%;pointer-events:none;
+ background:repeating-conic-gradient(from 0deg at 50% 50%,#fff4ad00 0deg 7deg,#ffe66b55 7deg 9deg,#fff4ad00 9deg 15deg);
+ animation:perfect-rays-spin 18s linear infinite;
+}
+.perfect-celebration::after{
+ background:repeating-conic-gradient(from 8deg at 50% 50%,#fff8d800 0deg 13deg,#ffb51e44 13deg 14deg,#fff8d800 14deg 24deg);
+ animation-duration:27s;animation-direction:reverse;transform:scale(.72);
+}
+.perfect-burst{
+ position:absolute;width:min(78vw,720px);aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle,#fffbdc 0 1.5%,#ffe783 2% 3%,#ffb900 4% 5%,#ffdf6b22 6% 23%,transparent 24%);
+ box-shadow:0 0 35px 12px #ffc92899,0 0 110px 40px #ffb00055;
+ animation:perfect-burst-pop 1.1s cubic-bezier(.12,.8,.2,1) both;
+}
+.perfect-halo{
+ position:absolute;width:min(58vw,520px);aspect-ratio:1;border:8px double #fff0a5;
+ border-radius:50%;box-shadow:0 0 0 12px #ffbd2b55,0 0 35px 14px #ffd44e;
+ animation:perfect-halo-expand 1.8s cubic-bezier(.15,.7,.2,1) both;
+}
+.perfect-halo::before,.perfect-halo::after{
+ content:"";position:absolute;inset:9%;border:3px dashed #fff3bd;border-radius:50%;
+ animation:perfect-rays-spin 9s linear infinite;
+}
+.perfect-halo::after{inset:19%;border:2px solid #ffc52d;animation-direction:reverse;animation-duration:6s}
+.perfect-celebration-title{
+ position:absolute;top:24%;left:0;right:0;text-align:center;padding:0 12px;
+ color:#fff2a1;font:clamp(23px,6.6vw,64px)/1.35 "Press Start 2P",monospace;
+ letter-spacing:clamp(-2px,.2vw,2px);text-shadow:0 5px 0 #7b4300,0 0 12px #fff3a3,0 0 32px #ffc400,0 0 65px #ffae00;
+ animation:perfect-title-slam .85s cubic-bezier(.14,1.4,.28,1) both;
+}
+.perfect-celebration-subtitle{
+ position:absolute;top:39%;left:0;right:0;text-align:center;padding:0 16px;
+ color:#fff9db;font:700 clamp(10px,2.1vw,17px)/1.5 "Barlow Condensed",sans-serif;
+ letter-spacing:.22em;text-shadow:0 2px 5px #7b4300;
+ animation:perfect-subtitle-rise .8s .28s ease-out both;
+}
+.perfect-confetti{position:absolute;inset:0;overflow:hidden}
+.perfect-confetti i{
+ position:absolute;left:50%;top:48%;width:clamp(5px,1vw,11px);height:clamp(10px,2vw,22px);
+ background:linear-gradient(135deg,#fff4ad,#ffc323 48%,#a85b05);
+ border:1px solid #fff0a0;box-shadow:0 0 8px #ffc928;
+ transform:rotate(var(--angle));opacity:0;
+ animation:perfect-confetti-launch 2.8s var(--delay) cubic-bezier(.12,.7,.2,1) both;
+}
+.perfect-confetti i:nth-child(3n){background:#fff0a1;border-radius:50%;width:8px;height:8px}
+.perfect-confetti i:nth-child(4n){background:#fff;border-color:#ffe28b}
+.perfect-confetti i:nth-child(5n){width:5px;height:18px}
+@keyframes perfect-screen-flash{
+ 0%{opacity:0;filter:brightness(3)}8%{opacity:1;filter:brightness(1.7)}22%{filter:brightness(1.15)}78%{opacity:1}100%{opacity:0}
+}
+@keyframes perfect-rays-spin{to{transform:rotate(360deg)}}
+@keyframes perfect-burst-pop{
+ 0%{transform:scale(.08);opacity:0;filter:brightness(3)}
+ 35%{opacity:1;filter:brightness(1.6)}
+ 100%{transform:scale(1.45);opacity:.28;filter:brightness(1)}
+}
+@keyframes perfect-halo-expand{
+ 0%{transform:scale(.05) rotate(-35deg);opacity:0}
+ 35%{opacity:1}100%{transform:scale(1.55) rotate(45deg);opacity:0}
+}
+@keyframes perfect-title-slam{
+ 0%{transform:translateY(-80px) scale(.25) rotate(-7deg);opacity:0;filter:blur(8px)}
+ 65%{transform:translateY(8px) scale(1.12) rotate(2deg);opacity:1;filter:blur(0)}
+ 82%{transform:scale(.96) rotate(-1deg)}100%{transform:scale(1);opacity:1}
+}
+@keyframes perfect-subtitle-rise{from{transform:translateY(24px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes perfect-score-impact{
+ 0%{transform:scale(.3);opacity:0}70%{transform:scale(1.18)}100%{transform:scale(1);opacity:1}
+}
+@keyframes perfect-confetti-launch{
+ 0%{opacity:0;transform:translate(-50%,-50%) rotate(0) scale(.2)}
+ 12%{opacity:1}
+ 75%{opacity:1}
+ 100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--angle)) translateY(calc(-1 * var(--distance))) rotate(var(--spin)) scale(.65)}
+}
+@media(prefers-reduced-motion:reduce){
+ .perfect-celebration{animation:none;opacity:1;background:radial-gradient(ellipse,#98600b,#182238 75%)}
+ .perfect-celebration::before,.perfect-celebration::after,.perfect-burst,.perfect-halo,.perfect-halo::before,.perfect-halo::after,.perfect-celebration-title,.perfect-celebration-subtitle,.perfect-confetti i,.result.perfect-run-celebration #result-score{animation:none!important}
+ .perfect-burst{opacity:.55}.perfect-halo{opacity:.7}.perfect-celebration-title,.perfect-celebration-subtitle{opacity:1}
+}

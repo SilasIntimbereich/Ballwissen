@@ -129,6 +129,10 @@ try{
    }
    await page.waitForFunction(()=>!document.querySelector("#result").classList.contains("hidden"));
    assert.match(await page.locator("#result-message").textContent(),/Perfect run! Every player found/,"a flawless Daily round must be identified as a Perfect Run");
+   assert.equal(await page.locator("#result").evaluate(el=>el.classList.contains("perfect-run-celebration")),true,"a Daily Perfect Run must trigger the full gold celebration");
+   assert.equal(await page.locator("#result .perfect-celebration-title").textContent(),"PERFECT RUN");
+   assert.equal(await page.locator("#result .perfect-confetti i").count(),64,"the Perfect Run celebration must render its full confetti burst");
+   assert.equal(await page.locator("#result .perfect-celebration").getAttribute("aria-hidden"),"true");
   }else await giveUp();
   assert.equal((await page.locator("#game-team").textContent()).trim(),teamName,"Daily Common must keep the team name visible after the run");
   assert.ok((await page.locator("#result-message").textContent()).toUpperCase().includes(teamName.toUpperCase()),"Daily Common result must identify the revealed team");
@@ -276,7 +280,31 @@ try{
  assert.equal(await dailyTimerPage.locator(".player-card .player-hint").filter({hasText:"NOT FOUND"}).count(),0,"Daily timeout must reveal available player details");
  assert.deepEqual(dailyTimerErrors,[]);
  await dailyTimerContext.close();
- console.log("Browser smoke suite passed: Chromium mobile/offline plus WebKit gameplay, all modes, daily Perfect/Give Up/timeout reveals, results, timer, stats and settings.");
+ const perfectContext=await browser.newContext({viewport:{width:390,height:844},reducedMotion:"reduce"});
+ const perfectPage=await perfectContext.newPage();
+ const perfectErrors=[];
+ perfectPage.on("pageerror",error=>perfectErrors.push(error.message));
+ await perfectPage.goto(origin,{waitUntil:"domcontentloaded"});
+ await perfectPage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
+ await perfectPage.locator('[data-mode="easy"]').click();
+ await perfectPage.locator("#year").selectOption("2018");
+ await perfectPage.locator("#team-grid .team-button").getByText("France",{exact:true}).click();
+ const perfectNames=await perfectPage.evaluate(async()=>{
+  const data=await fetch("./data/practice-rosters.json").then(response=>response.json());
+  return data.teams.find(item=>item.id==="france-2018").players.map(player=>player.name);
+ });
+ for(let index=0;index<perfectNames.length;index++){
+  await perfectPage.locator("#guess").fill(perfectNames[index]);
+  await perfectPage.locator("#guess").press("Enter");
+  await perfectPage.waitForFunction(value=>document.querySelector("#score").textContent===value,String(index+1));
+ }
+ await perfectPage.waitForFunction(()=>!document.querySelector("#result").classList.contains("hidden"));
+ assert.equal(await perfectPage.locator("#result").evaluate(el=>el.classList.contains("perfect-run-celebration")),true,"a normal Perfect Run must trigger the gold celebration");
+ assert.equal(await perfectPage.locator("#result .perfect-confetti i").count(),64);
+ assert.equal(await perfectPage.locator("#result .perfect-celebration").evaluate(el=>getComputedStyle(el).animationName),"none","reduced-motion preference must disable the celebration animation");
+ assert.deepEqual(perfectErrors,[],"normal Perfect Run celebration must not throw runtime errors");
+ await perfectContext.close();
+ console.log("Browser smoke suite passed: Chromium mobile/offline plus WebKit gameplay, all modes, Daily Perfect/Give Up/timeout reveals, normal Perfect Run gold celebration, reduced-motion handling, results, timer, stats and settings.");
 }finally{
  if(webkitBrowser)await webkitBrowser.close();
  await browser.close();
