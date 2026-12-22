@@ -106,7 +106,8 @@ async function startGame(selected){
  $("#feedback").textContent="Local practice round · unranked.";
  enableGuessControls();$("#guess").focus();startClock();
 }
-function syncClock(){if(!deadlineAt||ended)return;seconds=Math.max(0,Math.ceil((deadlineAt-Date.now())/1000));updateTimer();if(seconds<=0){clearInterval(tick);tick=null;deadlineAt=0;finish(false);}}\nfunction startClock(){clearInterval(tick);tick=null;if(practiceOnly){deadlineAt=0;const timer=$("#timer");timer.textContent="∞";timer.classList.remove("timer-warning","timer-critical");timer.setAttribute("aria-label","Practice mode, no time limit");return;}deadlineAt=Date.now()+seconds*1000;tick=setInterval(syncClock,1000);}
+function syncClock(){if(!deadlineAt||ended)return;seconds=Math.max(0,Math.ceil((deadlineAt-Date.now())/1000));updateTimer();if(seconds<=0){clearInterval(tick);tick=null;deadlineAt=0;finish(false);}}
+function startClock(){clearInterval(tick);tick=null;if(practiceOnly){deadlineAt=0;const timer=$("#timer");timer.textContent="∞";timer.classList.remove("timer-warning","timer-critical");timer.setAttribute("aria-label","Practice mode, no time limit");return;}deadlineAt=Date.now()+seconds*1000;tick=setInterval(syncClock,1000);}
 function dailyRandom(tier){
  const now=new Date();
  const key=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0"),tier].join("-");
@@ -288,7 +289,8 @@ $("#guess-form").addEventListener("submit",async event=>{
  }catch(error){$("#feedback").textContent=error.message||"Could not check this guess.";}
  finally{submitting=false;if(!ended){$("#guess-btn").disabled=false;$("#guess").focus();}}
 });
-$("#give-up").onclick=()=>finish(true).catch(error=>{$("#feedback").textContent=error.message||"Could not finish this round.";$("#give-up").disabled=false;});\ndocument.addEventListener("visibilitychange",()=>{if(!document.hidden)syncClock();});
+$("#give-up").onclick=()=>finish(true).catch(error=>{$("#feedback").textContent=error.message||"Could not finish this round.";$("#give-up").disabled=false;});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncClock();});
 $("#result-home").onclick=()=>{if(dailyState){if(dailyState.current<3){startDailyTeam(dailyState.current+1);return;}if(!dailyState.finalShown){finishDailyOverall();return;}}dailyState=null;clearInterval(tick);show("home");};
 document.querySelectorAll("[data-back]").forEach(button=>button.onclick=()=>{clearInterval(tick);tick=null;deadlineAt=0;dailyState=null;show("home");});
 $("#year").onchange=renderTeams;
