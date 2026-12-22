@@ -984,3 +984,108 @@ body.reduce-motion .player-card.rarity-reveal-common,body.reduce-motion .player-
 }
 @media(prefers-reduced-motion:reduce){.rarity-alert .rarity-burst{display:none!important}}
 body.reduce-motion .rarity-alert .rarity-burst{display:none!important}
+
+
+/* V5.1 visual refresh: clearer hierarchy and calmer arcade interface.
+   Presentation-only overrides. No gameplay selectors, state, or event handlers changed. */
+:root{
+  --ui-cream:#fff4d8;
+  --ui-muted:#c6d3c7;
+  --ui-panel:rgba(8,27,25,.88);
+  --ui-panel-soft:rgba(13,42,37,.82);
+  --ui-border:rgba(255,244,216,.22);
+  --ui-gold:#f5cf68;
+  --ui-mint:#8bd5a0;
+}
+.shell{max-width:1180px;padding-inline:clamp(16px,4vw,48px)}
+.topbar{padding:10px 0 18px;border-bottom:1px solid var(--ui-border)}
+.brand{gap:14px;font-size:9px;letter-spacing:0;color:var(--ui-cream)}
+.brand-mark{width:48px;height:48px;background:var(--ui-gold);outline:2px solid rgba(245,207,104,.45);border:2px solid #081b19;box-shadow:4px 4px 0 #020d0b}
+.top-tag{padding:8px 11px;border:1px solid var(--ui-border);background:rgba(5,20,19,.58);color:var(--ui-gold);font-size:7px}
+.hero{padding:clamp(28px,5vw,58px) 0 30px}
+.hero .eyebrow{letter-spacing:.08em;color:var(--ui-mint)}
+h1{font-size:clamp(20px,4vw,36px);line-height:1.55;text-shadow:3px 3px 0 #071b14,6px 6px 0 #020b09}
+h1 span{color:var(--ui-gold);-webkit-text-fill-color:var(--ui-gold);text-shadow:3px 3px 0 #74431e,6px 6px 0 #071b14}
+.hero-copy{max-width:560px;color:var(--ui-muted);font-size:clamp(17px,2vw,20px)}
+.mode-groups{display:grid;gap:20px;max-width:1000px;margin:0 auto}
+.mode-section{padding:18px;background:var(--ui-panel);border:1px solid var(--ui-border);box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.mode-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid var(--ui-border);color:var(--ui-gold);font:8px/1.8 "Press Start 2P",monospace}
+.mode-section-head small{color:var(--ui-muted);font:600 13px/1.3 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-align:right}
+.daily-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.normal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.daily-grid .mode-card,.normal-grid .mode-card{grid-column:auto!important;min-height:164px;padding:18px}
+.mode-card,.mode-card:nth-child(n){border:1px solid rgba(255,244,216,.32)!important;border-radius:4px!important;box-shadow:0 7px 0 rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.1)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.mode-card:nth-child(1),.mode-card:nth-child(2),.mode-card:nth-child(3),.mode-card:nth-child(4),.mode-card:nth-child(5){background-color:rgba(20,66,57,.96)!important}
+.daily-grid .mode-card:nth-child(1){border-top:3px solid #8bd5a0!important}
+.daily-grid .mode-card:nth-child(2){border-top:3px solid #a9a0e8!important}
+.daily-grid .mode-card:nth-child(3){border-top:3px solid var(--ui-gold)!important}
+.normal-grid .mode-card:nth-child(1){background-color:rgba(25,82,66,.96)!important;border-top:3px solid var(--ui-mint)!important}
+.normal-grid .mode-card:nth-child(2){background-color:rgba(65,55,77,.96)!important;border-top:3px solid #d6a0a0!important}
+.mode-card:before{display:none!important}
+.mode-card:after{height:2px!important;background:rgba(255,244,216,.22)!important}
+.mode-card strong{font-size:10px;line-height:1.7;margin:12px 0 6px;color:var(--ui-cream)}
+.mode-card small{font-size:16px;color:var(--ui-muted);font-weight:500}
+.mode-card b{font-size:7px;color:var(--ui-gold);letter-spacing:.04em}
+.mode-kicker{font-size:6px;color:var(--ui-mint);letter-spacing:.08em}
+.mode-card:hover,.mode-card:focus-visible{transform:translateY(-3px)!important;filter:brightness(1.12);box-shadow:0 10px 0 rgba(0,0,0,.25),0 0 0 2px rgba(245,207,104,.24)!important}
+.utility-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:1000px;margin:18px auto 0}
+.utility-card,.utility-card.practice,.utility-card.tournament,.utility-card.stats-link,.utility-card.settings-link{min-width:0;padding:14px;background:var(--ui-panel-soft)!important;border:1px solid var(--ui-border)!important;border-radius:3px!important;box-shadow:0 5px 0 rgba(0,0,0,.25)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.utility-card .utility-icon{color:var(--ui-gold)}
+.utility-card strong{font:7px/1.8 "Press Start 2P",monospace;color:var(--ui-cream)}
+.utility-card small{font-size:14px;color:var(--ui-muted)}
+.utility-card b{font:6px/1.8 "Press Start 2P",monospace;color:var(--ui-mint)}
+.utility-card:hover,.utility-card:focus-visible{transform:translateY(-2px);border-color:var(--ui-gold)!important;filter:brightness(1.12)}
+.local-play-panel{max-width:1000px;margin:18px auto 0;background:var(--ui-panel);border:1px solid var(--ui-border);border-radius:3px;box-shadow:none}
+.local-play-panel .eyebrow{color:var(--ui-mint)}
+.local-play-stamp{color:var(--ui-gold);font:6px/1.8 "Press Start 2P",monospace}
+.home-footer{max-width:1000px;width:100%;margin:18px auto 0;color:var(--ui-muted)}
+.back{background:var(--ui-panel)!important;border:1px solid var(--ui-border)!important;color:var(--ui-cream);box-shadow:3px 3px 0 rgba(0,0,0,.3)!important}
+.back:hover{color:var(--ui-gold);border-color:var(--ui-gold)!important}
+#select h2,#stats h2,#settings h2{color:var(--ui-cream)}
+.selector-row select,.team-button{background:var(--ui-panel);border:1px solid var(--ui-border);border-radius:3px}
+.team-button{box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.team-button:hover,.team-button:focus-visible{border-color:var(--ui-gold);color:var(--ui-gold)}
+#game .game-head{padding:12px 14px;background:var(--ui-panel);border:1px solid var(--ui-border)}
+#game .game-meta{gap:5px}
+#game .game-title{padding:18px 0 14px;border-bottom:1px solid var(--ui-border)}
+#game .game-title h2{color:var(--ui-cream)}
+#game .score strong{color:var(--ui-gold)}
+#game .timer{border-radius:3px!important;box-shadow:0 4px 0 rgba(0,0,0,.28)!important}
+#game .guess-form{padding:10px;background:var(--ui-panel);border:1px solid var(--ui-border);margin:14px 0 8px}
+#game .guess-form input{border-radius:2px;background:#f8f2df;color:#172c25}
+#game .guess-form button{min-height:48px;border-radius:2px!important}
+#game .rarity-legend{padding:10px;background:var(--ui-panel);border:1px solid var(--ui-border);margin:0 0 12px}
+#game .player-card{border-radius:2px!important;box-shadow:0 3px 0 rgba(0,0,0,.22)!important}
+#game .game-actions{padding:5px 2px 12px}
+#stats .stats-dashboard,#settings .settings-panel{background:var(--ui-panel);border:1px solid var(--ui-border);padding:16px}
+#stats .stat-tile{background:var(--ui-panel-soft);border:1px solid var(--ui-border);padding:14px}
+#stats .stat-tile strong{color:var(--ui-gold)}
+#settings .setting-row{border-bottom:1px solid var(--ui-border);padding:14px 0}
+.site-footer{color:var(--ui-muted);line-height:2}
+
+@media(max-width:760px){
+ .utility-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .daily-grid{grid-template-columns:1fr}
+ .daily-grid .mode-card{min-height:126px}
+ .mode-section{padding:13px}
+}
+@media(max-width:520px){
+ .shell{padding-inline:13px}
+ .topbar{align-items:flex-start}
+ .top-tag{max-width:130px;font-size:6px;line-height:1.8}
+ .hero{padding:24px 0 20px}
+ .mode-section-head{align-items:flex-start;flex-direction:column;gap:3px}
+ .mode-section-head small{text-align:left}
+ .normal-grid{grid-template-columns:1fr}
+ .normal-grid .mode-card{min-height:128px}
+ .utility-grid{grid-template-columns:1fr 1fr}
+ .utility-card{padding:11px}
+ #game .game-head{padding:9px;gap:8px}
+ #game .game-title{align-items:flex-start;gap:10px}
+ #game .game-title h2{font-size:13px}
+ #game .guess-form{padding:7px;gap:6px}
+ #game .guess-form button{padding-inline:9px;font-size:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .mode-card,.utility-card,.team-button{transition:none!important}
+}
