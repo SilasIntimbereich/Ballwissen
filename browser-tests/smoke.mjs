@@ -55,7 +55,7 @@ try{
   const alert=page.locator("#rarity-alert");
   const classes=await alert.getAttribute("class");
   const counts={"rarity-common":6,"rarity-rare":12,"rarity-niche":24,"rarity-legendary":48,"rarity-ball-knowledge":80};
-  const tier=Object.keys(counts).find(name=>classes.split(/\\s+/).includes(name));
+  const tier=Object.keys(counts).find(name=>classes.includes(name));
   assert.ok(tier,"every accepted player must have a recognised rarity class");
   assert.equal(await alert.locator(".rarity-burst").getAttribute("data-rarity"),tier==="rarity-ball-knowledge"?"Ball Knowledge":tier.slice(7).replace(/^./,letter=>letter.toUpperCase()));
   assert.equal(await alert.locator(".rarity-burst i").count(),counts[tier],"particle count must scale sharply with player rarity");
