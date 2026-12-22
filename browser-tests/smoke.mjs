@@ -114,9 +114,17 @@ try{
  assert.ok(dailyMeta.startsWith("WORLD CUP "),"Daily must display the World Cup year");
  assert.ok(dailyMeta.includes(" · DAILY COMMON · 1/3"),"Daily must display its tier and round");
  assert.notEqual((await page.locator(".player-hint").first().textContent()).trim(),"HIDDEN PLAYER");
- for(let round=0;round<3;round++){await giveUp();if(round<2)await page.locator("#result-home").click();}
+ for(let round=0;round<3;round++){
+  const teamName=(await page.locator("#game-team").textContent()).trim();
+  await giveUp();
+  assert.equal((await page.locator("#game-team").textContent()).trim(),teamName,"Daily Common must keep the team name visible after the run");
+  assert.ok((await page.locator("#result-message").textContent()).includes(teamName),"Daily Common result must identify the revealed team");
+  assert.equal(await page.locator(".player-card .player-name").filter({hasText:"???"}).count(),0,"all Daily Common players must be revealed after the run");
+  if(round<2)await page.locator("#result-home").click();
+ }
  await page.locator("#result-home").click();
- assert.match(await page.locator("#result-message").textContent(),/Three local squads played/);
+ assert.match(await page.locator("#result-message").textContent(),/All three squads and their players are revealed/);
+ assert.equal(await page.locator("#result-stats .daily-final-team").count(),3,"final Daily results must list all three team names");
  await page.locator("#result-home").click();
  await page.locator('[data-open-screen="stats"]').click();
  assert.equal((await page.locator("#local-played").textContent()).trim(),"4");
@@ -130,14 +138,31 @@ try{
  assert.equal((await page.locator("#game-team").textContent()).trim(),dailyFirstTeam);
  await page.locator("#game [data-back]").click();
  await dailyStart("niche");
- for(let round=0;round<3;round++){await giveUp();if(round<2)await page.locator("#result-home").click();}
+ for(let round=0;round<3;round++){
+  const teamName=(await page.locator("#game-team").textContent()).trim();
+  await giveUp();
+  assert.equal((await page.locator("#game-team").textContent()).trim(),teamName,"Daily Niche must keep the team name visible after the run");
+  assert.ok((await page.locator("#result-message").textContent()).includes(teamName),"Daily Niche result must identify the team");
+  if(round<2)await page.locator("#result-home").click();
+ }
  await page.locator("#result-home").click();
  await page.locator("#result-home").click();
  await dailyStart("legendary");
+ assert.equal((await page.locator("#game-team").textContent()).trim(),"MYSTERY SQUAD","Daily Legendary must hide the team name during the run");
  assert.equal((await page.locator(".player-hint").first().textContent()).trim(),"HIDDEN PLAYER");
- for(let round=0;round<3;round++){await giveUp();if(round<2)await page.locator("#result-home").click();}
+ for(let round=0;round<3;round++){
+  await giveUp();
+  const revealedTeam=(await page.locator("#game-team").textContent()).trim();
+  assert.notEqual(revealedTeam,"MYSTERY SQUAD","Daily Legendary must reveal the team name after the run");
+  assert.ok((await page.locator("#result-message").textContent()).includes(revealedTeam),"Daily Legendary result must identify the revealed team");
+  assert.equal(await page.locator(".player-card .player-name").filter({hasText:"???"}).count(),0,"all Daily Legendary players must be revealed after the run");
+  assert.equal(await page.locator(".player-card .player-hint").filter({hasText:"FOUND"}).count(),0,"Legendary post-run hints must reveal available player details");
+  assert.equal(await page.locator(".player-card .player-hint").filter({hasText:"NOT FOUND"}).count(),0,"Legendary post-run cards must not keep hidden status labels");
+  if(round<2)await page.locator("#result-home").click();
+ }
  await page.locator("#result-home").click();
  await page.locator("#result-home").click();
+ assert.equal(await page.locator("#result-stats .daily-final-team").count(),3,"Daily Legendary final results must list all three revealed teams");
  await openTeam("easy",2026,"England");
  assert.equal(await page.locator(".player-card").count(),26);
  assert.match(await page.locator(".player-hint").first().textContent(),/GK · Everton FC/);
