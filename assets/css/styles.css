@@ -960,7 +960,7 @@ body.reduce-motion .player-card.rarity-reveal-common,body.reduce-motion .player-
  0%{opacity:0;transform:translate(-50%,-50%) rotate(0) scale(.2)}
  12%{opacity:1}
  75%{opacity:1}
- 100%{opacity:0;transform:translate(calc(-50% + cos(var(--angle))*var(--distance)),calc(-50% + sin(var(--angle))*var(--distance))) rotate(var(--spin)) scale(.65)}
+ 100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--angle)) translateY(calc(-1 * var(--distance))) rotate(var(--spin)) scale(.65)}
 }
 @media(prefers-reduced-motion:reduce){
  .perfect-celebration{animation:none;opacity:1;background:radial-gradient(ellipse,#98600b,#182238 75%)}
