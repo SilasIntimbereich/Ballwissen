@@ -1240,3 +1240,24 @@ h1 span{color:#ffe36b!important;-webkit-text-fill-color:#ffe36b!important;text-s
  .stadium:after{width:250px!important;height:300px!important;opacity:.18!important}
 }
 @media(prefers-reduced-motion:reduce){.mode-card,.utility-card{transition:none!important}}
+
+/* Narrow portrait layout: keep every game mode visible together without a tall card stack. */
+@media(max-width:520px){
+ .mode-groups{grid-template-columns:1fr!important;gap:7px!important}
+ .mode-section{padding:7px!important}
+ .mode-section-head{flex-direction:row!important;align-items:center!important;gap:5px!important;font-size:6px!important}
+ .mode-section-head small{font-size:9px!important;text-align:right!important}
+ .daily-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important}
+ .normal-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}
+ .daily-grid .mode-card,.normal-grid .mode-card{min-height:84px!important;padding:6px 5px!important}
+ .mode-card strong{font-size:6px!important;line-height:1.55!important;overflow-wrap:anywhere!important}
+ .mode-card small{font-size:10px!important;line-height:1.05!important}
+ .mode-card b{font-size:5px!important;padding-top:5px!important}
+ .mode-kicker{font-size:4px!important}
+ .utility-grid{margin-top:7px!important}
+ .local-play-panel,.home-footer{display:none!important}
+ #home .hero{padding:4px 0 7px!important}
+ #home .hero h1{font-size:13px!important}
+ #home .hero-copy{font-size:12px!important}
+ .stadium:after{width:230px!important;height:280px!important;opacity:.16!important}
+}
