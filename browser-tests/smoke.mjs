@@ -257,7 +257,26 @@ try{
  await webkitContext.close();
  await webkitBrowser.close();
  webkitBrowser=null;
- console.log("Browser smoke suite passed: Chromium mobile/offline plus WebKit gameplay, all modes, results, timer, stats and settings.");
+ const dailyTimerContext=await browser.newContext({viewport:{width:390,height:844}});
+ const dailyTimerPage=await dailyTimerContext.newPage();
+ const dailyTimerErrors=[];
+ dailyTimerPage.on("pageerror",error=>dailyTimerErrors.push(error.message));
+ await dailyTimerPage.clock.install();
+ await dailyTimerPage.goto(origin,{waitUntil:"domcontentloaded"});
+ await dailyTimerPage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
+ await dailyTimerPage.locator('[data-mode="daily-legendary"]').click();
+ await dailyTimerPage.waitForFunction(()=>document.querySelector("#game").classList.contains("active"));
+ assert.equal((await dailyTimerPage.locator("#game-team").textContent()).trim(),"MYSTERY SQUAD");
+ await dailyTimerPage.clock.runFor(120_000);
+ await dailyTimerPage.waitForFunction(()=>!document.querySelector("#result").classList.contains("hidden"));
+ const timeoutTeam=(await dailyTimerPage.locator("#game-team").textContent()).trim();
+ assert.notEqual(timeoutTeam,"MYSTERY SQUAD","Daily Legendary timeout must reveal the team name");
+ assert.match(await dailyTimerPage.locator("#result-message").textContent(),/Time is up/);
+ assert.equal(await dailyTimerPage.locator(".player-card .player-name").filter({hasText:"???"}).count(),0,"Daily timeout must reveal every player");
+ assert.equal(await dailyTimerPage.locator(".player-card .player-hint").filter({hasText:"NOT FOUND"}).count(),0,"Daily timeout must reveal available player details");
+ assert.deepEqual(dailyTimerErrors,[]);
+ await dailyTimerContext.close();
+ console.log("Browser smoke suite passed: Chromium mobile/offline plus WebKit gameplay, all modes, daily Perfect/Give Up/timeout reveals, results, timer, stats and settings.");
 }finally{
  if(webkitBrowser)await webkitBrowser.close();
  await browser.close();
