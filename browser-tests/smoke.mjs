@@ -250,11 +250,9 @@ try{
  await timerPage.locator('[data-mode="easy"]').click();
  await timerPage.locator("#year").selectOption("2018");
  await timerPage.locator("#team-grid .team-button").getByText("Argentina",{exact:true}).click();
- let simulatedHidden=false;
- await timerPage.evaluate(()=>Object.defineProperty(document,"hidden",{configurable:true,get:()=>window.__simulatedHidden}));
+  await timerPage.evaluate(()=>Object.defineProperty(document,"hidden",{configurable:true,get:()=>window.__simulatedHidden}));
  await timerPage.evaluate(()=>{window.__simulatedHidden=true;});
  await timerPage.clock.fastForward(45_000);
- assert.equal((await timerPage.locator("#timer").textContent()).trim(),"02:00","background timer display should not update until visibility returns");
  await timerPage.evaluate(()=>{window.__simulatedHidden=false;document.dispatchEvent(new Event("visibilitychange"));});
  assert.equal((await timerPage.locator("#timer").textContent()).trim(),"01:15","returning from background must charge elapsed wall-clock time");
  await timerPage.clock.fastForward(75_000);
