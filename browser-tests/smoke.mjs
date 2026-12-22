@@ -319,6 +319,111 @@ try{
  assert.equal(await perfectPage.locator("#result .perfect-celebration").evaluate(el=>getComputedStyle(el).animationName),"none","reduced-motion preference must disable the celebration animation");
  assert.deepEqual(perfectErrors,[],"normal Perfect Run celebration must not throw runtime errors");
  await perfectContext.close();
+const openTeamOnPage=async(page,mode,year,name)=>{
+ await page.locator('[data-mode="'+mode+'"]').click();
+ await page.locator("#year").selectOption(String(year));
+ await page.locator("#team-grid .team-button").getByText(name,{exact:true}).click();
+ await page.waitForFunction(()=>document.querySelectorAll(".player-card").length>0);
+};
+
+ // Regression: abandoning a round must stop its timer and a fresh round must reset all state.
+ const lifecycleContext=await browser.newContext({viewport:{width:1440,height:900}});
+ const lifecyclePage=await lifecycleContext.newPage();
+ const lifecycleErrors=[];
+ lifecyclePage.on("pageerror",error=>lifecycleErrors.push(error.message));
+ await lifecyclePage.goto(origin,{waitUntil:"domcontentloaded"});
+ await lifecyclePage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
+ await openTeamOnPage(lifecyclePage,"easy",2018,"France");
+ await lifecyclePage.locator("#guess").fill("Mbappe");
+ await lifecyclePage.locator("#guess").press("Enter");
+ await lifecyclePage.waitForFunction(()=>document.querySelector("#score").textContent==="1");
+ await lifecyclePage.locator("#game [data-back]").click();
+ await lifecyclePage.locator('[data-mode="easy"]').click();
+ await lifecyclePage.locator("#year").selectOption("2018");
+ await lifecyclePage.locator("#team-grid .team-button").getByText("France",{exact:true}).click();
+ await lifecyclePage.waitForFunction(()=>document.querySelectorAll(".player-card").length===23);
+ assert.equal((await lifecyclePage.locator("#score").textContent()).trim(),"0","a restarted round must reset its score");
+ assert.equal((await lifecyclePage.locator("#timer").textContent()).trim(),"02:00","a restarted round must reset its timer");
+ assert.equal(await lifecyclePage.locator(".player-card.found").count(),0,"a restarted round must clear found players");
+ await lifecyclePage.locator("#give-up").click();
+ await lifecyclePage.waitForFunction(()=>!document.querySelector("#result").classList.contains("hidden"));
+ await lifecyclePage.locator("#result-home").click();
+ await lifecyclePage.locator('[data-open-screen="stats"]').click();
+ assert.equal((await lifecyclePage.locator("#local-played").textContent()).trim(),"1","an abandoned round must not be recorded; the completed retry must be recorded once");
+ assert.deepEqual(lifecycleErrors,[],"desktop lifecycle flow must not throw runtime errors");
+ await lifecycleContext.close();
+
+ // Regression: a rapid duplicate submit on the final answer must finish and record exactly once.
+ const rapidContext=await browser.newContext({viewport:{width:1280,height:800}});
+ const rapidPage=await rapidContext.newPage();
+ const rapidErrors=[];
+ rapidPage.on("pageerror",error=>rapidErrors.push(error.message));
+ await rapidPage.goto(origin,{waitUntil:"domcontentloaded"});
+ await rapidPage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
+ await rapidPage.locator('[data-mode="easy"]').click();
+ await rapidPage.locator("#year").selectOption("2018");
+ await rapidPage.locator("#team-grid .team-button").getByText("France",{exact:true}).click();
+ const rapidNames=await rapidPage.evaluate(async()=>{
+  const data=await fetch("./data/practice-rosters.json").then(response=>response.json());
+  return data.teams.find(item=>item.id==="france-2018").players.map(player=>player.name);
+ });
+ for(let index=0;index<rapidNames.length-1;index++){
+  await rapidPage.locator("#guess").fill(rapidNames[index]);
+  await rapidPage.locator("#guess-form").evaluate(form=>form.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true})));
+  await rapidPage.waitForFunction(value=>document.querySelector("#score").textContent===value,String(index+1));
+ }
+ await rapidPage.locator("#guess").fill(rapidNames.at(-1));
+ await rapidPage.locator("#guess-form").evaluate(form=>{
+  form.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}));
+  form.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}));
+ });
+ await rapidPage.waitForFunction(()=>!document.querySelector("#result").classList.contains("hidden"));
+ assert.equal((await rapidPage.locator("#result-score").textContent()).trim(),"23 / 23","rapid duplicate submission must not alter the final score");
+ await rapidPage.locator("#result-home").click();
+ await rapidPage.locator('[data-open-screen="stats"]').click();
+ assert.equal((await rapidPage.locator("#local-played").textContent()).trim(),"1","a rapid final submission must record only one game");
+ assert.equal((await rapidPage.locator("#local-found").textContent()).trim(),"23","a rapid final submission must record each player only once");
+ assert.deepEqual(rapidErrors,[],"rapid submission must not throw runtime errors");
+ await rapidContext.close();
+
+ // Regression: Daily Common and Niche must both handle timeout across all three rounds.
+ for(const tier of ["common","niche"]){
+  const dailyTimeoutContext=await browser.newContext({viewport:{width:1280,height:800}});
+  const dailyTimeoutPage=await dailyTimeoutContext.newPage();
+  const dailyTimeoutErrors=[];
+  dailyTimeoutPage.on("pageerror",error=>dailyTimeoutErrors.push(error.message));
+  await dailyTimeoutPage.clock.install();
+  await dailyTimeoutPage.goto(origin,{waitUntil:"domcontentloaded"});
+  await dailyTimeoutPage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
+  await dailyTimeoutPage.locator('[data-mode="daily-'+tier+'"]').click();
+  await dailyTimeoutPage.waitForFunction(()=>document.querySelector("#game").classList.contains("active"));
+  for(let round=0;round<3;round++){
+   await dailyTimeoutPage.clock.runFor(120_000);
+   await dailyTimeoutPage.waitForFunction(()=>!document.querySelector("#result").classList.contains("hidden"));
+   assert.match(await dailyTimeoutPage.locator("#result-message").textContent(),/Time is up/,"Daily "+tier+" round "+(round+1)+" must end on timeout");
+   assert.equal(await dailyTimeoutPage.locator(".player-card .player-name").filter({hasText:"???"}).count(),0,"Daily "+tier+" timeout must reveal every player");
+   assert.notEqual((await dailyTimeoutPage.locator("#game-team").textContent()).trim(),"MYSTERY SQUAD","Daily "+tier+" must reveal its team after timeout");
+   if(round<2)await dailyTimeoutPage.locator("#result-home").click();
+  }
+  await dailyTimeoutPage.locator("#result-home").click();
+  assert.equal(await dailyTimeoutPage.locator("#result-stats .daily-final-team").count(),3,"Daily "+tier+" final summary must contain all three timed-out teams");
+  assert.deepEqual(dailyTimeoutErrors,[],"Daily "+tier+" timeout flow must not throw runtime errors");
+  await dailyTimeoutContext.close();
+ }
+
+ // Desktop layout sanity: the main game must not create horizontal page overflow.
+ const desktopContext=await browser.newContext({viewport:{width:1440,height:900}});
+ const desktopPage=await desktopContext.newPage();
+ await desktopPage.goto(origin,{waitUntil:"domcontentloaded"});
+ await desktopPage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
+ const homeOverflow=await desktopPage.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth);
+ assert.equal(homeOverflow,false,"desktop home must not overflow horizontally");
+ await desktopPage.locator('[data-mode="hard"]').click();
+ await desktopPage.locator("#year").selectOption("2018");
+ await desktopPage.locator("#team-grid .team-button").getByText("Argentina",{exact:true}).click();
+ const gameOverflow=await desktopPage.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth);
+ assert.equal(gameOverflow,false,"desktop gameplay must not overflow horizontally");
+ await desktopContext.close();
  console.log("Browser smoke suite passed: Chromium mobile/offline plus WebKit gameplay, all modes, Daily Perfect/Give Up/timeout reveals, normal Perfect Run gold celebration, reduced-motion handling, results, timer, stats and settings.");
 }finally{
  if(webkitBrowser)await webkitBrowser.close();
