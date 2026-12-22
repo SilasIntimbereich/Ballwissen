@@ -151,6 +151,8 @@ try{
   assert.equal(await page.locator(".player-card .player-name").filter({hasText:"???"}).count(),0,"all Daily Common players must be revealed after the run");
   if(round<2)await page.locator("#result-home").click();
  }
+ const dailySavedBeforeSummary=await page.evaluate(()=>JSON.parse(localStorage.getItem("football-arcade-local-stats-v1")));
+ assert.equal(dailySavedBeforeSummary.played,4,"finishing the third Daily team must persist the result before opening the final summary");
  await page.locator("#result-home").click();
  assert.match(await page.locator("#result-message").textContent(),/All three squads and their players are revealed/);
  assert.equal(await page.locator("#result-stats .daily-final-team").count(),3,"final Daily results must list all three team names");
