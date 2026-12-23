@@ -3,6 +3,24 @@ import {tournaments,matches,dailyExclusions} from "./data.js";
 const $=selector=>document.querySelector(selector);
 let mode="easy",team=null,found=new Set(),roundState=null,submitting=false,seconds=120,tick=null,deadlineAt=0,ended=false,dailyState=null,practiceOnly=false;
 function show(id){["home","select","game","online","stats","settings"].forEach(screen=>$("#"+screen)?.classList.toggle("active",screen===id));window.scrollTo(0,0);}
+const FLAG_CODES={"algeria":"dz","argentina":"ar","australia":"au","austria":"at","belgium":"be","bosnia-and-herzegovina":"ba","brazil":"br","cameroon":"cm","canada":"ca","chile":"cl","china":"cn","colombia":"co","costa-rica":"cr","croatia":"hr","czech-republic":"cz","denmark":"dk","ecuador":"ec","egypt":"eg","england":"gb-eng","france":"fr","germany":"de","ghana":"gh","greece":"gr","honduras":"hn","iceland":"is","iran":"ir","iraq":"iq","italy":"it","ivory-coast":"ci","japan":"jp","mexico":"mx","morocco":"ma","panama":"pa","haiti":"ht","curacao":"cw","cape-verde":"cv","jordan":"jo","dr-congo":"cd","uzbekistan":"uz","netherlands":"nl","new-zealand":"nz","nigeria":"ng","north-korea":"kp","norway":"no","paraguay":"py","peru":"pe","poland":"pl","portugal":"pt","qatar":"qa","romania":"ro","russia":"ru","saudi-arabia":"sa","scotland":"gb-sct","senegal":"sn","serbia":"rs","slovakia":"sk","slovenia":"si","south-africa":"za","south-korea":"kr","spain":"es","sweden":"se","switzerland":"ch","tunisia":"tn","turkey":"tr","ukraine":"ua","united-states":"us","uruguay":"uy","wales":"gb-wls"};
+function flagEmoji(teamId,name){
+ const slug=String(teamId||"").replace(/-\d{4}$/,"")||String(name||"").toLowerCase().replace(/[^a-z]+/g,"-").replace(/^-|-$/g,"");
+ const code=FLAG_CODES[slug];
+ if(!code)return "";
+ if(code==="gb-eng")return String.fromCodePoint(0x1F3F4,0xE0067,0xE0062,0xE0065,0xE006E,0xE0067,0xE007F);
+ if(code==="gb-sct")return String.fromCodePoint(0x1F3F4,0xE0067,0xE0062,0xE0073,0xE0063,0xE0074,0xE007F);
+ if(code==="gb-wls")return String.fromCodePoint(0x1F3F4,0xE0067,0xE0062,0xE0077,0xE006C,0xE0073,0xE007F);
+ return String.fromCodePoint(...[...code.toUpperCase()].map(char=>0x1F1E6+char.charCodeAt(0)-65));
+}
+function setTeamLabel(element,teamId,name){
+ if(!element)return;
+ element.replaceChildren();
+ const flag=flagEmoji(teamId,name);
+ const label=document.createElement("span");label.textContent=String(name||"");
+ if(flag){const badge=document.createElement("span");badge.className="pixel-flag";badge.setAttribute("aria-hidden","true");badge.textContent=flag;element.append(badge);}
+ element.append(label);
+}
 function renderTeams(){
  const year=Number($("#year").value),allTeams=tournaments[year]||[],teams=allTeams.filter(item=>item.players.length);
  $("#team-grid").innerHTML="";
@@ -11,7 +29,7 @@ function renderTeams(){
    :"No local squads are available for this tournament yet.";
  teams.forEach(selected=>{
   const button=document.createElement("button");button.className="team-button";
-  const name=document.createElement("span");name.textContent=selected.name;
+  const name=document.createElement("span");name.className="team-button-name";setTeamLabel(name,selected.id,selected.name);
   const meta=document.createElement("small");
   meta.textContent=selected.total+" players · "+selected.teamDifficulty+" · "+(selected.verified?"source checked":"practice data")+" · unranked";
   button.append(name,meta);
@@ -95,7 +113,7 @@ function renderDailyRoster(dailyTeam){dailyTeam.hints.forEach((hint,index)=>addP
 async function startGame(selected){
  dailyState=null;mode=mode==="hard"?"hard":"easy";team=selected;
  resetGameView();
- $("#game-team").textContent=team.name.toUpperCase();$("#game-tournament").textContent="WORLD CUP "+team.year;
+ setTeamLabel($("#game-team"),team.id,team.name);$("#game-tournament").textContent="WORLD CUP "+team.year;
  $("#game-mode").textContent=practiceOnly?"PRACTICE · NO TIMER":mode==="easy"?"NORMAL EASY":"NORMAL HARD";
  $("#game-heading").textContent="NAME THE SQUAD";show("game");clearInterval(tick);updateTimer();
  if(!Array.isArray(team.players)||!team.players.length){
@@ -147,7 +165,7 @@ function startDailyTeam(sequence){
  dailyState.current=sequence;
  team={id:dailyTeam.teamId,name:dailyTeam.teamName,year:dailyTeam.year,total:dailyTeam.total,players:dailyTeam.players,hints:dailyTeam.hints};
  resetGameView();roundState=createRound(team.players);found=roundState.found;
- $("#game-team").textContent=dailyState.mode==="daily-legendary"?"MYSTERY SQUAD":dailyTeam.teamName.toUpperCase();
+ setTeamLabel($("#game-team"),dailyState.mode==="daily-legendary"?null:dailyTeam.teamId,dailyState.mode==="daily-legendary"?"MYSTERY SQUAD":dailyTeam.teamName);
  const dailyLabel=dailyState.mode.replace("daily-","").toUpperCase();
  $("#game-tournament").textContent="WORLD CUP "+dailyTeam.year+" · DAILY "+dailyLabel+" · "+sequence+"/3";
  $("#game-mode").textContent="DAILY · "+dailyState.mode.replace("daily-","").toUpperCase();
@@ -185,7 +203,7 @@ async function finishDailyTeam(giveUp){
  dailyState.score+=revealed.score;dailyState.total+=revealed.total;
  dailyState.results.push({sequence:dailyState.current,teamName:team.name,year:team.year,score:revealed.score,total:revealed.total});
  if(dailyState.current>=dailyState.teams.length)recordDailyResultOnce();
- $("#game-team").textContent=team.name.toUpperCase();
+ setTeamLabel($("#game-team"),team.id,team.name);
  $("#feedback").textContent="Daily team score: "+revealed.score+" / "+revealed.total+" · unranked";
  $("#result-score").textContent=revealed.score+" / "+revealed.total;
  if(perfect)showPerfectRunCelebration();

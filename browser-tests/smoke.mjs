@@ -63,7 +63,8 @@ try{
   assert.equal(await alert.locator(".rarity-burst i").count(),counts[tier],"particle count must scale sharply with player rarity");
  };
  await openTeam("easy",2018,"France");
- assert.equal((await page.locator("#game-team").textContent()).trim(),"FRANCE");
+ assert.equal((await page.locator("#game-team > span:last-child").textContent()).trim(),"France");
+ assert.equal((await page.locator("#game-team > .pixel-flag").count()),1,"team headers must show the country flag separately from the accessible name");
  assert.match((await page.locator("#game-tournament").textContent()).trim(),/WORLD CUP 2018/);
  assert.equal(await page.locator(".player-card").count(),23);
  assert.equal(await page.locator("#guess").isEnabled(),true);
@@ -119,14 +120,14 @@ assert.equal(await page.locator('[data-mode="tournament"]').count(),0,"Challenge
   assert.ok(await page.locator(".player-card").count()>0,"Daily must load a squad");
  };
  await dailyStart("common");
- const dailyFirstTeam=(await page.locator("#game-team").textContent()).trim();
+ const dailyFirstTeam=(await page.locator("#game-team > span:last-child").textContent()).trim();
  assert.ok(dailyFirstTeam.length>0,"Daily Common must keep the selected team name visible");
  const dailyMeta=(await page.locator("#game-tournament").textContent()).trim();
  assert.ok(dailyMeta.startsWith("WORLD CUP "),"Daily must display the World Cup year");
  assert.ok(dailyMeta.includes(" · DAILY COMMON · 1/3"),"Daily must display its tier and round");
  assert.notEqual((await page.locator(".player-hint").first().textContent()).trim(),"HIDDEN PLAYER");
  for(let round=0;round<3;round++){
-  const teamName=(await page.locator("#game-team").textContent()).trim();
+  const teamName=(await page.locator("#game-team > span:last-child").textContent()).trim();
   if(round===0){
    const teamId=(await page.locator(".player-card").first().getAttribute("data-player-id")).split(":")[0];
    const playerNames=await page.evaluate(async id=>{
@@ -145,7 +146,7 @@ assert.equal(await page.locator('[data-mode="tournament"]').count(),0,"Challenge
    assert.equal(await page.locator("#result .perfect-confetti i").count(),64,"the Perfect Run celebration must render its full confetti burst");
    assert.equal(await page.locator("#result .perfect-celebration").getAttribute("aria-hidden"),"true");
   }else await giveUp();
-  assert.equal((await page.locator("#game-team").textContent()).trim(),teamName,"Daily Common must keep the team name visible after the run");
+  assert.equal((await page.locator("#game-team > span:last-child").textContent()).trim(),teamName,"Daily Common must keep the team name visible after the run");
   assert.ok((await page.locator("#result-message").textContent()).toUpperCase().includes(teamName.toUpperCase()),"Daily Common result must identify the revealed team");
   assert.equal(await page.locator(".player-card .player-name").filter({hasText:"???"}).count(),0,"all Daily Common players must be revealed after the run");
   if(round<2)await page.locator("#result-home").click();
@@ -165,24 +166,24 @@ assert.equal(await page.locator('[data-mode="tournament"]').count(),0,"Challenge
  assert.equal((await page.locator("#local-played").textContent()).trim(),"3","local stats must survive a reload");
  await page.locator("#stats [data-back]").click();
  await dailyStart("common");
- assert.equal((await page.locator("#game-team").textContent()).trim(),dailyFirstTeam);
+ assert.equal((await page.locator("#game-team > span:last-child").textContent()).trim(),dailyFirstTeam);
  await page.locator("#game [data-back]").click();
  await dailyStart("niche");
  for(let round=0;round<3;round++){
-  const teamName=(await page.locator("#game-team").textContent()).trim();
+  const teamName=(await page.locator("#game-team > span:last-child").textContent()).trim();
   await giveUp();
-  assert.equal((await page.locator("#game-team").textContent()).trim(),teamName,"Daily Niche must keep the team name visible after the run");
+  assert.equal((await page.locator("#game-team > span:last-child").textContent()).trim(),teamName,"Daily Niche must keep the team name visible after the run");
   assert.ok((await page.locator("#result-message").textContent()).toUpperCase().includes(teamName.toUpperCase()),"Daily Niche result must identify the team");
   if(round<2)await page.locator("#result-home").click();
  }
  await page.locator("#result-home").click();
  await page.locator("#result-home").click();
  await dailyStart("legendary");
- assert.equal((await page.locator("#game-team").textContent()).trim(),"MYSTERY SQUAD","Daily Legendary must hide the team name during the run");
+ assert.equal((await page.locator("#game-team > span:last-child").textContent()).trim(),"MYSTERY SQUAD","Daily Legendary must hide the team name during the run");
  assert.equal((await page.locator(".player-hint").first().textContent()).trim(),"HIDDEN PLAYER");
  for(let round=0;round<3;round++){
   await giveUp();
-  const revealedTeam=(await page.locator("#game-team").textContent()).trim();
+  const revealedTeam=(await page.locator("#game-team > span:last-child").textContent()).trim();
   assert.notEqual(revealedTeam,"MYSTERY SQUAD","Daily Legendary must reveal the team name after the run");
   assert.ok((await page.locator("#result-message").textContent()).toUpperCase().includes(revealedTeam.toUpperCase()),"Daily Legendary result must identify the revealed team");
   assert.equal(await page.locator(".player-card .player-name").filter({hasText:"???"}).count(),0,"all Daily Legendary players must be revealed after the run");
@@ -300,10 +301,10 @@ assert.equal(await page.locator('[data-mode="tournament"]').count(),0,"Challenge
  await dailyTimerPage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
  await dailyTimerPage.locator('[data-mode="daily-legendary"]').click();
  await dailyTimerPage.waitForFunction(()=>document.querySelector("#game").classList.contains("active"));
- assert.equal((await dailyTimerPage.locator("#game-team").textContent()).trim(),"MYSTERY SQUAD");
+ assert.equal((await dailyTimerPage.locator("#game-team > span:last-child").textContent()).trim(),"MYSTERY SQUAD");
  await dailyTimerPage.clock.runFor(120_000);
  await dailyTimerPage.waitForFunction(()=>!document.querySelector("#result").classList.contains("hidden"));
- const timeoutTeam=(await dailyTimerPage.locator("#game-team").textContent()).trim();
+ const timeoutTeam=(await dailyTimerPage.locator("#game-team > span:last-child").textContent()).trim();
  assert.notEqual(timeoutTeam,"MYSTERY SQUAD","Daily Legendary timeout must reveal the team name");
  assert.match(await dailyTimerPage.locator("#result-message").textContent(),/Time is up/);
  assert.equal(await dailyTimerPage.locator(".player-card .player-name").filter({hasText:"???"}).count(),0,"Daily timeout must reveal every player");
@@ -418,7 +419,7 @@ const openTeamOnPage=async(page,mode,year,name)=>{
    await dailyTimeoutPage.waitForFunction(()=>!document.querySelector("#result").classList.contains("hidden"));
    assert.match(await dailyTimeoutPage.locator("#result-message").textContent(),/Time is up/,"Daily "+tier+" round "+(round+1)+" must end on timeout");
    assert.equal(await dailyTimeoutPage.locator(".player-card .player-name").filter({hasText:"???"}).count(),0,"Daily "+tier+" timeout must reveal every player");
-   assert.notEqual((await dailyTimeoutPage.locator("#game-team").textContent()).trim(),"MYSTERY SQUAD","Daily "+tier+" must reveal its team after timeout");
+   assert.notEqual((await dailyTimeoutPage.locator("#game-team > span:last-child").textContent()).trim(),"MYSTERY SQUAD","Daily "+tier+" must reveal its team after timeout");
    if(round<2)await dailyTimeoutPage.locator("#result-home").click();
   }
   await dailyTimeoutPage.locator("#result-home").click();
