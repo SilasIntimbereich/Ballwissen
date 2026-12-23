@@ -1,368 +1,238 @@
-/* Dark, minimal Retro Bowl-inspired home menu. Scoped to the home screen. */
+/* FOOTBALL ARCADE home menu
+   One source of truth for the home screen. Gameplay screens keep styles.css. */
 :root{
-  --menu-bg:#0b3023;
-  --menu-bg-deep:#08271d;
-  --menu-card:#123e2d;
-  --menu-card-hover:#194b36;
-  --menu-cream:#e9e5c9;
-  --menu-muted:#c4cfb9;
-  --menu-gold:#d6bd70;
-  --menu-line:#66816c;
+  --arcade-green:#087b3e;
+  --arcade-deep:#064a2b;
+  --arcade-gold:#f4d978;
+  --arcade-ink:#082b1c;
 }
-body:has(#home.active){background:var(--menu-bg)!important;color:var(--menu-cream)}
-body:has(#home.active) .stadium{background:var(--menu-bg)!important;background-image:linear-gradient(180deg,#0d3527 0%,#0a2e22 100%)!important}
-body:has(#home.active) .stadium:before,
-body:has(#home.active) .stadium:after{animation:none!important}
-body:has(#home.active) .stadium:before,
-body:has(#home.active) .lights:before,
-body:has(#home.active) .stands,
-body:has(#home.active) .crowd,
-body:has(#home.active) .pitch,
-body:has(#home.active) .scanlines{display:none!important}
-body:has(#home.active) .lights{opacity:0!important;background:none!important}
+body:has(#home.active){
+  background:#087b3e;
+  color:#fff8df;
+  overflow-x:hidden;
+}
+body:has(#home.active) .stadium{
+  position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(4,73,39,.2),rgba(4,73,39,.08) 45%,rgba(2,45,28,.32)),
+    repeating-linear-gradient(90deg,#087b3e 0 12.5%,#0b8543 12.5% 25%);
+}
+body:has(#home.active) .stadium:before{
+  content:"";position:absolute;inset:0 0 auto;height:34vh;opacity:.95;
+  background:
+    radial-gradient(ellipse at 5% 8%,#fff5cf 0 3px,transparent 7px),
+    radial-gradient(ellipse at 95% 8%,#fff5cf 0 3px,transparent 7px),
+    linear-gradient(110deg,transparent 5%,#fff2 18%,transparent 29%),
+    linear-gradient(250deg,transparent 5%,#fff2 18%,transparent 29%);
+}
 body:has(#home.active) .stadium:after{
- display:block!important;content:""!important;position:fixed!important;
- left:50%!important;top:51%!important;right:auto!important;bottom:auto!important;
- width:clamp(220px,34vw,420px)!important;height:clamp(270px,54vh,470px)!important;
- transform:translate(-50%,-50%)!important;border:0!important;border-radius:0!important;
- background:url("../images/world-cup-trophy-pixel.svg") center/contain no-repeat!important;
- opacity:.24!important;filter:drop-shadow(0 8px 0 #041b13)!important;
- pointer-events:none!important;animation:none!important;
+  content:"";position:absolute;left:50%;top:48%;width:clamp(230px,32vw,390px);
+  height:clamp(290px,55vh,490px);transform:translate(-50%,-50%);
+  background:url("../images/world-cup-trophy-pixel.svg") center/contain no-repeat;
+  opacity:.27;filter:drop-shadow(7px 9px 0 #03391f);
 }
-body:has(#home.active) .shell{max-width:1180px!important;padding:14px clamp(14px,3vw,34px) 14px!important}
-body:has(#home.active) .topbar{border-bottom:1px solid #718a72!important;padding:4px 0 10px!important}
-body:has(#home.active) .brand{color:var(--menu-cream)!important;text-shadow:none!important}
-body:has(#home.active) .brand-mark{background:#c9b36b!important;color:#102c20!important;border:2px solid #e8dfb9!important;outline:0!important;box-shadow:2px 2px 0 #041b13!important;border-radius:7px 2px 7px 2px!important}
-body:has(#home.active) .top-tag{background:transparent!important;border:0!important;color:var(--menu-gold)!important;text-shadow:none!important}
-body:has(#home.active) #home.active{display:flex!important;flex-direction:column;justify-content:space-between;gap:12px;min-height:calc(100svh - 28px);padding:10px 0 4px!important}
-body:has(#home.active) #home .hero{padding:9px 0 12px!important;min-height:0!important;text-align:center}
-body:has(#home.active) #home .hero:before,
-body:has(#home.active) #home .hero:after{display:none!important}
-body:has(#home.active) #home .hero>*{position:relative;z-index:1}
-body:has(#home.active) #home .hero .eyebrow{font-size:8px!important;color:var(--menu-gold)!important;text-shadow:none!important;letter-spacing:.04em;margin-bottom:8px!important}
-body:has(#home.active) #home .hero h1{font-size:clamp(14px,2.2vw,22px)!important;line-height:1.45!important;color:var(--menu-cream)!important;text-shadow:2px 2px 0 #061e16!important;letter-spacing:-.03em!important}
-body:has(#home.active) #home .hero h1 span{color:#d8c47e!important;-webkit-text-fill-color:#d8c47e!important;text-shadow:2px 2px 0 #5c4924!important}
-body:has(#home.active) #home .hero-copy{font-size:clamp(13px,1.3vw,16px)!important;color:var(--menu-muted)!important;text-shadow:none!important;font-weight:600!important;margin:6px auto 0!important}
-body:has(#home.active) .mode-groups{display:flex!important;flex-direction:column;gap:16px!important;width:100%!important;max-width:none!important;position:relative;z-index:1}
-body:has(#home.active) .mode-section{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;min-width:0}
-body:has(#home.active) .mode-section-head{display:flex!important;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px!important;padding:0 2px 6px!important;border-bottom:1px solid #587762!important;color:var(--menu-gold)!important;font-size:9px!important;text-shadow:none!important}
-body:has(#home.active) .mode-section-head small{font-size:10px!important;color:var(--menu-muted)!important}
-body:has(#home.active) .daily-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(8px,2vw,18px)!important;max-width:none!important}
-body:has(#home.active) .normal-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(8px,2vw,18px)!important;max-width:none!important}
+body:has(#home.active) .stands{
+  display:block;position:absolute;left:-8%;right:-8%;bottom:16%;height:34%;
+  border-radius:50% 50% 0 0/18% 18% 0 0;
+  background:repeating-linear-gradient(0deg,#073b2c 0 8px,#176747 8px 13px,#0b4b32 13px 20px);
+  transform:perspective(850px) rotateX(-11deg);
+  box-shadow:0 -5px 0 #e7d48a,0 -12px 0 #073b2c,0 -20px 34px #001c10aa;
+}
+body:has(#home.active) .crowd{
+  display:block;inset:7% 3% 8%;opacity:.9;
+  background-image:radial-gradient(#ffe77a 1.5px,transparent 2.6px),radial-gradient(#ff766c 1.5px,transparent 2.7px),radial-gradient(#65dcff 1.5px,transparent 2.7px),radial-gradient(#fff 1px,transparent 2px);
+  background-size:19px 17px,27px 23px,31px 29px,13px 19px;
+  background-position:0 0,7px 8px,14px 4px,3px 12px;
+}
+body:has(#home.active) .pitch{
+  display:block;position:absolute;left:-12%;right:-12%;bottom:-45%;height:66%;
+  background:repeating-linear-gradient(90deg,#087b43 0 12%,#15904d 12% 24%);
+  transform:perspective(560px) rotateX(38deg);
+  border-top:4px solid #e8dfad;box-shadow:0 -18px 40px #032c1d;
+}
+body:has(#home.active) .pitch:before{border-color:#e8dfad66}
+body:has(#home.active) .pitch-line{background:#e8dfad55}
+body:has(#home.active) .scanlines{opacity:.08}
+body:has(#home.active) .shell{
+  position:relative;z-index:1;width:min(1120px,100%);min-height:100svh;
+  padding:clamp(8px,1.8vh,18px) clamp(12px,3vw,34px) 12px;
+  display:flex;flex-direction:column;
+}
+body:has(#home.active) .topbar{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  min-height:34px;padding:0 0 7px;border:0;
+}
+body:has(#home.active) .brand{display:none}
+body:has(#home.active) .top-tag{
+  color:#ffe78a;text-align:center;font:8px/1.5 "Press Start 2P";
+  text-shadow:2px 2px #07351f;margin:0;
+}
+body:has(#home.active) .topbar:after{
+  content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);
+  width:min(94%,650px);height:clamp(34px,6vh,58px);
+  background:url("../images/stadium-flags-pixel.svg") center/contain no-repeat;
+  image-rendering:pixelated;pointer-events:none;z-index:3;
+}
+body:has(#home.active) #home.active{
+  display:flex;flex:1 0 auto;flex-direction:column;justify-content:flex-start;
+  gap:clamp(8px,1.4vh,14px);padding:clamp(40px,7vh,68px) 0 0;
+  min-height:0;animation:none;
+}
+body:has(#home.active) #home .hero{
+  position:relative;padding:0 0 clamp(7px,1.5vh,14px);text-align:center;
+}
+body:has(#home.active) #home .hero:before{display:none}
+body:has(#home.active) #home .hero .eyebrow{display:none}
+body:has(#home.active) #home .hero h1{
+  margin:0;font:clamp(13px,2.4vw,23px)/1.65 "Press Start 2P";
+  letter-spacing:-.04em;color:#fff8df;
+  text-shadow:3px 3px 0 #07351f,5px 5px 0 #032817;
+}
+body:has(#home.active) #home .hero h1 span{
+  color:#ffe27a;background:none;filter:none;
+  text-shadow:3px 3px 0 #5a3510,5px 5px 0 #032817;
+}
+body:has(#home.active) #home .hero-copy{display:none}
+body:has(#home.active) .mode-groups{
+  display:grid;grid-template-columns:1fr;gap:clamp(9px,1.5vh,15px);
+  width:100%;max-width:980px;margin:0 auto;
+}
+body:has(#home.active) .mode-section{
+  min-width:0;padding:0;background:transparent;border:0;box-shadow:none;
+}
+body:has(#home.active) .mode-section-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin:0 0 7px;padding:0 2px;color:#ffe27a;border:0;
+  font:8px/1.5 "Press Start 2P";text-shadow:2px 2px #07351f;
+}
+body:has(#home.active) .mode-section-head small{color:#fff4c4;font:7px/1.4 "Press Start 2P"}
+body:has(#home.active) .mode-grid{display:grid;max-width:none;margin:0;gap:clamp(7px,1.2vw,12px)}
+body:has(#home.active) .daily-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+body:has(#home.active) .normal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 body:has(#home.active) .mode-card,
 body:has(#home.active) .mode-card:nth-child(n){
- grid-column:auto!important;min-height:102px!important;padding:12px 14px!important;
- display:flex!important;flex-direction:column!important;align-items:flex-start!important;
- background:rgba(15,57,40,.88)!important;color:var(--menu-cream)!important;
- border:1px solid #78917a!important;outline:0!important;
- border-radius:9px 3px 9px 3px!important;
- box-shadow:2px 3px 0 #061e16!important;
- backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
- transition:background .12s ease,border-color .12s ease,transform .12s steps(2,end)!important;
+  grid-column:auto;position:relative;display:flex;flex-direction:column;align-items:flex-start;
+  justify-content:center;min-width:0;min-height:clamp(88px,12vh,116px);
+  padding:12px clamp(8px,1.4vw,16px);overflow:hidden;
+  color:#fff;border:3px solid #fff4bd;border-radius:0;
+  outline:2px solid #07351f;outline-offset:-6px;
+  clip-path:polygon(0 9px,9px 9px,9px 0,calc(100% - 9px) 0,calc(100% - 9px) 9px,100% 9px,100% calc(100% - 9px),calc(100% - 9px) calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,9px calc(100% - 9px),0 calc(100% - 9px));
+  box-shadow:5px 5px 0 #032817,inset 0 0 0 2px #ffffff38;
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  transition:transform .12s steps(2,end),filter .12s steps(2,end),box-shadow .12s steps(2,end);
 }
 body:has(#home.active) .daily-grid .mode-card:nth-child(1),
-body:has(#home.active) .daily-grid .mode-card:nth-child(2),
-body:has(#home.active) .daily-grid .mode-card:nth-child(3),
-body:has(#home.active) .normal-grid .mode-card:nth-child(1),
-body:has(#home.active) .normal-grid .mode-card:nth-child(2){background:rgba(15,57,40,.9)!important;border-top:1px solid #78917a!important}
-body:has(#home.active) .mode-card:before,
-body:has(#home.active) .mode-card:after{display:none!important}
-body:has(#home.active) .mode-card strong{font-size:clamp(9px,1vw,11px)!important;line-height:1.65!important;color:var(--menu-cream)!important;text-shadow:none!important;margin:8px 0 4px!important;font-weight:800!important}
-body:has(#home.active) .mode-card small{font-size:clamp(12px,1.2vw,15px)!important;line-height:1.15!important;color:var(--menu-muted)!important;text-shadow:none!important;font-weight:600!important}
-body:has(#home.active) .mode-card b{font-size:8px!important;padding-top:8px!important;color:var(--menu-gold)!important;text-shadow:none!important;font-weight:800!important}
-body:has(#home.active) .mode-kicker{font-size:8px!important;color:#c7c29f!important;text-shadow:none!important}
-body:has(#home.active) .mode-card:hover,
-body:has(#home.active) .mode-card:focus-visible{transform:translateY(-2px)!important;background:var(--menu-card-hover)!important;border-color:var(--menu-gold)!important;filter:none!important;box-shadow:3px 4px 0 #061e16!important;outline:none!important}
-body:has(#home.active) .mode-card:active{transform:translateY(1px)!important}
-body:has(#home.active) .utility-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(8px,2vw,18px)!important;margin:0!important;max-width:none!important;position:relative;z-index:1}
-body:has(#home.active) .utility-card,
-body:has(#home.active) .utility-card.practice,
-body:has(#home.active) .utility-card.tournament,
-body:has(#home.active) .utility-card.stats-link,
-body:has(#home.active) .utility-card.settings-link{
- padding:10px 13px!important;background:rgba(9,43,30,.9)!important;
- border:1px solid #617c68!important;outline:0!important;border-radius:8px 3px 8px 3px!important;
- box-shadow:2px 3px 0 #061e16!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+body:has(#home.active) .normal-grid .mode-card:nth-child(1){background:#00a94f}
+body:has(#home.active) .daily-grid .mode-card:nth-child(2){background:#075fe8}
+body:has(#home.active) .daily-grid .mode-card:nth-child(3){background:#f06b00}
+body:has(#home.active) .normal-grid .mode-card:nth-child(2){background:#7628d9}
+body:has(#home.active) #home .mode-card:before{
+  content:"";position:absolute;inset:6px;border:1px solid #ffffff70;
+  pointer-events:none;z-index:0;background:linear-gradient(135deg,#ffffff18,transparent 42%);
 }
-body:has(#home.active) .utility-card strong{font-size:9px!important;color:var(--menu-cream)!important;font-weight:800!important}
-body:has(#home.active) .utility-card small{font-size:12px!important;color:var(--menu-muted)!important;font-weight:600!important}
-body:has(#home.active) .utility-card b,
-body:has(#home.active) .utility-card .utility-icon{font-size:8px!important;color:var(--menu-gold)!important}
-body:has(#home.active) .local-play-panel{background:transparent!important;border:0!important;box-shadow:none!important;border-top:1px solid #587762!important;border-radius:0!important;padding:7px 2px!important;margin:0!important}
-body:has(#home.active) .local-play-panel .eyebrow{font-size:8px!important;color:var(--menu-gold)!important;text-shadow:none!important;margin-bottom:2px!important}
-body:has(#home.active) .leaderboard-copy{font-size:12px!important;color:var(--menu-muted)!important}
-body:has(#home.active) .local-play-stamp{font-size:8px!important;color:var(--menu-muted)!important}
-body:has(#home.active) .home-footer,
-body:has(#home.active) .site-footer{font-size:8px!important;color:#aebda9!important;text-shadow:none!important;margin-top:0!important;padding-top:5px!important}
-body:has(#home.active) .site-footer span{color:var(--menu-gold)!important}
-body:has(#home.active) .data-sources summary{background:transparent!important;border:1px solid #718a72!important;color:var(--menu-gold)!important}
-body:has(#home.active) .data-attribution{color:var(--menu-muted)!important}
-body:has(#home.active) .data-attribution a{color:var(--menu-gold)!important}
-.back,
-.team-button,
-.selector-row select{background:#123e2d!important;color:var(--menu-cream)!important;border:1px solid #78917a!important;border-radius:8px 3px 8px 3px!important;box-shadow:2px 3px 0 #061e16!important}
-@media(max-width:760px){
- body:has(#home.active) .shell{padding:10px 12px!important}
- body:has(#home.active) #home.active{min-height:calc(100svh - 20px);gap:10px}
- body:has(#home.active) #home .hero{padding:5px 0 7px!important}
- body:has(#home.active) .mode-groups{gap:12px!important}
- body:has(#home.active) .mode-section-head{font-size:8px!important}
- body:has(#home.active) .mode-section-head small{font-size:9px!important}
- body:has(#home.active) .daily-grid,
-body:has(#home.active) .normal-grid{gap:7px!important}
- body:has(#home.active) .mode-card,
-body:has(#home.active) .mode-card:nth-child(n){min-height:88px!important;padding:9px 8px!important}
- body:has(#home.active) .mode-card strong{font-size:clamp(9px,2.4vw,11px)!important;margin:6px 0 3px!important}
- body:has(#home.active) .mode-card small{font-size:clamp(10px,2.8vw,13px)!important}
- body:has(#home.active) .mode-card b{font-size:8px!important;padding-top:6px!important}
- body:has(#home.active) .mode-kicker{font-size:8px!important}
- body:has(#home.active) .utility-grid{gap:7px!important}
- body:has(#home.active) .utility-card,
-body:has(#home.active) .utility-card.practice,
-body:has(#home.active) .utility-card.tournament,
-body:has(#home.active) .utility-card.stats-link,
-body:has(#home.active) .utility-card.settings-link{padding:8px 9px!important}
- body:has(#home.active) .utility-card strong{font-size:8px!important}
- body:has(#home.active) .utility-card small{font-size:10px!important}
- body:has(#home.active) .utility-card b{font-size:8px!important}
- body:has(#home.active) .local-play-panel{display:block!important}
- body:has(#home.active) .stadium:after{width:230px!important;height:290px!important;opacity:.2!important;top:54%!important}
+body:has(#home.active) #home .mode-card:after{display:none}
+body:has(#home.active) #home .mode-kicker{
+  display:block;position:relative;z-index:1;margin:0 0 5px;
+  color:#fff8d8;font:7px/1.35 "Press Start 2P";text-shadow:2px 2px #082b1c;
 }
-@media(max-width:420px){
- body:has(#home.active) #home.active{gap:8px}
- body:has(#home.active) .daily-grid{gap:6px!important}
- body:has(#home.active) .mode-card,
-body:has(#home.active) .mode-card:nth-child(n){min-height:82px!important;padding:8px 6px!important}
- body:has(#home.active) .mode-card strong{font-size:9px!important}
- body:has(#home.active) .mode-card small{font-size:9px!important}
- body:has(#home.active) .mode-card b{font-size:8px!important}
- body:has(#home.active) .utility-card small{font-size:9px!important}
- body:has(#home.active) .stadium:after{width:210px!important;height:260px!important;opacity:.17!important}
+body:has(#home.active) #home .mode-card strong{
+  position:relative;z-index:1;display:block;margin:0;
+  color:#fff;font:clamp(9px,1.1vw,12px)/1.65 "Press Start 2P";
+  text-shadow:2px 2px 0 #092719,3px 3px 0 #092719;overflow-wrap:anywhere;
 }
-@media(max-height:740px) and (min-width:600px){
- body:has(#home.active) #home.active{gap:7px}
- body:has(#home.active) #home .hero{padding:3px 0 5px!important}
- body:has(#home.active) .mode-groups{gap:9px!important}
- body:has(#home.active) .mode-card,
-body:has(#home.active) .mode-card:nth-child(n){min-height:76px!important;padding:8px 10px!important}
- body:has(#home.active) .utility-card{padding:7px 10px!important}
- body:has(#home.active) .local-play-panel{padding:4px 2px!important}
+body:has(#home.active) #home .mode-card small{
+  position:relative;z-index:1;display:block;margin-top:4px;
+  color:#fff;font:700 clamp(11px,1.2vw,14px)/1.15 "Barlow Condensed",sans-serif;
+  text-shadow:1px 1px #092719;
 }
-@media(prefers-reduced-motion:reduce){body:has(#home.active) .mode-card,
-body:has(#home.active) .utility-card{transition:none!important}}
-
-/* Country flags: compact pixel-framed badges in selection and game header. */
-.pixel-flag{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:1.55em;height:1.15em;margin-right:.55em;font-family:system-ui,sans-serif;font-size:1.12em;line-height:1;border:1px solid #c8c4a0;border-radius:3px 1px 3px 1px;background:#0a2118;box-shadow:1px 1px 0 #04160f;image-rendering:pixelated;vertical-align:-.08em}
-.team-button-name{display:flex;align-items:center;gap:0}
-.game-meta #game-team{display:flex;align-items:center;justify-content:center;gap:0}
-.game-meta #game-team .pixel-flag{font-size:1.35em}
-.team-button{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
-.team-button small{margin-left:0}
-/* Keep reveal animations and the stadium motion visible outside the home screen. */
-#game.active .rarity-alert{position:relative;z-index:2;display:flex}
-#game.active .rarity-alert.hidden{display:none!important}
-#game.active .rarity-alert.is-active{animation:player-alert-in .48s steps(4,end) both}
-#game.active .roster{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;align-content:start}
-#game.active .player-card{min-height:42px;padding:6px 7px;gap:6px;border-radius:6px 2px 6px 2px;box-shadow:1px 2px 0 #061e16}
-#game.active .player-number{font-size:8px;flex:0 0 auto}
-#game.active .player-name{font-size:clamp(11px,1.15vw,14px);line-height:1.12;overflow-wrap:anywhere}
-#game.active .player-hint{font-size:clamp(9px,.9vw,11px);line-height:1.1;margin-top:2px}
-#game.active .player-rarity{font-size:7px;margin-top:2px}
-#game.active .game-title{margin:12px 0 8px}
-#game.active .rarity-legend{gap:4px;margin:0 0 8px}
-#game.active .rarity-legend span{font-size:8px;padding:3px 4px}
-#game.active .guess-form input{padding:9px 11px;font-size:16px}
-#game.active .guess-form button{min-height:38px}
-#game.active .game-actions{min-height:32px;font-size:13px}
-@media(max-width:700px){
- #game.active .roster{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
- #game.active .player-card{min-height:40px;padding:5px 6px;gap:5px}
- #game.active .player-name{font-size:clamp(10px,2.7vw,12px)}
- #game.active .player-hint{font-size:9px}
- #game.active .game-title{margin:10px 0 7px}
- #game.active .rarity-legend{margin-bottom:6px}
- #game.active .game-head{flex-wrap:nowrap;gap:7px}
- #game.active .game-meta{order:initial;width:auto;flex:1;min-width:0;flex-direction:column;gap:3px}
- #game.active .game-meta span{white-space:nowrap}
- #game.active .back{padding:8px 9px;font-size:9px}
- #game.active .timer{font-size:12px;padding:8px}
+body:has(#home.active) #home .mode-card b{
+  position:relative;z-index:1;margin-top:7px;padding:0;
+  color:#fff5a8;font:7px/1.4 "Press Start 2P";text-shadow:1px 1px #092719;
 }
-@media(max-width:390px){
- #game.active .roster{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
- #game.active .player-card{min-height:36px;padding:4px 5px}
- #game.active .player-name{font-size:10px}
- #game.active .player-hint{font-size:8px}
+body:has(#home.active) #home .mode-card i{color:#fff;font-style:normal}
+body:has(#home.active) #home .mode-card:hover,
+body:has(#home.active) #home .mode-card:focus-visible{
+  transform:translate(-2px,-2px);filter:brightness(1.12) saturate(1.12);
+  box-shadow:7px 7px 0 #032817,0 0 0 2px #fff;
 }
-
-/* Mobile viewport fit: keep the complete home dashboard inside one phone screen. */
-@media(max-width:650px){
-  body:has(#home.active) .shell{min-height:100svh;padding:7px 12px 7px!important}
-  body:has(#home.active) .topbar{padding:0 0 6px!important;min-height:40px}
-  body:has(#home.active) .brand{gap:7px;font-size:9px!important;line-height:1.45!important}
-  body:has(#home.active) .brand-mark{width:32px!important;height:32px!important;font-size:11px!important}
-  body:has(#home.active) .top-tag{font-size:8px!important;line-height:1.4!important}
-  body:has(#home.active) #home.active{
-    min-height:0!important;flex:1 1 auto;justify-content:space-evenly;
-    gap:5px!important;padding:5px 0 0!important;
-  }
-  body:has(#home.active) #home .hero{padding:2px 0 3px!important}
-  body:has(#home.active) #home .hero .eyebrow{font-size:8px!important;line-height:1.4!important;margin-bottom:3px!important}
-  body:has(#home.active) #home .hero h1{font-size:clamp(12px,3.3vw,16px)!important;line-height:1.3!important}
-  body:has(#home.active) #home .hero-copy{font-size:12px!important;line-height:1.2!important;margin:3px auto 0!important}
-  body:has(#home.active) .mode-groups{gap:6px!important}
-  body:has(#home.active) .mode-section-head{font-size:8px!important;line-height:1.35!important;margin:0 0 4px!important;padding:0 1px 3px!important}
-  body:has(#home.active) .mode-section-head small{font-size:8px!important}
-  body:has(#home.active) .daily-grid,
-body:has(#home.active) .normal-grid{gap:5px!important}
-  body:has(#home.active) .mode-card,
-body:has(#home.active) .mode-card:nth-child(n){
-    min-height:68px!important;padding:6px 7px!important;
-    box-shadow:2px 2px 0 #061e16!important;
-  }
-  body:has(#home.active) .mode-card strong{font-size:clamp(9px,2.4vw,11px)!important;line-height:1.3!important;margin:4px 0 2px!important}
-  body:has(#home.active) .mode-card small{font-size:clamp(9px,2.4vw,11px)!important;line-height:1.05!important}
-  body:has(#home.active) .mode-card b{font-size:8px!important;padding-top:4px!important;line-height:1.2!important}
-  body:has(#home.active) .mode-kicker{font-size:8px!important;line-height:1.2!important}
-  body:has(#home.active) .utility-grid{gap:5px!important}
-  body:has(#home.active) .utility-card,
-body:has(#home.active) .utility-card.practice,
-body:has(#home.active) .utility-card.tournament,
-body:has(#home.active) .utility-card.stats-link,
-body:has(#home.active) .utility-card.settings-link{
-    padding:5px 7px!important;box-shadow:2px 2px 0 #061e16!important;
-  }
-  body:has(#home.active) .utility-card strong{font-size:8px!important;line-height:1.25!important}
-  body:has(#home.active) .utility-card small{font-size:9px!important;line-height:1.1!important}
-  body:has(#home.active) .utility-card b,
-body:has(#home.active) .utility-card .utility-icon{font-size:8px!important}
-  body:has(#home.active) .local-play-panel{padding:4px 1px!important}
-  body:has(#home.active) .local-play-panel .eyebrow{font-size:8px!important;line-height:1.2!important;margin-bottom:1px!important}
-  body:has(#home.active) .leaderboard-copy{font-size:10px!important;line-height:1.15!important}
-  body:has(#home.active) .local-play-stamp{font-size:8px!important;line-height:1.2!important}
-  body:has(#home.active) .home-footer{font-size:8px!important;line-height:1.2!important;padding-top:2px!important;gap:4px!important}
+body:has(#home.active) #home .mode-card:focus-visible{outline:3px solid #fff;outline-offset:3px}
+body:has(#home.active) #home .mode-card:active{
+  transform:translate(3px,3px);box-shadow:2px 2px 0 #032817;
 }
-@media(max-width:420px) and (max-height:900px){
-  body:has(#home.active) #home.active{gap:4px!important}
-  body:has(#home.active) .mode-card,
-body:has(#home.active) .mode-card:nth-child(n){min-height:64px!important;padding:5px 6px!important}
-  body:has(#home.active) .mode-card strong{font-size:9px!important}
-  body:has(#home.active) .mode-card small{font-size:9px!important}
-  body:has(#home.active) .utility-card small{font-size:10px!important}
-  body:has(#home.active) .local-play-panel{padding:3px 1px!important}
+body:has(#home.active) .utility-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(8px,1.2vw,12px);width:100%;max-width:980px;margin:clamp(5px,1vh,10px) auto 0;
 }
-
-/* Preserve accessible country names; use visual casing only. */
-.team-button-name > span:last-child,
-#game-team > span:last-child{text-transform:uppercase}
-
-
-/* Unified home-only 8-bit art direction. Gameplay and country-selection styles remain separate. */
-body:has(#home.active) .stadium{position:fixed!important;inset:0!important;z-index:0!important;isolation:isolate!important;pointer-events:none!important;background:#08783d!important;background-image:linear-gradient(180deg,#08783d 0%,#075d35 100%)!important}
-body:has(#home.active) .stadium:before{content:""!important;display:block!important;position:absolute!important;inset:0 0 auto!important;width:100%!important;height:clamp(145px,29vh,255px)!important;background:url("../images/stadium-flags-pixel.svg") center top/min(100vw,1200px) auto no-repeat!important;opacity:.9!important;filter:drop-shadow(0 5px 0 rgba(4,24,15,.7))!important;pointer-events:none!important;animation:none!important;z-index:0!important}
-body:has(#home.active) .stadium:after{content:""!important;display:block!important;position:absolute!important;left:50%!important;top:52%!important;width:clamp(280px,38vw,470px)!important;height:clamp(340px,64vh,560px)!important;transform:translate(-50%,-50%)!important;background:url("../images/world-cup-trophy-pixel.svg") center/contain no-repeat!important;opacity:.5!important;filter:drop-shadow(0 10px 0 #04180f) drop-shadow(0 0 18px rgba(235,195,82,.18))!important;border:0!important;border-radius:0!important;pointer-events:none!important;animation:none!important;z-index:1!important}
-body:has(#home.active) .shell,body:has(#home.active) #home,body:has(#home.active) #home .hero,body:has(#home.active) #home .mode-groups,body:has(#home.active) #home .utility-grid,body:has(#home.active) #home .home-footer{position:relative!important;z-index:2!important}
-body:has(#home.active) #home .mode-card,body:has(#home.active) #home .mode-card:nth-child(n){position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:108px!important;padding:14px!important;background:#174c35!important;border:0!important;border-radius:0!important;box-shadow:none!important;clip-path:polygon(0 8px,8px 8px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 8px),0 calc(100% - 8px))!important;outline:3px solid #e0ca7d!important;outline-offset:-3px!important;filter:drop-shadow(0 5px 0 #04180f)!important}
-body:has(#home.active) #home .mode-card:before{content:""!important;display:block!important;position:absolute!important;inset:5px!important;border:2px solid rgba(231,220,168,.45)!important;pointer-events:none!important}
-body:has(#home.active) #home .mode-card:after{display:none!important}
-body:has(#home.active) #home .mode-card strong{display:block!important;font-family:"Press Start 2P",monospace!important;font-size:clamp(11px,1.15vw,14px)!important;line-height:1.6!important;color:#fff3c4!important;text-shadow:2px 2px 0 #092719!important}
-body:has(#home.active) #home .mode-card small,body:has(#home.active) #home .mode-card b,body:has(#home.active) #home .mode-kicker{display:none!important}
-body:has(#home.active) #home .mode-card:hover,body:has(#home.active) #home .mode-card:focus-visible{transform:translateY(-3px)!important;background:#246b47!important;outline-color:#fff0a0!important;filter:drop-shadow(0 8px 0 #04180f)!important}
-body:has(#home.active) #home .utility-card,body:has(#home.active) #home .utility-card.practice,body:has(#home.active) #home .utility-card.tournament,body:has(#home.active) #home .utility-card.stats-link,body:has(#home.active) #home .utility-card.settings-link{background:#102f24!important;border:0!important;border-radius:0!important;outline:2px solid #a2ae78!important;outline-offset:-2px!important;clip-path:polygon(0 6px,6px 6px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 6px),0 calc(100% - 6px))!important;filter:drop-shadow(0 4px 0 #04180f)!important}
-body:has(#home.active) #home .utility-card strong{font-family:"Press Start 2P",monospace!important;font-size:8px!important;line-height:1.7!important;color:#f1e8c5!important}
-body:has(#home.active) #home .hero{padding:5px 0 7px!important}
-body:has(#home.active) #home .hero .eyebrow,body:has(#home.active) #home .hero-copy,body:has(#home.active) #home .local-play-panel{display:none!important}
-body:has(#home.active) #home .hero h1{font-family:"Press Start 2P",monospace!important;font-size:clamp(13px,2vw,20px)!important;line-height:1.65!important}
-body:has(#home.active) #home .mode-section-head{border:0!important;margin-bottom:8px!important;padding:0 4px 2px!important;font-family:"Press Start 2P",monospace!important;font-size:9px!important}
-body:has(#home.active) #home .mode-section-head small,body:has(#home.active) #home .utility-card small,body:has(#home.active) #home .utility-card b{display:none!important}
-@media(max-width:760px){body:has(#home.active) .stadium:before{height:clamp(135px,24vh,205px)!important;background-size:100vw auto!important;opacity:.88!important}body:has(#home.active) .stadium:after{width:clamp(230px,65vw,330px)!important;height:clamp(290px,48vh,390px)!important;top:53%!important;opacity:.36!important}body:has(#home.active) #home .mode-card,body:has(#home.active) #home .mode-card:nth-child(n){min-height:84px!important;padding:11px 9px!important}body:has(#home.active) #home .mode-card strong{font-size:clamp(11px,3vw,13px)!important;line-height:1.55!important}body:has(#home.active) #home .mode-section-head{font-size:8px!important;margin-bottom:5px!important}}
-@media(max-width:420px){body:has(#home.active) #home .mode-card,body:has(#home.active) #home .mode-card:nth-child(n){min-height:78px!important;padding:9px 7px!important}body:has(#home.active) #home .mode-card strong{font-size:clamp(10px,2.9vw,12px)!important}}
-@media(prefers-reduced-motion:reduce){body:has(#home.active) #home .mode-card,body:has(#home.active) #home .utility-card{transition:none!important}}
-
-
-/* HOME MENU ART DIRECTION v2: vivid arcade buttons + visible stadium */
-body:has(#home.active) .stadium{
-  background:#087f3d!important;
-  background-image:repeating-linear-gradient(90deg,#087f3d 0 120px,#0b8842 120px 240px)!important;
+body:has(#home.active) #home .utility-card,
+body:has(#home.active) #home .utility-card:nth-child(n){
+  display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:12px;
+  min-width:0;min-height:clamp(58px,8vh,76px);padding:9px 12px;
+  color:#fff;border:3px solid #e7d38a;border-radius:0;background:#123d2b;
+  box-shadow:4px 4px 0 #032817;clip-path:polygon(0 7px,7px 7px,7px 0,calc(100% - 7px) 0,calc(100% - 7px) 7px,100% 7px,100% calc(100% - 7px),calc(100% - 7px) calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,7px calc(100% - 7px),0 calc(100% - 7px));
 }
-body:has(#home.active) .stadium:before{display:none!important}
-body:has(#home.active) .stadium:after{
-  display:block!important;content:""!important;position:absolute!important;
-  left:50%!important;top:51%!important;right:auto!important;bottom:auto!important;
-  width:clamp(270px,38vw,470px)!important;height:clamp(320px,64vh,560px)!important;
-  transform:translate(-50%,-50%)!important;border:0!important;border-radius:0!important;
-  background:url("../images/world-cup-trophy-pixel.svg") center/contain no-repeat!important;
-  opacity:.38!important;filter:drop-shadow(8px 10px 0 #034522)!important;
-  pointer-events:none!important;animation:none!important;
+body:has(#home.active) #home .utility-icon{
+  grid-row:span 2;color:#ffe27a;font:10px "Press Start 2P";
 }
-body:has(#home.active) .lights{
-  opacity:1!important;
-  background:linear-gradient(180deg,rgba(4,38,23,.18),transparent 42%),
-    radial-gradient(ellipse at 7% 7%,#fff5c9 0 3px,transparent 6px),
-    radial-gradient(ellipse at 93% 7%,#fff5c9 0 3px,transparent 6px),
-    linear-gradient(112deg,transparent 5%,rgba(255,247,208,.16) 18%,transparent 31%),
-    linear-gradient(248deg,transparent 5%,rgba(255,247,208,.16) 18%,transparent 31%)!important;
+body:has(#home.active) #home .utility-card strong{
+  color:#fff;font:8px/1.5 "Press Start 2P";
 }
-body:has(#home.active) .lights:before{display:block!important;opacity:.32!important}
-body:has(#home.active) .stands{
-  display:block!important;left:-5%;right:-5%;bottom:18%;height:34%;
-  border-radius:50% 50% 0 0/18% 18% 0 0;
-  background:repeating-linear-gradient(0deg,#092f27 0 8px,#17634a 8px 12px,#0b3b2d 12px 19px),linear-gradient(90deg,#124b3b,#287453,#124b3b);
-  transform:perspective(900px) rotateX(-10deg);
-  box-shadow:0 -5px 0 #e7d8aa,0 -11px 0 #0b211b,0 -18px 35px #0007;
+body:has(#home.active) #home .utility-card small{
+  color:#dcebdc;font:600 13px/1.2 "Barlow Condensed",sans-serif;
 }
-body:has(#home.active) .crowd{display:block!important;inset:8% 3% 9%;opacity:1!important}
-body:has(#home.active) .pitch{
-  display:block!important;left:-9%;right:-9%;bottom:-43%;height:68%;
-  background:repeating-linear-gradient(90deg,#167b48 0 12%,#218b50 12% 24%)!important;
-  border-top:4px solid #eee8c2!important;box-shadow:0 -20px 0 #051b15!important;
+body:has(#home.active) #home .utility-card b{display:none}
+body:has(#home.active) #home .local-play-panel{display:none}
+body:has(#home.active) #home .home-footer{
+  display:flex;justify-content:center;gap:10px;flex-wrap:wrap;
+  margin:clamp(8px,1.5vh,16px) 0 0;padding:0;color:#ffe27a;
+  font:7px/1.5 "Press Start 2P";text-align:center;text-shadow:2px 2px #07351f;
 }
-body:has(#home.active) .scanlines{display:block!important;opacity:.12!important}
-body:has(#home.active) .topbar{position:relative}
-body:has(#home.active) .topbar:after{
-  content:"";position:absolute;left:50%;top:calc(100% + 7px);transform:translateX(-50%);
-  width:min(94%,720px);height:54px;background:url("../images/stadium-flags-pixel.svg") center 20%/contain no-repeat;
-  image-rendering:pixelated;pointer-events:none;opacity:.95;
+body:has(#home.active) .site-footer{
+  margin-top:5px;padding-top:4px;text-align:center;color:#fff0bd;
+  font:7px/1.4 "Press Start 2P";
 }
-body:has(#home.active) #home .hero{position:relative;padding-top:68px!important}
-body:has(#home.active) #home .hero:after{display:none!important}
-body:has(#home.active) .mode-card,
-body:has(#home.active) .mode-card:nth-child(n){
-  color:#fff!important;border:3px solid #fff0a6!important;outline:2px solid #063d22!important;
-  outline-offset:1px!important;border-radius:0!important;
-  box-shadow:4px 4px 0 #04391f,inset 0 0 0 2px #ffffff25!important;
-  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
-  min-height:104px!important;
+body:has(#home.active) .data-sources{margin:4px auto 0;color:#fff}
+body:has(#home.active) .data-sources summary{
+  display:inline-block;padding:3px 8px;border:1px solid #e7d38a;
+  color:#ffe27a;font:7px "Press Start 2P";cursor:pointer;
 }
-body:has(#home.active) .daily-grid .mode-card:nth-child(1){background:#00a94f!important;border-color:#c8ff85!important}
-body:has(#home.active) .daily-grid .mode-card:nth-child(2){background:#075fe8!important;border-color:#8beaff!important}
-body:has(#home.active) .daily-grid .mode-card:nth-child(3){background:#f06b00!important;border-color:#fff18a!important}
-body:has(#home.active) .normal-grid .mode-card:nth-child(1){background:#00a94f!important;border-color:#c8ff85!important}
-body:has(#home.active) .normal-grid .mode-card:nth-child(2){background:#7628d9!important;border-color:#e4b7ff!important}
-body:has(#home.active) .mode-card:before,
-body:has(#home.active) .mode-card:after{display:none!important}
-body:has(#home.active) .mode-card strong{
-  color:#fff!important;text-shadow:2px 2px 0 #102b20,3px 3px 0 #102b20!important;
-  font-size:clamp(9px,1vw,11px)!important
+body:has(#home.active) .data-attribution{font:11px/1.4 "Barlow Condensed",sans-serif}
+@media(max-width:600px){
+ body:has(#home.active) .shell{padding:7px 12px 9px}
+ body:has(#home.active) .topbar{min-height:25px;padding-bottom:3px}
+ body:has(#home.active) .top-tag{font-size:7px}
+ body:has(#home.active) .topbar:after{height:clamp(30px,5vh,43px);width:100%}
+ body:has(#home.active) #home.active{padding-top:clamp(36px,6.2vh,52px);gap:clamp(7px,1.1vh,10px)}
+ body:has(#home.active) #home .hero{padding-bottom:4px}
+ body:has(#home.active) #home .hero h1{font-size:clamp(12px,3.3vw,16px);line-height:1.55}
+ body:has(#home.active) .mode-section-head{font-size:7px;margin-bottom:5px}
+ body:has(#home.active) .mode-section-head small{font-size:6px}
+ body:has(#home.active) .mode-grid{gap:6px}
+ body:has(#home.active) .mode-card,body:has(#home.active) .mode-card:nth-child(n){
+   min-height:clamp(82px,10.5vh,96px);padding:8px 6px;border-width:3px;
+ }
+ body:has(#home.active) #home .mode-kicker{font-size:6px}
+ body:has(#home.active) #home .mode-card strong{font-size:clamp(8px,2.4vw,10px);line-height:1.55}
+ body:has(#home.active) #home .mode-card small{font-size:12px;line-height:1.1}
+ body:has(#home.active) #home .mode-card b{font-size:6px}
+ body:has(#home.active) .utility-grid{gap:6px;margin-top:4px}
+ body:has(#home.active) #home .utility-card{min-height:58px;padding:7px 8px;column-gap:8px}
+ body:has(#home.active) #home .utility-card strong{font-size:7px}
+ body:has(#home.active) #home .utility-card small{font-size:12px}
+ body:has(#home.active) #home .home-footer{font-size:6px;margin-top:7px}
+ body:has(#home.active) .stadium:after{width:230px;height:300px;top:51%;opacity:.24}
 }
-body:has(#home.active) .mode-card small{color:#fff!important;text-shadow:1px 1px 0 #102b20!important;font-weight:800!important}
-body:has(#home.active) .mode-card b{color:#fff18a!important;text-shadow:1px 1px 0 #102b20!important}
-body:has(#home.active) .mode-kicker{color:#fff!important;text-shadow:1px 1px #102b20!important}
-body:has(#home.active) .mode-card:hover,
-body:has(#home.active) .mode-card:focus-visible{filter:brightness(1.13) saturate(1.18)!important;transform:translate(-2px,-2px)!important;box-shadow:6px 6px 0 #04391f,0 0 0 2px #fff!important}
-body:has(#home.active) .mode-card:active{transform:translate(2px,2px)!important;box-shadow:2px 2px 0 #04391f!important}
-body:has(#home.active) .utility-card,
-body:has(#home.active) .utility-card.practice,
-body:has(#home.active) .utility-card.tournament,
-body:has(#home.active) .utility-card.stats-link,
-body:has(#home.active) .utility-card.settings-link{
-  background:#123e2d!important;border:3px solid #d6bd70!important;
-  border-radius:0!important;box-shadow:4px 4px 0 #061e16!important;
+@media(max-width:380px){
+ body:has(#home.active) #home .mode-card small{font-size:11px}
+ body:has(#home.active) #home .utility-card strong{font-size:6px}
+ body:has(#home.active) #home .utility-card small{font-size:11px}
 }
-@media(max-width:760px){
- body:has(#home.active) #home .hero{padding-top:60px!important}
- body:has(#home.active) .topbar:after{height:45px;width:100%}
- body:has(#home.active) .mode-card,body:has(#home.active) .mode-card:nth-child(n){min-height:90px!important}
+@media(max-height:740px){
+ body:has(#home.active) #home.active{gap:6px;padding-top:34px}
+ body:has(#home.active) #home .hero{padding-bottom:2px}
+ body:has(#home.active) .mode-card,body:has(#home.active) .mode-card:nth-child(n){min-height:70px}
+ body:has(#home.active) .utility-grid{margin-top:2px}
+ body:has(#home.active) #home .home-footer{display:none}
 }
 @media(prefers-reduced-motion:reduce){
- body:has(#home.active) .crowd,body:has(#home.active) .lights:before{animation:none!important}
+ body:has(#home.active) #home .mode-card,body:has(#home.active) #home .utility-card{transition:none}
 }
