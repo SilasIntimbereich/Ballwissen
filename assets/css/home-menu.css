@@ -460,3 +460,61 @@ body:has(#home.active) .stadium .lights{
  body:has(#home.active) .pitch{top:43%!important;left:-55%!important;right:-55%!important;bottom:-46%!important}
  body:has(#home.active) .stadium:after{top:53%!important;width:clamp(160px,43vw,225px)!important;height:clamp(230px,36vh,300px)!important}
 }
+
+
+/* Final pitch markings: far goal, penalty box, corner flags and near half-circle. */
+body:has(#home.active) .pitch{
+ background:
+  radial-gradient(ellipse 24% 14% at 50% 100%,transparent 93%,#f6f0d9 95% 97%,transparent 99%),
+  linear-gradient(#f6f0d9,#f6f0d9) 35.5% 0/3px 100% no-repeat,
+  linear-gradient(#f6f0d9,#f6f0d9) 64.5% 0/3px 100% no-repeat,
+  repeating-linear-gradient(90deg,#087541 0 12%,#0b8246 12% 24%)!important;
+}
+body:has(#home.active) .pitch:before{
+ left:29%!important;right:29%!important;top:0!important;bottom:66%!important;
+ border:3px solid #f6f0d9cc!important;border-bottom:0!important;
+}
+body:has(#home.active) .pitch:after{
+ left:50%!important;top:0!important;width:clamp(74px,13vw,132px)!important;
+ height:clamp(24px,4.5vh,44px)!important;border:3px solid #f6f0d9cc!important;
+ border-bottom:0!important;border-radius:90px 90px 0 0!important;
+ transform:translateX(-50%)!important;
+}
+body:has(#home.active) .pitch-line{
+ left:50%!important;top:0!important;width:clamp(66px,12vw,116px)!important;
+ height:clamp(24px,4.2vh,42px)!important;bottom:auto!important;
+ transform:translateX(-50%)!important;
+ border:3px solid #fff4d8!important;border-bottom:0!important;
+ background:repeating-linear-gradient(0deg,#ffffff22 0 3px,transparent 3px 6px)!important;
+ box-shadow:0 0 0 2px #173c2c!important;
+}
+body:has(#home.active) .pitch-line:before{
+ left:50%!important;top:auto!important;bottom:-13px!important;
+ width:4px!important;height:4px!important;transform:translateX(-50%)!important;
+ background:#fff4d8!important;
+}
+body:has(#home.active) .pitch-line:after{
+ left:50%!important;top:-20px!important;width:clamp(38px,7vw,68px)!important;
+ height:clamp(17px,3vh,28px)!important;border:3px solid #fff4d8!important;
+ border-bottom:0!important;transform:translateX(-50%)!important;
+}
+/* Pixel corner flags at the two far corners of the visible touchlines. */
+body:has(#home.active) .pitch{
+ background-image:
+  radial-gradient(ellipse 24% 14% at 50% 100%,transparent 93%,#f6f0d9 95% 97%,transparent 99%),
+  linear-gradient(#f6f0d9,#f6f0d9) 35.5% 0/3px 100% no-repeat,
+  linear-gradient(#f6f0d9,#f6f0d9) 64.5% 0/3px 100% no-repeat,
+  linear-gradient(90deg,transparent 0 34.8%,#f5e8a9 34.8% 35.5%,transparent 35.5% 64.5%,#f5e8a9 64.5% 65.2%,transparent 65.2%),
+  repeating-linear-gradient(90deg,#087541 0 12%,#0b8246 12% 24%)!important;
+}
+body:has(#home.active) .pitch-line{
+ outline:0!important;
+}
+body:has(#home.active) .stadium:after{
+ top:58%!important;width:clamp(150px,23vw,255px)!important;
+ height:clamp(225px,35vh,330px)!important;
+}
+@media(max-width:600px){
+ body:has(#home.active) .pitch{background-size:100% 100%,3px 100%,3px 100%,100% 100%,100% 100%!important}
+ body:has(#home.active) .stadium:after{top:57%!important;width:clamp(145px,40vw,205px)!important;height:clamp(215px,32vh,275px)!important}
+}
