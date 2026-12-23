@@ -1,4 +1,4 @@
-const CACHE_NAME="football-arcade-v6-stadium-wave-35";
+const CACHE_NAME="football-arcade-v7-stadium-wave-36";
 const APP_SHELL=[
   "./",
   "./index.html",
@@ -8,6 +8,7 @@ const APP_SHELL=[
   "./images/world-cup-trophy-pixel.svg",
   "./images/stadium-flags-pixel.svg",
   "./images/stadium-crowd-wave.svg",
+  "./images/stadium-side-crowd-wave.svg",
   "./assets/js/main.js",
   "./assets/js/gameplay.js",
   "./assets/js/matching.js",
