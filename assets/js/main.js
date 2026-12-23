@@ -323,7 +323,8 @@ for(const tier of ["common","niche","legendary"]){
  const ready=dailyCounts[tier]>=3;
  button.disabled=!ready;
  button.title=ready?"Local unranked challenge with three squads from this tier.":"Daily mode needs at least three eligible local squads.";
- button.querySelector("small").textContent=ready?"3 teams · unranked":"Not enough eligible teams";
+ const statusLabel=button.querySelector("small");
+ if(statusLabel)statusLabel.textContent=ready?"3 teams · unranked":"Not enough eligible teams";
 }
 $("#data-status").textContent="LOCAL SQUADS: "+allTeams.filter(item=>item.players.length).length+" · LOCAL UNRANKED PLAY";
 renderTeams();
