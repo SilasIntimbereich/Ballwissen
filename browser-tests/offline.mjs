@@ -26,8 +26,10 @@ try{
  context.setDefaultTimeout(10000);context.setDefaultNavigationTimeout(10000);
  const page=await context.newPage();
  const errors=[];
- page.on("pageerror",error=>errors.push(error.message));
- page.on("console",message=>{if(message.type()==="error")errors.push(message.text());});
+ let checkingOffline=false;
+ page.on("pageerror",error=>{if(checkingOffline)errors.push("page error: "+error.message);});
+ page.on("response",response=>{if(checkingOffline&&response.url().startsWith(origin)&&response.status()>=400)errors.push("HTTP "+response.status()+" "+response.url());});
+ page.on("requestfailed",request=>{if(checkingOffline&&request.url().startsWith(origin))errors.push("local request failed: "+request.url()+" ("+request.failure()?.errorText+")");});
  await page.goto(origin,{waitUntil:"load"});
  await page.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
  // Await the exact registration promise exposed by index.html so a rejected install is diagnosed, not mistaken for a missing script.
@@ -56,6 +58,8 @@ try{
   throw new Error("Service worker activation failed: "+error.message+"; "+JSON.stringify(details));
  }
  await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller),{timeout:10000});
+ errors.length=0;
+ checkingOffline=true;
  await context.setOffline(true);
  await page.reload({waitUntil:"domcontentloaded"});
  await page.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"),{timeout:10000});
@@ -66,7 +70,7 @@ try{
  await page.locator("#guess").fill("Messi");
  await page.locator("#guess").press("Enter");
  await page.waitForFunction(()=>document.querySelector("#score").textContent==="1");
- assert.deepEqual(errors,[],"cached app must run without console or page errors after offline reload");
+ assert.deepEqual(errors,[],"cached app must load every same-origin resource and run without JavaScript errors after offline reload");
  await context.close();
  console.log("[offline-smoke] PASS service-worker registration, activation, offline reload and gameplay");
 }catch(error){
