@@ -172,7 +172,7 @@ body:has(#home.active) .mode-choice-panel .mode-card strong{
 
 /* Small, authentic corner flags at the far end of the pitch. */
 body:has(#home.active) .corner-flag{
- position:absolute!important;z-index:6!important;top:-16px!important;
+ position:absolute!important;z-index:6!important;top:0!important;
  width:3px!important;height:20px!important;background:#fff4d8!important;
  box-shadow:1px 0 0 #173c2c!important;
 }
@@ -181,5 +181,5 @@ body:has(#home.active) .corner-flag:after{
  width:10px!important;height:8px!important;background:#f4d24f!important;
  clip-path:polygon(0 0,100% 50%,0 100%)!important;
 }
-body:has(#home.active) .corner-flag-left{left:35.5%!important}
-body:has(#home.active) .corner-flag-right{right:35.5%!important}
+body:has(#home.active) .corner-flag-left{left:36.5%!important}
+body:has(#home.active) .corner-flag-right{right:36.5%!important}
