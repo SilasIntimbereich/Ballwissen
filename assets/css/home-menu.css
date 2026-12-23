@@ -2,10 +2,10 @@
 body:has(#home.active){margin:0!important;min-height:100svh!important;overflow:hidden!important;background:#087d40!important;color:#fff8df!important}
 body:has(#home.active) .stadium{display:block!important;position:fixed!important;inset:0!important;z-index:0!important;overflow:hidden!important;pointer-events:none!important;background:linear-gradient(180deg,#087d40 0%,#087d40 34%,#075a35 63%,#063c29 100%)!important}
 body:has(#home.active) .stadium:before{content:""!important;position:absolute!important;inset:0!important;background:radial-gradient(ellipse at 50% 62%,#ffe47a22,transparent 45%),linear-gradient(180deg,#087d40 0 28%,transparent 55%)!important}
-body:has(#home.active) .stadium:after{content:""!important;position:absolute!important;z-index:4!important;left:50%!important;top:56%!important;width:clamp(115px,23vw,245px)!important;height:clamp(155px,32vh,300px)!important;transform:translate(-50%,-50%)!important;background:url("../images/world-cup-trophy-pixel.svg") center/contain no-repeat!important;opacity:.98!important;filter:drop-shadow(7px 9px 0 #032817)!important}
+body:has(#home.active) .stadium:after{content:""!important;position:absolute!important;z-index:4!important;left:50%!important;top:56%!important;width:clamp(115px,23vw,245px)!important;height:clamp(155px,32vh,300px)!important;transform:translate(-50%,-50%)!important;background:url("../../images/world-cup-trophy-pixel.svg") center/contain no-repeat!important;opacity:.98!important;filter:drop-shadow(7px 9px 0 #032817)!important}
 body:has(#home.active) .lights{display:block!important;position:absolute!important;inset:0!important;z-index:1!important;background:radial-gradient(ellipse at 4% 8%,#fff9d8 0 5px,transparent 15px),radial-gradient(ellipse at 96% 8%,#fff9d8 0 5px,transparent 15px)!important}
 body:has(#home.active) .lights:before{content:""!important;position:absolute!important;inset:0 0 auto!important;height:52%!important;background:linear-gradient(112deg,transparent 2%,#fff5 16%,transparent 29%),linear-gradient(248deg,transparent 2%,#fff5 16%,transparent 29%)!important}
-body:has(#home.active) .stands{display:block!important;position:absolute!important;z-index:2!important;left:-9%!important;right:-9%!important;top:9%!important;height:45%!important;bottom:auto!important;border-radius:0 0 50% 50%/0 0 22% 22%!important;background-color:#06472e!important;background-image:url("../images/stadium-flags-pixel.svg"),repeating-linear-gradient(0deg,#062f25 0 9px,#176747 9px 15px,#0a4931 15px 23px)!important;background-repeat:no-repeat,repeat!important;background-size:145% auto,100% 100%!important;background-position:center 4%,center!important;box-shadow:0 7px 0 #f4e9c2,0 14px 0 #062f25,0 24px 38px #001c10aa!important}
+body:has(#home.active) .stands{display:block!important;position:absolute!important;z-index:2!important;left:-9%!important;right:-9%!important;top:9%!important;height:45%!important;bottom:auto!important;border-radius:0 0 50% 50%/0 0 22% 22%!important;background-color:#06472e!important;background-image:url("../../images/stadium-flags-pixel.svg"),repeating-linear-gradient(0deg,#062f25 0 9px,#176747 9px 15px,#0a4931 15px 23px)!important;background-repeat:no-repeat,repeat!important;background-size:145% auto,100% 100%!important;background-position:center 4%,center!important;box-shadow:0 7px 0 #f4e9c2,0 14px 0 #062f25,0 24px 38px #001c10aa!important}
 body:has(#home.active) .crowd{display:block!important;position:absolute!important;inset:30% 0 4%!important;opacity:.95!important;background-image:radial-gradient(#ffe77a 2px,transparent 3px),radial-gradient(#ff766c 2px,transparent 3px),radial-gradient(#65dcff 2px,transparent 3px),radial-gradient(#fff 1.5px,transparent 2.5px)!important;background-size:23px 21px,31px 27px,37px 33px,17px 19px!important;background-position:0 0,7px 8px,14px 4px,3px 12px!important}
 body:has(#home.active) .pitch{display:block!important;position:absolute!important;z-index:3!important;left:-24%!important;right:-24%!important;top:39%!important;bottom:-37%!important;height:auto!important;clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)!important;transform:none!important;border-top:3px solid #fff4d5!important;background:repeating-linear-gradient(90deg,#087b43 0 12%,#118b4b 12% 24%)!important;box-shadow:0 -16px 38px #032c1d!important}
 body:has(#home.active) .pitch:before{content:""!important;position:absolute!important;left:30%!important;right:30%!important;top:9%!important;bottom:0!important;border:2px solid #f6f0d477!important;border-bottom:0!important;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)!important}
@@ -208,14 +208,14 @@ body:has(#home.active) .stadium:after{
   top:57%!important;
   width:clamp(175px,27vw,310px)!important;
   height:clamp(275px,48vh,440px)!important;
-  background-image:url("../images/world-cup-trophy-pixel.svg")!important;
+  background-image:url("../../images/world-cup-trophy-pixel.svg")!important;
   background-position:center bottom!important;
   background-size:contain!important;
   opacity:1!important;
   filter:drop-shadow(7px 9px 0 #032817)!important;
 }
 body:has(#home.active) .stands{
-  background-image:url("../images/stadium-flags-pixel.svg"),repeating-linear-gradient(0deg,#062f25 0 9px,#176747 9px 15px,#0a4931 15px 23px)!important;
+  background-image:url("../../images/stadium-flags-pixel.svg"),repeating-linear-gradient(0deg,#062f25 0 9px,#176747 9px 15px,#0a4931 15px 23px)!important;
   background-repeat:no-repeat,repeat!important;
   background-size:145% auto,100% 100%!important;
   background-position:center top,center!important;
