@@ -94,3 +94,29 @@ body:has(#home.active) .mode-card:hover,body:has(#home.active) .mode-card:focus-
  body:has(#home.active) .mode-grid{gap:6px!important}
  body:has(#home.active) .mode-card,body:has(#home.active) .mode-card:nth-child(n){border-width:3px!important;border-radius:4px!important;min-height:clamp(62px,8.5vh,78px)!important}
 }
+
+
+/* Compact fixed home dock: labels only, no layout movement while scrolling. */
+body:has(#home.active) .shell,
+body:has(#home.active) #home.active{overflow:hidden!important;overscroll-behavior:none!important}
+body:has(#home.active) .mode-groups{position:fixed!important;inset:auto 0 calc(env(safe-area-inset-bottom) + 60px)!important;width:min(760px,100%)!important;padding:0 12px!important;gap:8px!important;transform:none!important;left:50%!important;right:auto!important;translate:-50% 0!important}
+body:has(#home.active) .mode-section-head{display:none!important}
+body:has(#home.active) .mode-card,
+body:has(#home.active) .mode-card:nth-child(n){min-height:clamp(54px,7.5vh,70px)!important;padding:8px 5px!important;align-items:center!important;justify-content:center!important;text-align:center!important}
+body:has(#home.active) #home .mode-kicker,
+body:has(#home.active) #home .mode-card small,
+body:has(#home.active) #home .mode-card b{display:none!important}
+body:has(#home.active) #home .mode-card strong{font-size:clamp(6px,1.65vw,10px)!important;line-height:1.55!important;text-align:center!important;overflow-wrap:normal!important}
+body:has(#home.active) .utility-grid{position:fixed!important;inset:auto 0 0!important;min-height:calc(48px + env(safe-area-inset-bottom))!important;padding:4px 12px env(safe-area-inset-bottom)!important;box-sizing:border-box!important}
+body:has(#home.active) #home .utility-card{min-height:38px!important}
+body:has(#home.active) .home-sources{display:block!important;position:fixed!important;z-index:20!important;right:12px!important;top:calc(env(safe-area-inset-top) + 10px)!important;color:#fff!important;font:6px/1.4 "Press Start 2P"!important}
+body:has(#home.active) .home-sources>summary{list-style:none!important;cursor:pointer!important;padding:8px 10px!important;border:2px solid #fff!important;background:#073d2c!important;box-shadow:2px 3px 0 #032817!important}
+body:has(#home.active) .home-sources>summary::-webkit-details-marker{display:none!important}
+body:has(#home.active) .home-sources[open]::before{content:""!important;position:fixed!important;inset:0!important;z-index:-1!important;background:#00170dcc!important;backdrop-filter:blur(3px)!important}
+body:has(#home.active) .home-sources[open] .data-attribution{position:fixed!important;z-index:21!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:min( min(520px, calc(100vw - 36px)), 520px)!important;max-height:min(65vh,440px)!important;overflow:auto!important;padding:22px!important;box-sizing:border-box!important;border:4px solid #fff!important;background:#073d2c!important;color:#fff!important;box-shadow:6px 7px 0 #00170d!important;font:600 14px/1.55 "Barlow Condensed",sans-serif!important}
+body:has(#home.active) .home-sources[open]>summary{position:fixed!important;z-index:22!important;right:12px!important;top:calc(env(safe-area-inset-top) + 10px)!important}
+body:has(#home.active) .home-sources a{color:#ffe27a!important;text-decoration:underline!important}
+@media(max-width:600px){
+ body:has(#home.active) .mode-groups{bottom:calc(env(safe-area-inset-bottom) + 58px)!important;padding:0 10px!important}
+ body:has(#home.active) .mode-card,body:has(#home.active) .mode-card:nth-child(n){min-height:clamp(50px,7vh,62px)!important}
+}
