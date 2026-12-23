@@ -10,7 +10,7 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 22
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v7
@@ -24,8 +24,9 @@ jobs:
         run: npm install --no-save playwright
       - name: Install Chromium and WebKit on supported Ubuntu LTS
         run: npx playwright install --with-deps chromium webkit
-      - name: Test mobile gameplay and offline reload
-        run: npm run test:browser
+      - name: Test mobile gameplay and offline reload (stage diagnostics)
+        timeout-minutes: 18
+        run: timeout --signal=TERM --kill-after=30s 18m npm run test:browser
   edge-functions:
     runs-on: ubuntu-latest
     steps:
