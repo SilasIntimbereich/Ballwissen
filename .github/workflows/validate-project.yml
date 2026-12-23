@@ -24,9 +24,12 @@ jobs:
         run: npm install --no-save playwright
       - name: Install Chromium and WebKit on supported Ubuntu LTS
         run: npx playwright install --with-deps chromium webkit
-      - name: Test mobile gameplay and offline reload (stage diagnostics)
+      - name: Test mobile, desktop, Daily and WebKit gameplay
         timeout-minutes: 18
         run: timeout --signal=TERM --kill-after=30s 18m npm run test:browser
+      - name: Test service-worker offline reload separately
+        timeout-minutes: 2
+        run: timeout --signal=TERM --kill-after=10s 2m npm run test:offline
   edge-functions:
     runs-on: ubuntu-latest
     steps:
