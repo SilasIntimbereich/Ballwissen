@@ -31,11 +31,11 @@ try{
  await page.goto(origin,{waitUntil:"load"});
  await page.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
  // Never await serviceWorker.ready without a deadline: an install failure otherwise hangs forever.
- await page.waitForFunction(async()=>Boolean(await navigator.serviceWorker.getRegistration()),{timeout:10000});
+ await page.waitForFunction(()=>navigator.serviceWorker.getRegistrations().then(registrations=>registrations.length>0),null,{timeout:10000});
  const registration=await page.evaluate(async()=>{
   if(!("serviceWorker" in navigator))return {supported:false};
   const reg=await navigator.serviceWorker.getRegistration();
-  return {supported:true,registered:Boolean(reg),state:reg?.installing?.state||reg?.waiting?.state||reg?.active?.state||null};
+  return {supported:true,registered:Boolean(reg),state:reg?.installing?.state||reg?.waiting?.state||reg?.active?.state||null,controller:Boolean(navigator.serviceWorker.controller),url:location.href};
  });
  assert.equal(registration.supported,true,"this browser must support service workers");
  assert.equal(registration.registered,true,"the app must register sw.js on page load");
