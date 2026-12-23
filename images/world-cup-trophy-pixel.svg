@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400" shape-rendering="crispEdges">
+  <rect width="320" height="400" fill="none"/>
+  <!-- iconic cup silhouette: handles, bowl, stem and stepped plinth -->
+  <path fill="#8d641e" d="M92 42h136v18h18v54h-18v36h-18v18h-18v18h-18v36h18v18h18v18h36v18h18v36H56v-36h18v-18h36v-18h18v-18h18v-36h-18v-18h-18v-18H92v-18H74V60h18z"/>
+  <path fill="#f3d66f" d="M104 54h112v18h18v42h-18v30h-18v18h-18v18h-28v-18h-18v-18h-18v-30h-18V72h6z"/>
+  <path fill="#d9a83b" d="M92 72h12v42h18v30h18v18h18v18h-18v-18h-18v-18h-18v-30H92zM216 72h12v42h-18v30h-18v18h-18v18h18v-18h18v-18h18v-30h6z"/>
+  <path fill="#fff0a0" d="M116 66h72v12h-60v12h-12zM104 84h12v30h-12zM128 150h18v12h-18z"/>
+  <path fill="#9a6b22" d="M140 198h40v42h18v18h-76v-18h18z"/>
+  <path fill="#e6bb50" d="M146 198h28v42h18v12h-64v-12h18z"/>
+  <path fill="#6b4a1b" d="M104 258h112v18H92v18h136v-18h-12v-18z"/>
+  <path fill="#d8ad4c" d="M74 276h172v18H74zM56 294h208v30H56z"/>
+  <path fill="#f2d879" d="M68 300h184v12H68z"/>
+  <path fill="#8d641e" d="M44 324h232v18H44zM32 342h256v24H32z"/>
+  <path fill="#d6ad4f" d="M44 330h232v12H44zM38 348h244v12H38z"/>
+  <path fill="#fff0a0" d="M92 60h18v12H92zM210 60h18v12h-18zM80 306h160v6H80z"/>
+  <path fill="#3c2b16" d="M32 366h256v8H32z"/>
+</svg>
