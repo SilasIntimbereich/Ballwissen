@@ -11,10 +11,10 @@
 }
 body{background:var(--menu-bg)!important;color:var(--menu-cream)}
 body:has(#home.active) .stadium{background:var(--menu-bg)!important;background-image:linear-gradient(180deg,#0d3527 0%,#0a2e22 100%)!important}
-body:has(#home.active) .stadium:before,body:has(#home.active) body:has(#home.active) .stadium:after{animation:none!important}
+body:has(#home.active) .stadium:before,body:has(#home.active) body:has(#home.active) body:has(#home.active) .stadium:after{animation:none!important}
 body:has(#home.active) .stadium:before,body:has(#home.active) .lights:before,body:has(#home.active) .stands,body:has(#home.active) .crowd,body:has(#home.active) .pitch,body:has(#home.active) .scanlines{display:none!important}
 body:has(#home.active) .lights{opacity:0!important;background:none!important}
-.stadium:after{
+body:has(#home.active) .stadium:after{
  display:block!important;content:""!important;position:fixed!important;
  left:50%!important;top:51%!important;right:auto!important;bottom:auto!important;
  width:clamp(220px,34vw,420px)!important;height:clamp(270px,54vh,470px)!important;
@@ -99,7 +99,7 @@ body:has(#home.active) .lights{opacity:0!important;background:none!important}
  .utility-card small{font-size:10px!important}
  .utility-card b{font-size:5px!important}
  .local-play-panel{display:block!important}
- .stadium:after{width:230px!important;height:290px!important;opacity:.2!important;top:54%!important}
+ body:has(#home.active) .stadium:after{width:230px!important;height:290px!important;opacity:.2!important;top:54%!important}
 }
 @media(max-width:420px){
  #home.active{gap:8px}
@@ -109,7 +109,7 @@ body:has(#home.active) .lights{opacity:0!important;background:none!important}
  .mode-card small{font-size:9px!important}
  .mode-card b{font-size:4.5px!important}
  .utility-card small{font-size:9px!important}
- .stadium:after{width:210px!important;height:260px!important;opacity:.17!important}
+ body:has(#home.active) .stadium:after{width:210px!important;height:260px!important;opacity:.17!important}
 }
 @media(max-height:740px) and (min-width:600px){
  #home.active{gap:7px}
