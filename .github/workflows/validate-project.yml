@@ -30,6 +30,14 @@ jobs:
       - name: Test service-worker offline reload separately
         timeout-minutes: 2
         run: timeout --signal=TERM --kill-after=10s 2m npm run test:offline
+      - name: Upload home-menu visual review screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: home-menu-visual-review
+          path: artifacts/*.png
+          if-no-files-found: warn
+          retention-days: 7
   edge-functions:
     runs-on: ubuntu-latest
     steps:
