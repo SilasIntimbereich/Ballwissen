@@ -153,3 +153,12 @@ body:has(#home.active) .menu-main-button.future-main.icon-only svg{
  body:has(#home.active) .main-menu-grid{grid-template-rows:clamp(62px,7.6vh,70px) 40px!important}
  body:has(#home.active) .menu-main-button.future-main.icon-only svg{width:42px!important;height:42px!important;flex-basis:42px!important}
 }
+
+@media(max-height:700px){
+ body:has(#home.active) .main-menu-grid{grid-template-rows:48px 36px!important}
+ body:has(#home.active) .menu-main-button.future-main.icon-only svg{width:36px!important;height:36px!important;flex-basis:36px!important}
+}
+@media(max-height:700px) and (orientation:landscape){
+ body:has(#home.active) .main-menu-grid{grid-template-rows:43px 32px!important}
+ body:has(#home.active) .menu-main-button.future-main.icon-only svg{width:32px!important;height:32px!important;flex-basis:32px!important}
+}
