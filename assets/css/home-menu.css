@@ -162,3 +162,10 @@ body:has(#home.active) .menu-main-button.future-main.icon-only svg{
  body:has(#home.active) .main-menu-grid{grid-template-rows:43px 32px!important}
  body:has(#home.active) .menu-main-button.future-main.icon-only svg{width:32px!important;height:32px!important;flex-basis:32px!important}
 }
+
+/* Keep difficulty names readable at phone size instead of inheriting tiny arcade caption text. */
+body:has(#home.active) .mode-choice-panel .mode-card strong{
+ font:800 clamp(13px,1.9vw,17px)/1 "Barlow Condensed",sans-serif!important;
+ letter-spacing:.07em!important;text-shadow:1px 1px 0 #18251b!important;
+ margin:0!important;
+}
