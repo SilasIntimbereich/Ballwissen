@@ -67,8 +67,10 @@ try{
  assert.ok(Math.max(...sideJumpPhases)<2.4,"the side-stand wave must complete its stagger within one animation loop");
  for(let row=0;row<10;row++){
   const farRow=mainJumpPhases.slice(row*24,(row+1)*24);
-  const sideRow=sideJumpPhases.slice(row*6,(row+1)*6);
   assert.ok(farRow.every((phase,index)=>index===0||phase>farRow[index-1]),"far-stand wave timing must move from left to right");
+ }
+ for(let row=0;row<16;row++){
+  const sideRow=sideJumpPhases.slice(row*6,(row+1)*6);
   assert.ok(sideRow.every((phase,index)=>index===0||phase>sideRow[index-1]),"side-stand wave timing must move from left to right");
  }
  assert.ok(new Set(mainWavePhases).size>=24,"the far-stand La Ola must have staggered timing across the row");
