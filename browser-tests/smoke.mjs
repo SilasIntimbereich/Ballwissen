@@ -53,6 +53,14 @@ try{
  assert.equal((sideWaveMarkup.match(/<animate attributeName="visibility"/g)||[]).length,30,"side-stand spectators must switch between seated and raised-arm poses");
  const mainWavePhases=[...waveMarkup.matchAll(/begin="(-?[0-9.]+)s"/g)].map(match=>match[1]);
  const sideWavePhases=[...sideWaveMarkup.matchAll(/begin="(-?[0-9.]+)s"/g)].map(match=>match[1]);
+ const mainJumpPhases=[...waveMarkup.matchAll(/<animateTransform[^>]*begin="(-?[0-9.]+)s"/g)].map(match=>Number(match[1]));
+ const sideJumpPhases=[...sideWaveMarkup.matchAll(/<animateTransform[^>]*begin="(-?[0-9.]+)s"/g)].map(match=>Number(match[1]));
+ for(let row=0;row<3;row++){
+  const farRow=mainJumpPhases.slice(row*24,(row+1)*24);
+  const sideRow=sideJumpPhases.slice(row*5,(row+1)*5);
+  assert.ok(farRow.every((phase,index)=>index===0||phase>farRow[index-1]),"far-stand wave timing must move from left to right");
+  assert.ok(sideRow.every((phase,index)=>index===0||phase>sideRow[index-1]),"side-stand wave timing must move from left to right");
+ }
  assert.ok(new Set(mainWavePhases).size>=24,"the far-stand La Ola must have staggered timing across the row");
  assert.ok(new Set(sideWavePhases).size>=5,"the side-stand La Ola must have staggered timing across the row");
  const reducedMotionVisibility=await page.evaluate(()=>{document.body.classList.add("reduce-motion");const value=getComputedStyle(document.querySelector(".crowd-wave-art")).visibility;document.body.classList.remove("reduce-motion");return value;});
