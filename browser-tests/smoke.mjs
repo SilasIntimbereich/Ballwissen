@@ -19,6 +19,11 @@ const server=createServer(async(req,res)=>{
 });
 await new Promise(done=>server.listen(0,"127.0.0.1",done));
 const origin="http://127.0.0.1:"+server.address().port;
+const chooseMode=async(page,mode)=>{
+ const menu=mode.startsWith("daily-")?"daily":"practice";
+ await page.locator('[data-menu-toggle="'+menu+'"]').click();
+ await chooseMode(page,mode);
+};
 const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
 let webkitBrowser;
 try{
@@ -38,13 +43,13 @@ try{
  assert.equal(await page.locator("[data-mode]").count(),5,"the home menu must expose only the five retained game modes");
  assert.equal(await page.locator("[data-mode^='daily-']:not(:disabled)").count(),3);
  for(const [year,count] of [[2010,32],[2014,32],[2018,32],[2022,32],[2026,48]]){
-  await page.locator('[data-mode="easy"]').click();
+  await chooseMode(page,"easy");
   await page.locator("#year").selectOption(String(year));
   assert.equal(await page.locator(".team-button").count(),count,year+" must expose every team");
   await page.locator("#select [data-back]").click();
  }
  const openTeam=async(mode,year,name)=>{
-  await page.locator('[data-mode="'+mode+'"]').click();
+  await chooseMode(page,mode);
   await page.locator("#year").selectOption(String(year));
   await page.locator("#team-grid .team-button").getByText(name,{exact:true}).click();
   await page.waitForFunction(()=>document.querySelectorAll(".player-card").length>0);
@@ -115,7 +120,7 @@ try{
   assert.equal(await page.locator('[data-mode="practice"]').count(),0,"Practice must stay hidden from the home menu");
 assert.equal(await page.locator('[data-mode="tournament"]').count(),0,"Challenge must stay hidden from the home menu");
  const dailyStart=async tier=>{
-  await page.locator('[data-mode="daily-'+tier+'"]').click();
+  await chooseMode(page,"daily-"+tier);
   await page.waitForFunction(()=>document.querySelector("#game").classList.contains("active"));
   assert.ok(await page.locator(".player-card").count()>0,"Daily must load a squad");
  };
@@ -219,7 +224,7 @@ assert.equal(await page.locator('[data-mode="tournament"]').count(),0,"Challenge
  await timerPage.clock.install();
  await timerPage.goto(origin,{waitUntil:"domcontentloaded"});
  await timerPage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
- await timerPage.locator('[data-mode="easy"]').click();
+ await chooseMode(timerPage,"easy");
  await timerPage.locator("#year").selectOption("2018");
  await timerPage.locator("#team-grid .team-button").getByText("Argentina",{exact:true}).click();
  await timerPage.clock.fastForward(90_000);
@@ -239,7 +244,7 @@ assert.equal(await page.locator('[data-mode="tournament"]').count(),0,"Challenge
  // Return to the home menu before starting the background-time scenario.
  await timerPage.locator("#result-home").click();
  // Background time is charged when the page becomes visible again.
- await timerPage.locator('[data-mode="easy"]').click();
+ await chooseMode(timerPage,"easy");
  await timerPage.locator("#year").selectOption("2018");
  await timerPage.locator("#team-grid .team-button").getByText("Argentina",{exact:true}).click();
   await timerPage.evaluate(()=>Object.defineProperty(document,"hidden",{configurable:true,get:()=>window.__simulatedHidden}));
@@ -263,7 +268,7 @@ assert.equal(await page.locator('[data-mode="tournament"]').count(),0,"Challenge
  await offlineContext.setOffline(true);
  await offlinePage.reload({waitUntil:"domcontentloaded"});
  await offlinePage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
- await offlinePage.locator('[data-mode="easy"]').click();
+ await chooseMode(offlinePage,"easy");
  await offlinePage.locator("#year").selectOption("2018");
  await offlinePage.locator("#team-grid .team-button").getByText("Argentina",{exact:true}).click();
  await offlinePage.locator("#guess").fill("Messi");await offlinePage.locator("#guess").press("Enter");
@@ -299,7 +304,7 @@ assert.equal(await page.locator('[data-mode="tournament"]').count(),0,"Challenge
  await dailyTimerPage.clock.install();
  await dailyTimerPage.goto(origin,{waitUntil:"domcontentloaded"});
  await dailyTimerPage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
- await dailyTimerPage.locator('[data-mode="daily-legendary"]').click();
+ await chooseMode(dailyTimerPage,"daily-legendary");
  await dailyTimerPage.waitForFunction(()=>document.querySelector("#game").classList.contains("active"));
  assert.equal((await dailyTimerPage.locator("#game-team > span:last-child").textContent()).trim(),"MYSTERY SQUAD");
  await dailyTimerPage.clock.runFor(120_000);
@@ -317,7 +322,7 @@ assert.equal(await page.locator('[data-mode="tournament"]').count(),0,"Challenge
  perfectPage.on("pageerror",error=>perfectErrors.push(error.message));
  await perfectPage.goto(origin,{waitUntil:"domcontentloaded"});
  await perfectPage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
- await perfectPage.locator('[data-mode="easy"]').click();
+ await chooseMode(perfectPage,"easy");
  await perfectPage.locator("#year").selectOption("2018");
  await perfectPage.locator("#team-grid .team-button").getByText("France",{exact:true}).click();
  const perfectNames=await perfectPage.evaluate(async()=>{
@@ -337,7 +342,7 @@ assert.equal(await page.locator('[data-mode="tournament"]').count(),0,"Challenge
  assert.deepEqual(perfectErrors,[],"normal Perfect Run celebration must not throw runtime errors");
  await perfectContext.close();
 const openTeamOnPage=async(page,mode,year,name)=>{
- await page.locator('[data-mode="'+mode+'"]').click();
+ await chooseMode(page,mode);
  await page.locator("#year").selectOption(String(year));
  await page.locator("#team-grid .team-button").getByText(name,{exact:true}).click();
  await page.waitForFunction(()=>document.querySelectorAll(".player-card").length>0);
@@ -355,7 +360,7 @@ const openTeamOnPage=async(page,mode,year,name)=>{
  await lifecyclePage.locator("#guess").press("Enter");
  await lifecyclePage.waitForFunction(()=>document.querySelector("#score").textContent==="1");
  await lifecyclePage.locator("#game [data-back]").click();
- await lifecyclePage.locator('[data-mode="easy"]').click();
+ await chooseMode(lifecyclePage,"easy");
  await lifecyclePage.locator("#year").selectOption("2018");
  await lifecyclePage.locator("#team-grid .team-button").getByText("France",{exact:true}).click();
  await lifecyclePage.waitForFunction(()=>document.querySelectorAll(".player-card").length===23);
@@ -377,7 +382,7 @@ const openTeamOnPage=async(page,mode,year,name)=>{
  rapidPage.on("pageerror",error=>rapidErrors.push(error.message));
  await rapidPage.goto(origin,{waitUntil:"domcontentloaded"});
  await rapidPage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
- await rapidPage.locator('[data-mode="easy"]').click();
+ await chooseMode(rapidPage,"easy");
  await rapidPage.locator("#year").selectOption("2018");
  await rapidPage.locator("#team-grid .team-button").getByText("France",{exact:true}).click();
  const rapidNames=await rapidPage.evaluate(async()=>{
@@ -412,7 +417,7 @@ const openTeamOnPage=async(page,mode,year,name)=>{
   await dailyTimeoutPage.clock.install();
   await dailyTimeoutPage.goto(origin,{waitUntil:"domcontentloaded"});
   await dailyTimeoutPage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
-  await dailyTimeoutPage.locator('[data-mode="daily-'+tier+'"]').click();
+  await chooseMode(dailyTimeoutPage,"daily-"+tier);
   await dailyTimeoutPage.waitForFunction(()=>document.querySelector("#game").classList.contains("active"));
   for(let round=0;round<3;round++){
    await dailyTimeoutPage.clock.runFor(120_000);
@@ -435,7 +440,7 @@ const openTeamOnPage=async(page,mode,year,name)=>{
  await desktopPage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
  const homeOverflow=await desktopPage.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth);
  assert.equal(homeOverflow,false,"desktop home must not overflow horizontally");
- await desktopPage.locator('[data-mode="hard"]').click();
+ await chooseMode(desktopPage,"hard");
  await desktopPage.locator("#year").selectOption("2018");
  await desktopPage.locator("#team-grid .team-button").getByText("Argentina",{exact:true}).click();
  const gameOverflow=await desktopPage.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth);
