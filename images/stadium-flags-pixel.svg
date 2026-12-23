@@ -1,34 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" shape-rendering="crispEdges">
-  <title>Pixel-art stadium flags: Argentina, Brazil, France, Germany, Italy, Japan, Spain, England, Netherlands and United States</title>
-  <path fill="#071f18" opacity=".92" d="M0 44H1200V60H0Z"/>
-  <path fill="#d4b95d" opacity=".78" d="M0 60H1200V68H0Z"/>
-  <path d="M0 78H1200" stroke="#e0c76e" stroke-width="4"/>
-  <g stroke="#17251a" stroke-width="5">
-    <path d="M75 26V178M190 26V178M305 26V178M420 26V178M535 26V178M650 26V178M765 26V178M880 26V178M995 26V178M1110 26V178"/>
-  </g>
-  <g stroke="#102319" stroke-width="5">
-    <!-- Argentina -->
-    <g transform="translate(38 78)"><rect width="74" height="48" fill="#fff"/><path fill="#75aadb" d="M0 0H74V16H0ZM0 32H74V48H0Z"/><path fill="#f3c94f" stroke="none" d="M35 19h4v4h4v4h-4v4h-4v-4h-4v-4h4z"/></g>
-    <!-- Brazil -->
-    <g transform="translate(153 78)"><rect width="74" height="48" fill="#159447"/><path fill="#f6d447" stroke="none" d="M37 5 68 24 37 43 6 24Z"/><circle cx="37" cy="24" r="11" fill="#2454a4" stroke="none"/></g>
-    <!-- France -->
-    <g transform="translate(268 78)"><rect width="74" height="48" fill="#fff"/><path fill="#20469a" d="M0 0H25V48H0Z"/><path fill="#e33d49" d="M49 0H74V48H49Z"/></g>
-    <!-- Germany -->
-    <g transform="translate(383 78)"><rect width="74" height="48" fill="#e4c34d"/><path fill="#111" d="M0 0H74V16H0Z"/><path fill="#d83a3a" d="M0 16H74V32H0Z"/></g>
-    <!-- Italy -->
-    <g transform="translate(498 78)"><rect width="74" height="48" fill="#fff"/><path fill="#16834a" d="M0 0H25V48H0Z"/><path fill="#d83c43" d="M49 0H74V48H49Z"/></g>
-    <!-- Japan -->
-    <g transform="translate(613 78)"><rect width="74" height="48" fill="#fff"/><circle cx="37" cy="24" r="14" fill="#d7353c" stroke="none"/></g>
-    <!-- Spain -->
-    <g transform="translate(728 78)"><rect width="74" height="48" fill="#e9c33f"/><path fill="#c92f37" d="M0 0H74V12H0ZM0 36H74V48H0Z"/><path fill="#c92f37" d="M17 18h8v12h-8z" stroke="none"/></g>
-    <!-- England -->
-    <g transform="translate(843 78)"><rect width="74" height="48" fill="#fff"/><path fill="#d7353c" stroke="none" d="M30 0h14v48H30zM0 17h74v14H0z"/></g>
-    <!-- Netherlands -->
-    <g transform="translate(958 78)"><rect width="74" height="48" fill="#fff"/><path fill="#d7353c" d="M0 0H74V16H0Z"/><path fill="#21458e" d="M0 32H74V48H0Z"/></g>
-    <!-- United States -->
-    <g transform="translate(1073 78)"><rect width="74" height="48" fill="#fff"/><path fill="#d7353c" d="M0 0H74V6H0ZM0 12H74V18H0ZM0 24H74V30H0ZM0 36H74V42H0Z"/><rect width="32" height="25" fill="#24468b" stroke="none"/><g fill="#fff" stroke="none"><path d="M5 4h3v3H5zM13 4h3v3h-3zM21 4h3v3h-3zM5 12h3v3H5zM13 12h3v3h-3zM21 12h3v3h-3z"/></g></g>
-  </g>
-  <path fill="#102f23" opacity=".72" d="M0 158H1200V172H0Z"/>
-  <path fill="#d4b95d" opacity=".24" d="M0 188H1200V200H0Z"/>
-  <g fill="#e8c85e" opacity=".68"><path d="M20 220h12v12H20zM70 244h10v10H70zM130 218h12v12h-12zM210 246h10v10h-10zM280 220h12v12h-12zM350 244h10v10h-10zM430 218h12v12h-12zM500 246h10v10h-10zM580 220h12v12h-12zM650 244h10v10h-10zM730 218h12v12h-12zM800 246h10v10h-10zM880 220h12v12h-12zM950 244h10v10h-10zM1030 218h12v12h-12zM1100 246h10v10h-10zM1170 220h12v12h-12z"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 190" shape-rendering="crispEdges">
+<title>World Cup national flags hanging from the stadium roof</title>
+<path fill="#061f18" d="M0 0h1200v18H0z"/><path fill="#d9b95c" d="M0 18h1200v7H0z"/>
+<g stroke="#14281e" stroke-width="5" fill="none"><path d="M65 20v132M185 20v132M305 20v132M425 20v132M545 20v132M665 20v132M785 20v132M905 20v132M1025 20v132M1145 20v132"/></g>
+<g stroke="#15251d" stroke-width="4">
+<g transform="translate(28 54)"><rect width="74" height="48" fill="#fff"/><path fill="#75aadb" d="M0 0h74v16H0zM0 32h74v16H0z"/><path fill="#e9bb43" stroke="none" d="M35 17h4v5h5v4h-5v5h-4v-5h-5v-4h5z"/></g>
+<g transform="translate(148 54)"><rect width="74" height="48" fill="#159447"/><path fill="#f6d447" stroke="none" d="M37 5 68 24 37 43 6 24z"/><circle cx="37" cy="24" r="11" fill="#2454a4" stroke="none"/></g>
+<g transform="translate(268 54)"><rect width="74" height="48" fill="#fff"/><path fill="#20469a" d="M0 0h25v48H0z"/><path fill="#e33d49" d="M49 0h25v48H49z"/></g>
+<g transform="translate(388 54)"><rect width="74" height="48" fill="#e4c34d"/><path fill="#111" d="M0 0h74v16H0z"/><path fill="#d83a3a" d="M0 16h74v16H0z"/></g>
+<g transform="translate(508 54)"><rect width="74" height="48" fill="#fff"/><path fill="#16834a" d="M0 0h25v48H0z"/><path fill="#d83c43" d="M49 0h25v48H49z"/></g>
+<g transform="translate(628 54)"><rect width="74" height="48" fill="#fff"/><circle cx="37" cy="24" r="14" fill="#d7353c" stroke="none"/></g>
+<g transform="translate(748 54)"><rect width="74" height="48" fill="#e9c33f"/><path fill="#c92f37" d="M0 0h74v12H0zM0 36h74v12H0z"/></g>
+<g transform="translate(868 54)"><rect width="74" height="48" fill="#fff"/><path fill="#d7353c" stroke="none" d="M30 0h14v48H30zM0 17h74v14H0z"/></g>
+<g transform="translate(988 54)"><rect width="74" height="48" fill="#fff"/><path fill="#d7353c" d="M0 0h74v16H0z"/><path fill="#21458e" d="M0 32h74v16H0z"/></g>
+<g transform="translate(1108 54)"><rect width="74" height="48" fill="#fff"/><path fill="#d7353c" d="M0 0h74v6H0zM0 12h74v6H0zM0 24h74v6H0zM0 36h74v6H0z"/><rect width="32" height="25" fill="#24468b" stroke="none"/></g>
+</g>
+<path fill="#082e22" d="M0 151h1200v12H0z"/><path fill="#d7bb68" d="M0 163h1200v5H0z"/>
 </svg>
