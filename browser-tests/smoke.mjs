@@ -54,9 +54,9 @@ try{
  await page.locator(".crowd-wave-art").evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
  assert.equal(await page.locator(".crowd-wave-art").evaluateAll(images=>images.every(image=>image.naturalWidth>0)),true,"all crowd-wave artwork must load");
  const waveMarkup=await page.evaluate(async()=>await (await fetch("./images/stadium-crowd-wave.svg")).text());
- assert.equal((waveMarkup.match(/<animateTransform/g)||[]).length,240,"the far stand must contain 72 independently timed pixel spectators");
+ assert.equal((waveMarkup.match(/<animateTransform/g)||[]).length,240,"the far stand must contain 240 independently timed pixel spectators");
  const sideWaveMarkup=await page.evaluate(async()=>await (await fetch("./images/stadium-side-crowd-wave.svg")).text());
- assert.equal((sideWaveMarkup.match(/<animateTransform/g)||[]).length,96,"each side stand must contain 15 independently timed pixel spectators");
+ assert.equal((sideWaveMarkup.match(/<animateTransform/g)||[]).length,96,"each side stand must contain 96 independently timed pixel spectators");
  assert.equal((waveMarkup.match(/<animate attributeName="visibility"/g)||[]).length,480,"far-stand spectators must switch between seated and raised-arm poses");
  assert.equal((sideWaveMarkup.match(/<animate attributeName="visibility"/g)||[]).length,192,"side-stand spectators must switch between seated and raised-arm poses");
  const mainWavePhases=[...waveMarkup.matchAll(/begin="(-?[0-9.]+)s"/g)].map(match=>match[1]);
