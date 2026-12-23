@@ -120,6 +120,7 @@ try{
   assert.equal(await alert.locator(".rarity-burst i").count(),counts[tier],"particle count must scale sharply with player rarity");
  };
  await openTeam("easy",2018,"France");
+ assert.equal((await page.locator("#game-mode").textContent()).trim(),"PRACTICE EASY","the Easy submenu must be labelled as Practice Easy in-game");
  assert.equal((await page.locator("#game-team > span:last-child").textContent()).trim(),"France");
  assert.equal((await page.locator("#game-team > .pixel-flag").count()),1,"team headers must show the country flag separately from the accessible name");
  assert.match((await page.locator("#game-tournament").textContent()).trim(),/WORLD CUP 2018/);
@@ -164,6 +165,7 @@ try{
  assert.equal((await page.locator("#local-best").textContent()).trim(),"43%");
  await page.locator("#stats [data-back]").click();
  await openTeam("hard",2018,"Argentina");
+ assert.equal((await page.locator("#game-mode").textContent()).trim(),"PRACTICE HARD","the Hard submenu must be labelled as Practice Hard in-game");
  assert.equal((await page.locator(".player-hint").first().textContent()).trim(),"HIDDEN PLAYER");
  await page.locator("#guess").fill("Messi");await page.locator("#guess").press("Enter");
  await page.waitForFunction(()=>document.querySelector(".player-card.found .player-name")?.textContent==="Lionel Messi");
