@@ -61,3 +61,5 @@ jobs:
 # Recheck all ten pitch-marking paths in the responsive stadium test.
 
 # Validate the final dense side-stand crowd and offline precache.
+
+# Verify the final simplified World Cup trophy artwork and pixel rendering.
