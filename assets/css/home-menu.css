@@ -138,3 +138,18 @@ body:has(#home.active) #home .utility-card{
 body:has(#home.active) #home .utility-card:focus-visible{
  outline:2px dashed #fff4d8!important;outline-offset:5px!important;
 }
+
+/* Give the far-stand wave its own top layer so the central spectators stay visible behind the cup. */
+body:has(#home.active) .stands>.crowd-wave-far{
+ position:absolute!important;z-index:6!important;inset:auto 2% 2% 2%!important;
+ width:96%!important;height:48%!important;object-fit:fill!important;
+ image-rendering:pixelated!important;pointer-events:none!important;
+}
+body:has(#home.active) .main-menu-grid{grid-template-rows:clamp(62px,8vh,78px) 44px!important}
+body:has(#home.active) .menu-main-button.future-main.icon-only svg{
+ width:48px!important;height:48px!important;flex-basis:48px!important;
+}
+@media(max-width:600px){
+ body:has(#home.active) .main-menu-grid{grid-template-rows:clamp(62px,7.6vh,70px) 40px!important}
+ body:has(#home.active) .menu-main-button.future-main.icon-only svg{width:42px!important;height:42px!important;flex-basis:42px!important}
+}
