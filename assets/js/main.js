@@ -114,7 +114,7 @@ async function startGame(selected){
  dailyState=null;mode=mode==="hard"?"hard":"easy";team=selected;
  resetGameView();
  setTeamLabel($("#game-team"),team.id,team.name);$("#game-tournament").textContent="WORLD CUP "+team.year;
- $("#game-mode").textContent=practiceOnly?"PRACTICE · NO TIMER":mode==="easy"?"NORMAL EASY":"NORMAL HARD";
+ $("#game-mode").textContent=practiceOnly?(mode==="easy"?"PRACTICE EASY · NO TIMER":"PRACTICE HARD · NO TIMER"):mode==="easy"?"NORMAL EASY":"NORMAL HARD";
  $("#game-heading").textContent="NAME THE SQUAD";show("game");clearInterval(tick);updateTimer();
  if(!Array.isArray(team.players)||!team.players.length){
   $("#online-message").textContent="This squad's local roster could not be loaded. Return to the menu and refresh the app.";
@@ -312,7 +312,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncClock(
 $("#result-home").onclick=()=>{if(dailyState){if(dailyState.current<3){startDailyTeam(dailyState.current+1);return;}if(!dailyState.finalShown){finishDailyOverall();return;}}dailyState=null;clearInterval(tick);document.querySelectorAll(".mode-choice-panel").forEach(panel=>{panel.hidden=true;});document.querySelectorAll("[data-menu-toggle]").forEach(toggle=>toggle.setAttribute("aria-expanded","false"));show("home");};
 document.querySelectorAll("[data-back]").forEach(button=>button.onclick=()=>{clearInterval(tick);tick=null;deadlineAt=0;dailyState=null;show("home");});
 $("#year").onchange=renderTeams;
-document.querySelectorAll("[data-mode]").forEach(button=>button.onclick=()=>{const selected=button.dataset.mode;if(selected.startsWith("daily")){startDaily(selected);return;}practiceOnly=selected==="practice";mode=selected==="hard"?"hard":"easy";show("select");renderTeams();});
+document.querySelectorAll("[data-mode]").forEach(button=>button.onclick=()=>{const selected=button.dataset.mode;if(selected.startsWith("daily")){startDaily(selected);return;}practiceOnly=true;mode=selected==="hard"?"hard":"easy";show("select");renderTeams();});
 const allTeams=Object.values(tournaments).flat();
 const dailyCounts={common:0,niche:0,legendary:0};
 allTeams.filter(item=>!dailyExclusions.has(item.id)&&item.players.length).forEach(item=>{
