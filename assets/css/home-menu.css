@@ -292,3 +292,20 @@ body:has(#home.active) .stadium:after{
  .mode-card,.mode-card:nth-child(n){min-height:76px!important;padding:10px 7px!important}
  .mode-card strong{font-size:8px!important}
 }
+
+
+/* World Cup atmosphere: a pixel-art flag line frames the trophy without covering it. */
+body:has(#home.active) .stadium:before{
+  content:""!important;display:block!important;position:fixed!important;
+  inset:0 0 auto 0!important;height:clamp(220px,42vh,360px)!important;
+  background:url("../images/stadium-flags-pixel.svg") center top / min(100vw,1200px) auto no-repeat!important;
+  opacity:.9!important;filter:drop-shadow(0 5px 0 rgba(4,24,15,.7))!important;
+  pointer-events:none!important;animation:none!important;z-index:0!important;
+}
+body:has(#home.active) .stadium:after{z-index:1!important}
+@media(max-width:760px){
+  body:has(#home.active) .stadium:before{
+    height:clamp(150px,30vh,230px)!important;
+    background-size:100vw auto!important;opacity:.82!important;
+  }
+}
