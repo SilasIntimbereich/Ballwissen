@@ -44,6 +44,12 @@ document.querySelectorAll("[data-menu-toggle]").forEach(button => {
   });
 });
 
+document.querySelectorAll("[data-back]").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".mode-choice-panel").forEach(panel => { panel.hidden = true; });
+    document.querySelectorAll("[data-menu-toggle]").forEach(toggle => toggle.setAttribute("aria-expanded", "false"));
+  });
+});
 document.querySelectorAll("[data-open-screen]").forEach(button => {
   button.addEventListener("click", () => {
     if (button.dataset.openScreen === "stats") renderStats();
