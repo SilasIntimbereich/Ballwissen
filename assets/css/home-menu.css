@@ -79,3 +79,9 @@ body:has(#home.active) .side-stand:before{content:""!important;position:absolute
 body:has(#home.active) .stadium-flags{position:absolute!important;z-index:5!important;top:20%!important;left:1.5%!important;right:1.5%!important;height:clamp(54px,9vw,112px)!important;background:url("../../images/stadium-flags-pixel.svg") center top/100% 100% no-repeat!important;image-rendering:pixelated!important;filter:drop-shadow(0 4px 0 #062b20)!important;pointer-events:none!important}
 @media(min-width:760px){body:has(#home.active) .stadium-flags{top:18%!important;left:1%!important;right:1%!important;height:clamp(82px,8vw,126px)!important}}
 @media(max-width:600px){body:has(#home.active) .stadium-flags{top:20%!important;left:0!important;right:0!important;height:clamp(52px,13vw,78px)!important}}
+
+/* Animated pixel spectators: a continuous left-to-right stadium wave. */
+body:has(#home.active) .crowd-wave-art{position:absolute!important;z-index:6!important;inset:0!important;width:100%!important;height:100%!important;object-fit:fill!important;image-rendering:pixelated!important;pointer-events:none!important}
+body:has(#home.active) .stands .crowd{overflow:hidden!important}
+body:has(#home.active) .side-stand .crowd-wave-art{opacity:.9!important;filter:saturate(.9)!important}
+@media(prefers-reduced-motion:reduce){body:has(#home.active) .crowd-wave-art{visibility:hidden!important}}
