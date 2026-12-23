@@ -201,3 +201,33 @@ body:has(#home.active) .menu-main-button.future-main.icon-only svg{
 body:has(#home.active) .menu-main-button.future-main.icon-only:disabled{
   opacity:1!important;filter:saturate(.82)!important;
 }
+
+
+/* Trophy podium and stronger center-circle-to-stands perspective. */
+body:has(#home.active) .stadium:after{
+  top:57%!important;
+  width:clamp(175px,27vw,310px)!important;
+  height:clamp(275px,48vh,440px)!important;
+  background-image:url("../images/world-cup-trophy-pixel.svg")!important;
+  background-position:center bottom!important;
+  background-size:contain!important;
+  opacity:1!important;
+  filter:drop-shadow(7px 9px 0 #032817)!important;
+}
+body:has(#home.active) .stands{
+  background-image:url("../images/stadium-flags-pixel.svg"),repeating-linear-gradient(0deg,#062f25 0 9px,#176747 9px 15px,#0a4931 15px 23px)!important;
+  background-repeat:no-repeat,repeat!important;
+  background-size:145% auto,100% 100%!important;
+  background-position:center top,center!important;
+}
+body:has(#home.active) .pitch{
+  background:repeating-linear-gradient(90deg,#087541 0 12%,#0b8246 12% 24%)!important;
+  border-top:4px solid #f5efd0!important;
+}
+@media(max-width:600px){
+  body:has(#home.active) .stadium:after{
+    top:58%!important;
+    width:clamp(175px,49vw,245px)!important;
+    height:clamp(250px,42vh,330px)!important;
+  }
+}
