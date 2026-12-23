@@ -40,7 +40,7 @@ body:has(#home.active) .stadium:after {
   position:absolute!important;
   z-index:7!important;
   left:50%!important;
-  top:21%!important;
+  top:29%!important;
   width:clamp(205px,29vw,350px)!important;
   height:clamp(290px,48vh,455px)!important;
   transform:translateX(-50%)!important;
@@ -498,9 +498,9 @@ body:has(#home.active) .home-sources a {color:#ffe27a!important;text-decoration:
   body:has(#home.active) .crowd {top:47%!important}
   body:has(#home.active) .pitch {top:42%!important;left:-32%!important;right:-32%!important}
   body:has(#home.active) .stadium:after {
-    top:19%!important;
+    top:29%!important;
     width:clamp(270px,25vw,390px)!important;
-    height:clamp(370px,54vh,510px)!important;
+    height:clamp(340px,43vh,455px)!important;
   }
   body:has(#home.active) .mode-groups,
   body:has(#home.active) .utility-grid {width:min(520px,calc(100vw - 48px))!important}
@@ -513,7 +513,7 @@ body:has(#home.active) .home-sources a {color:#ffe27a!important;text-decoration:
   body:has(#home.active) .crowd {top:44%!important}
   body:has(#home.active) .pitch {top:42%!important;left:-55%!important;right:-55%!important;bottom:-48%!important}
   body:has(#home.active) .stadium:after {
-    top:23%!important;
+    top:29%!important;
     width:clamp(190px,52vw,265px)!important;
     height:clamp(270px,40vh,340px)!important;
   }
@@ -534,7 +534,7 @@ body:has(#home.active) .home-sources a {color:#ffe27a!important;text-decoration:
   body:has(#home.active) #home .hero {top:calc(env(safe-area-inset-top) + 12px)!important}
   body:has(#home.active) #home .hero h1 {font-size:clamp(9px,1.7vw,13px)!important;line-height:1.4!important}
   body:has(#home.active) .stadium:after {
-    top:18%!important;
+    top:29%!important;
     height:clamp(220px,39vh,300px)!important;
     width:clamp(160px,24vw,245px)!important;
   }
