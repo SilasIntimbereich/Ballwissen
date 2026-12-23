@@ -518,3 +518,27 @@ body:has(#home.active) .stadium:after{
  body:has(#home.active) .pitch{background-size:100% 100%,3px 100%,3px 100%,100% 100%,100% 100%!important}
  body:has(#home.active) .stadium:after{top:57%!important;width:clamp(145px,40vw,205px)!important;height:clamp(215px,32vh,275px)!important}
 }
+
+/* Trophy is the hero: larger, sharper and visually separated from the pitch. */
+body:has(#home.active) .stadium:after{
+  top:51%!important;
+  width:clamp(210px,31vw,330px)!important;
+  height:clamp(315px,47vh,455px)!important;
+  background:url("../../images/world-cup-trophy-pixel.svg") center bottom/contain no-repeat!important;
+  opacity:1!important;
+  filter:drop-shadow(0 5px 0 #42280f) drop-shadow(0 12px 13px #001c12bb)!important;
+}
+@media(max-width:600px){
+ body:has(#home.active) .stadium:after{
+  top:50%!important;
+  width:clamp(205px,55vw,270px)!important;
+  height:clamp(300px,43vh,365px)!important;
+ }
+}
+@media(max-height:700px){
+ body:has(#home.active) .stadium:after{
+  top:48%!important;
+  height:clamp(260px,42vh,330px)!important;
+  width:clamp(185px,42vw,245px)!important;
+ }
+}
