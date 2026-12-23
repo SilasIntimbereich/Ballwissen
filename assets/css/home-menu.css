@@ -1,238 +1,113 @@
-/* FOOTBALL ARCADE home menu
-   One source of truth for the home screen. Gameplay screens keep styles.css. */
-:root{
-  --arcade-green:#087b3e;
-  --arcade-deep:#064a2b;
-  --arcade-gold:#f4d978;
-  --arcade-ink:#082b1c;
-}
-body:has(#home.active){
-  background:#087b3e;
-  color:#fff8df;
-  overflow-x:hidden;
-}
+/* FOOTBALL ARCADE home screen: stadium-first, connected arcade controls */
+:root{--stadium-green:#087b3e;--stadium-deep:#043b25;--arcade-gold:#ffe47a}
+body:has(#home.active){background:#087b3e;color:#fff8df;overflow-x:hidden}
 body:has(#home.active) .stadium{
-  position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
-  background:
-    linear-gradient(180deg,rgba(4,73,39,.2),rgba(4,73,39,.08) 45%,rgba(2,45,28,.32)),
-    repeating-linear-gradient(90deg,#087b3e 0 12.5%,#0b8543 12.5% 25%);
+ position:fixed;inset:0;z-index:0;display:block;overflow:hidden;pointer-events:none;
+ background:linear-gradient(180deg,#087d40 0%,#087d40 33%,#075c35 56%,#06452d 100%);
 }
 body:has(#home.active) .stadium:before{
-  content:"";position:absolute;inset:0 0 auto;height:34vh;opacity:.95;
-  background:
-    radial-gradient(ellipse at 5% 8%,#fff5cf 0 3px,transparent 7px),
-    radial-gradient(ellipse at 95% 8%,#fff5cf 0 3px,transparent 7px),
-    linear-gradient(110deg,transparent 5%,#fff2 18%,transparent 29%),
-    linear-gradient(250deg,transparent 5%,#fff2 18%,transparent 29%);
+ content:"";position:absolute;inset:0 0 auto;height:43%;
+ background:
+  radial-gradient(ellipse at 5% 13%,#fff5ce 0 3px,transparent 8px),
+  radial-gradient(ellipse at 95% 13%,#fff5ce 0 3px,transparent 8px),
+  linear-gradient(110deg,transparent 5%,#fff3 18%,transparent 30%),
+  linear-gradient(250deg,transparent 5%,#fff3 18%,transparent 30%),
+  repeating-linear-gradient(0deg,#073b2c 0 9px,#176747 9px 14px,#0b4b32 14px 22px);
+ clip-path:polygon(0 0,100% 0,100% 78%,85% 100%,15% 100%,0 78%);
+ box-shadow:0 15px 0 #f1d77d;
 }
 body:has(#home.active) .stadium:after{
-  content:"";position:absolute;left:50%;top:48%;width:clamp(230px,32vw,390px);
-  height:clamp(290px,55vh,490px);transform:translate(-50%,-50%);
-  background:url("../images/world-cup-trophy-pixel.svg") center/contain no-repeat;
-  opacity:.27;filter:drop-shadow(7px 9px 0 #03391f);
+ content:"";position:absolute;left:50%;top:54%;width:clamp(210px,34vw,390px);height:clamp(260px,48vh,470px);
+ transform:translate(-50%,-50%);background:url("../images/world-cup-trophy-pixel.svg") center/contain no-repeat;
+ opacity:.58;filter:drop-shadow(7px 9px 0 #03391f);
 }
-body:has(#home.active) .stands{
-  display:block;position:absolute;left:-8%;right:-8%;bottom:16%;height:34%;
-  border-radius:50% 50% 0 0/18% 18% 0 0;
-  background:repeating-linear-gradient(0deg,#073b2c 0 8px,#176747 8px 13px,#0b4b32 13px 20px);
-  transform:perspective(850px) rotateX(-11deg);
-  box-shadow:0 -5px 0 #e7d48a,0 -12px 0 #073b2c,0 -20px 34px #001c10aa;
+body:has(#home.active) .lights{
+ position:absolute;inset:0;opacity:1;
+ background:radial-gradient(ellipse at 4% 8%,#fff9d8 0 4px,transparent 12px),radial-gradient(ellipse at 96% 8%,#fff9d8 0 4px,transparent 12px);
 }
-body:has(#home.active) .crowd{
-  display:block;inset:7% 3% 8%;opacity:.9;
-  background-image:radial-gradient(#ffe77a 1.5px,transparent 2.6px),radial-gradient(#ff766c 1.5px,transparent 2.7px),radial-gradient(#65dcff 1.5px,transparent 2.7px),radial-gradient(#fff 1px,transparent 2px);
-  background-size:19px 17px,27px 23px,31px 29px,13px 19px;
-  background-position:0 0,7px 8px,14px 4px,3px 12px;
+body:has(#home.active) .lights:before{
+ content:"";position:absolute;inset:0 0 auto;height:34%;
+ background:linear-gradient(112deg,transparent 7%,#fff3 18%,transparent 30%),linear-gradient(248deg,transparent 7%,#fff3 18%,transparent 30%);
 }
-body:has(#home.active) .pitch{
-  display:block;position:absolute;left:-12%;right:-12%;bottom:-45%;height:66%;
-  background:repeating-linear-gradient(90deg,#087b43 0 12%,#15904d 12% 24%);
-  transform:perspective(560px) rotateX(38deg);
-  border-top:4px solid #e8dfad;box-shadow:0 -18px 40px #032c1d;
-}
-body:has(#home.active) .pitch:before{border-color:#e8dfad66}
-body:has(#home.active) .pitch-line{background:#e8dfad55}
-body:has(#home.active) .scanlines{opacity:.08}
-body:has(#home.active) .shell{
-  position:relative;z-index:1;width:min(1120px,100%);min-height:100svh;
-  padding:clamp(8px,1.8vh,18px) clamp(12px,3vw,34px) 12px;
-  display:flex;flex-direction:column;
-}
-body:has(#home.active) .topbar{
-  position:relative;display:flex;align-items:center;justify-content:center;
-  min-height:34px;padding:0 0 7px;border:0;
-}
-body:has(#home.active) .brand{display:none}
-body:has(#home.active) .top-tag{
-  color:#ffe78a;text-align:center;font:8px/1.5 "Press Start 2P";
-  text-shadow:2px 2px #07351f;margin:0;
-}
-body:has(#home.active) .topbar:after{
-  content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);
-  width:min(94%,650px);height:clamp(34px,6vh,58px);
-  background:url("../images/stadium-flags-pixel.svg") center/contain no-repeat;
-  image-rendering:pixelated;pointer-events:none;z-index:3;
-}
-body:has(#home.active) #home.active{
-  display:flex;flex:1 0 auto;flex-direction:column;justify-content:flex-start;
-  gap:clamp(8px,1.4vh,14px);padding:clamp(40px,7vh,68px) 0 0;
-  min-height:0;animation:none;
-}
-body:has(#home.active) #home .hero{
-  position:relative;padding:0 0 clamp(7px,1.5vh,14px);text-align:center;
-}
-body:has(#home.active) #home .hero:before{display:none}
-body:has(#home.active) #home .hero .eyebrow{display:none}
-body:has(#home.active) #home .hero h1{
-  margin:0;font:clamp(13px,2.4vw,23px)/1.65 "Press Start 2P";
-  letter-spacing:-.04em;color:#fff8df;
-  text-shadow:3px 3px 0 #07351f,5px 5px 0 #032817;
-}
-body:has(#home.active) #home .hero h1 span{
-  color:#ffe27a;background:none;filter:none;
-  text-shadow:3px 3px 0 #5a3510,5px 5px 0 #032817;
-}
-body:has(#home.active) #home .hero-copy{display:none}
-body:has(#home.active) .mode-groups{
-  display:grid;grid-template-columns:1fr;gap:clamp(9px,1.5vh,15px);
-  width:100%;max-width:980px;margin:0 auto;
-}
-body:has(#home.active) .mode-section{
-  min-width:0;padding:0;background:transparent;border:0;box-shadow:none;
-}
-body:has(#home.active) .mode-section-head{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  margin:0 0 7px;padding:0 2px;color:#ffe27a;border:0;
-  font:8px/1.5 "Press Start 2P";text-shadow:2px 2px #07351f;
-}
+body:has(#home.active) .stands{position:absolute;left:-5%;right:-5%;top:14%;bottom:auto;height:32%;display:block;
+ border-radius:0 0 50% 50%/0 0 15% 15%;background:repeating-linear-gradient(0deg,#062f25 0 7px,#176747 7px 12px,#0a4931 12px 19px);
+ box-shadow:0 6px 0 #f1d77d,0 13px 0 #073b2c,0 22px 35px #001c10aa}
+body:has(#home.active) .crowd{position:absolute;inset:4% 3% 12%;opacity:.9;
+ background-image:radial-gradient(#ffe77a 1.5px,transparent 2.6px),radial-gradient(#ff766c 1.5px,transparent 2.7px),radial-gradient(#65dcff 1.5px,transparent 2.7px),radial-gradient(#fff 1px,transparent 2px);
+ background-size:19px 17px,27px 23px,31px 29px,13px 19px;background-position:0 0,7px 8px,14px 4px,3px 12px}
+body:has(#home.active) .pitch{position:absolute;left:-12%;right:-12%;bottom:-27%;height:53%;display:block;
+ background:repeating-linear-gradient(90deg,#087b43 0 12%,#15904d 12% 24%);transform:perspective(560px) rotateX(35deg);
+ border-top:4px solid #e8dfad;box-shadow:0 -18px 40px #032c1d}
+body:has(#home.active) .pitch:before{content:"";position:absolute;inset:12% 24%;border:2px solid #e8dfad66;border-bottom:0}
+body:has(#home.active) .pitch-line{position:absolute;left:50%;top:12%;height:88%;width:2px;background:#e8dfad55}
+body:has(#home.active) .scanlines{opacity:.07}
+body:has(#home.active) .shell{position:relative;z-index:1;width:min(1120px,100%);min-height:100svh;padding:clamp(8px,1.8vh,18px) clamp(12px,3vw,34px) 12px;display:flex;flex-direction:column}
+body:has(#home.active) .topbar{min-height:12px;padding:0;border:0;justify-content:center}
+body:has(#home.active) .brand,body:has(#home.active) .top-tag{display:none!important}
+body:has(#home.active) #home.active{display:flex;flex:1 0 auto;flex-direction:column;justify-content:flex-start;gap:clamp(12px,2vh,22px);padding:clamp(12px,2vh,20px) 0 0;min-height:0;animation:none}
+body:has(#home.active) #home .hero{position:relative;padding:0 0 5px;text-align:center}
+body:has(#home.active) #home .hero:before,body:has(#home.active) #home .hero .eyebrow,body:has(#home.active) #home .hero-copy{display:none}
+body:has(#home.active) #home .hero h1{margin:0;font:clamp(13px,2.4vw,23px)/1.55 "Press Start 2P";letter-spacing:-.04em;color:#fff8df;text-shadow:3px 3px #07351f,5px 5px #032817}
+body:has(#home.active) #home .hero h1 span{color:#ffe27a;background:none;filter:none;text-shadow:3px 3px #5a3510,5px 5px #032817}
+body:has(#home.active) .mode-groups{display:grid;grid-template-columns:1fr;gap:clamp(17px,2.8vh,28px);width:100%;max-width:980px;margin:0 auto}
+body:has(#home.active) .mode-section{min-width:0;padding:0;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+body:has(#home.active) .mode-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;padding:0 2px;color:#ffe27a;background:none;border:0;font:8px/1.5 "Press Start 2P";text-shadow:2px 2px #07351f}
 body:has(#home.active) .mode-section-head small{color:#fff4c4;font:7px/1.4 "Press Start 2P"}
-body:has(#home.active) .mode-grid{display:grid;max-width:none;margin:0;gap:clamp(7px,1.2vw,12px)}
+body:has(#home.active) .mode-grid{display:grid;max-width:none;margin:0;gap:0;filter:drop-shadow(5px 6px 0 #032817)}
 body:has(#home.active) .daily-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 body:has(#home.active) .normal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-body:has(#home.active) .mode-card,
-body:has(#home.active) .mode-card:nth-child(n){
-  grid-column:auto;position:relative;display:flex;flex-direction:column;align-items:flex-start;
-  justify-content:center;min-width:0;min-height:clamp(88px,12vh,116px);
-  padding:12px clamp(8px,1.4vw,16px);overflow:hidden;
-  color:#fff;border:3px solid #fff4bd;border-radius:0;
-  outline:2px solid #07351f;outline-offset:-6px;
-  clip-path:polygon(0 9px,9px 9px,9px 0,calc(100% - 9px) 0,calc(100% - 9px) 9px,100% 9px,100% calc(100% - 9px),calc(100% - 9px) calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,9px calc(100% - 9px),0 calc(100% - 9px));
-  box-shadow:5px 5px 0 #032817,inset 0 0 0 2px #ffffff38;
-  backdrop-filter:none;-webkit-backdrop-filter:none;
-  transition:transform .12s steps(2,end),filter .12s steps(2,end),box-shadow .12s steps(2,end);
-}
-body:has(#home.active) .daily-grid .mode-card:nth-child(1),
-body:has(#home.active) .normal-grid .mode-card:nth-child(1){background:#00a94f}
-body:has(#home.active) .daily-grid .mode-card:nth-child(2){background:#075fe8}
-body:has(#home.active) .daily-grid .mode-card:nth-child(3){background:#f06b00}
-body:has(#home.active) .normal-grid .mode-card:nth-child(2){background:#7628d9}
-body:has(#home.active) #home .mode-card:before{
-  content:"";position:absolute;inset:6px;border:1px solid #ffffff70;
-  pointer-events:none;z-index:0;background:linear-gradient(135deg,#ffffff18,transparent 42%);
-}
+body:has(#home.active) .mode-card,body:has(#home.active) .mode-card:nth-child(n){
+ position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;min-height:clamp(100px,13vh,126px);
+ margin:0;padding:12px clamp(8px,1.4vw,16px);overflow:hidden;color:#fff;border:3px solid currentColor;border-radius:0;
+ outline:0;box-shadow:inset 0 0 0 2px #ffffff38;backdrop-filter:none;-webkit-backdrop-filter:none;
+ clip-path:polygon(0 8px,8px 8px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 8px),0 calc(100% - 8px));
+ transition:filter .12s steps(2,end),transform .12s steps(2,end)}
+body:has(#home.active) .daily-grid .mode-card:nth-child(1){background:#f2c51c;color:#fff2a1;border-color:#fff18a}
+body:has(#home.active) .daily-grid .mode-card:nth-child(2){background:#f07812;color:#ffd29a;border-color:#ffc06d}
+body:has(#home.active) .daily-grid .mode-card:nth-child(3){background:#d93632;color:#ffaaa1;border-color:#ff8c83}
+body:has(#home.active) .normal-grid .mode-card:nth-child(1){background:#e83f9b;color:#ffb8e0;border-color:#ffb8e0}
+body:has(#home.active) .normal-grid .mode-card:nth-child(2){background:#1267df;color:#9ac8ff;border-color:#9ac8ff}
+body:has(#home.active) .mode-card+.mode-card{margin-left:-3px}
+body:has(#home.active) #home .mode-card:before{content:"";position:absolute;inset:6px;border:1px solid #ffffff80;pointer-events:none;z-index:0;background:linear-gradient(135deg,#ffffff22,transparent 42%)}
 body:has(#home.active) #home .mode-card:after{display:none}
-body:has(#home.active) #home .mode-kicker{
-  display:block;position:relative;z-index:1;margin:0 0 5px;
-  color:#fff8d8;font:7px/1.35 "Press Start 2P";text-shadow:2px 2px #082b1c;
-}
-body:has(#home.active) #home .mode-card strong{
-  position:relative;z-index:1;display:block;margin:0;
-  color:#fff;font:clamp(9px,1.1vw,12px)/1.65 "Press Start 2P";
-  text-shadow:2px 2px 0 #092719,3px 3px 0 #092719;overflow-wrap:anywhere;
-}
-body:has(#home.active) #home .mode-card small{
-  position:relative;z-index:1;display:block;margin-top:4px;
-  color:#fff;font:700 clamp(11px,1.2vw,14px)/1.15 "Barlow Condensed",sans-serif;
-  text-shadow:1px 1px #092719;
-}
-body:has(#home.active) #home .mode-card b{
-  position:relative;z-index:1;margin-top:7px;padding:0;
-  color:#fff5a8;font:7px/1.4 "Press Start 2P";text-shadow:1px 1px #092719;
-}
-body:has(#home.active) #home .mode-card i{color:#fff;font-style:normal}
-body:has(#home.active) #home .mode-card:hover,
-body:has(#home.active) #home .mode-card:focus-visible{
-  transform:translate(-2px,-2px);filter:brightness(1.12) saturate(1.12);
-  box-shadow:7px 7px 0 #032817,0 0 0 2px #fff;
-}
-body:has(#home.active) #home .mode-card:focus-visible{outline:3px solid #fff;outline-offset:3px}
-body:has(#home.active) #home .mode-card:active{
-  transform:translate(3px,3px);box-shadow:2px 2px 0 #032817;
-}
-body:has(#home.active) .utility-grid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:clamp(8px,1.2vw,12px);width:100%;max-width:980px;margin:clamp(5px,1vh,10px) auto 0;
-}
-body:has(#home.active) #home .utility-card,
-body:has(#home.active) #home .utility-card:nth-child(n){
-  display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:12px;
-  min-width:0;min-height:clamp(58px,8vh,76px);padding:9px 12px;
-  color:#fff;border:3px solid #e7d38a;border-radius:0;background:#123d2b;
-  box-shadow:4px 4px 0 #032817;clip-path:polygon(0 7px,7px 7px,7px 0,calc(100% - 7px) 0,calc(100% - 7px) 7px,100% 7px,100% calc(100% - 7px),calc(100% - 7px) calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,7px calc(100% - 7px),0 calc(100% - 7px));
-}
-body:has(#home.active) #home .utility-icon{
-  grid-row:span 2;color:#ffe27a;font:10px "Press Start 2P";
-}
-body:has(#home.active) #home .utility-card strong{
-  color:#fff;font:8px/1.5 "Press Start 2P";
-}
-body:has(#home.active) #home .utility-card small{
-  color:#dcebdc;font:600 13px/1.2 "Barlow Condensed",sans-serif;
-}
-body:has(#home.active) #home .utility-card b{display:none}
+body:has(#home.active) #home .mode-kicker{display:block;position:relative;z-index:1;margin:0 0 6px;color:#fff;font:6px/1.4 "Press Start 2P";text-shadow:2px 2px #241b18}
+body:has(#home.active) #home .mode-card strong{position:relative;z-index:1;display:block;margin:0;color:#fff;font:clamp(8px,1.1vw,12px)/1.6 "Press Start 2P";text-shadow:2px 2px #241b18;overflow-wrap:anywhere}
+body:has(#home.active) #home .mode-card small{position:relative;z-index:1;display:block;margin-top:5px;color:#fff;font:700 clamp(11px,1.2vw,14px)/1.15 "Barlow Condensed",sans-serif;text-shadow:1px 1px #241b18}
+body:has(#home.active) #home .mode-card b{position:relative;z-index:1;margin-top:7px;color:#fff;font:6px/1.4 "Press Start 2P";text-shadow:1px 1px #241b18}
+body:has(#home.active) #home .mode-card:hover,body:has(#home.active) #home .mode-card:focus-visible{filter:brightness(1.13) saturate(1.12);transform:translateY(-2px);z-index:2}
+body:has(#home.active) #home .mode-card:active{transform:translateY(2px)}
+body:has(#home.active) .utility-grid{display:flex;justify-content:center;gap:12px;width:100%;max-width:980px;margin:clamp(10px,1.5vh,16px) auto 0}
+body:has(#home.active) #home .utility-card,body:has(#home.active) #home .utility-card:nth-child(n){
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:112px;min-height:78px;padding:10px 16px;
+ color:#fff;border:2px solid #f4d978;border-radius:0;background:#0b5636;box-shadow:4px 4px 0 #032817;clip-path:polygon(0 7px,7px 7px,7px 0,calc(100% - 7px) 0,calc(100% - 7px) 7px,100% 7px,100% calc(100% - 7px),calc(100% - 7px) calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,7px calc(100% - 7px),0 calc(100% - 7px))}
+body:has(#home.active) #home .utility-icon{display:block;width:25px;height:25px;color:#ffe27a}
+body:has(#home.active) #home .utility-icon svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}
+body:has(#home.active) #home .utility-card strong{color:#fff;font:7px/1.5 "Press Start 2P";text-align:center}
+body:has(#home.active) #home .utility-card small,body:has(#home.active) #home .utility-card b{display:none}
 body:has(#home.active) #home .local-play-panel{display:none}
-body:has(#home.active) #home .home-footer{
-  display:flex;justify-content:center;gap:10px;flex-wrap:wrap;
-  margin:clamp(8px,1.5vh,16px) 0 0;padding:0;color:#ffe27a;
-  font:7px/1.5 "Press Start 2P";text-align:center;text-shadow:2px 2px #07351f;
-}
-body:has(#home.active) .site-footer{
-  margin-top:5px;padding-top:4px;text-align:center;color:#fff0bd;
-  font:7px/1.4 "Press Start 2P";
-}
+body:has(#home.active) #home .home-footer{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:clamp(8px,1.5vh,16px) 0 0;padding:0;color:#ffe27a;font:7px/1.5 "Press Start 2P";text-align:center;text-shadow:2px 2px #07351f}
+body:has(#home.active) .site-footer{margin-top:5px;padding-top:4px;text-align:center;color:#fff0bd;font:7px/1.4 "Press Start 2P"}
 body:has(#home.active) .data-sources{margin:4px auto 0;color:#fff}
-body:has(#home.active) .data-sources summary{
-  display:inline-block;padding:3px 8px;border:1px solid #e7d38a;
-  color:#ffe27a;font:7px "Press Start 2P";cursor:pointer;
-}
+body:has(#home.active) .data-sources summary{display:inline-block;padding:3px 8px;border:1px solid #e7d38a;color:#ffe27a;font:7px "Press Start 2P";cursor:pointer}
 body:has(#home.active) .data-attribution{font:11px/1.4 "Barlow Condensed",sans-serif}
 @media(max-width:600px){
  body:has(#home.active) .shell{padding:7px 12px 9px}
- body:has(#home.active) .topbar{min-height:25px;padding-bottom:3px}
- body:has(#home.active) .top-tag{font-size:7px}
- body:has(#home.active) .topbar:after{height:clamp(30px,5vh,43px);width:100%}
- body:has(#home.active) #home.active{padding-top:clamp(36px,6.2vh,52px);gap:clamp(7px,1.1vh,10px)}
- body:has(#home.active) #home .hero{padding-bottom:4px}
+ body:has(#home.active) .topbar{min-height:4px}
+ body:has(#home.active) #home.active{padding-top:8px;gap:clamp(12px,2vh,18px)}
  body:has(#home.active) #home .hero h1{font-size:clamp(12px,3.3vw,16px);line-height:1.55}
- body:has(#home.active) .mode-section-head{font-size:7px;margin-bottom:5px}
+ body:has(#home.active) .mode-section-head{font-size:7px;margin-bottom:7px}
  body:has(#home.active) .mode-section-head small{font-size:6px}
- body:has(#home.active) .mode-grid{gap:6px}
- body:has(#home.active) .mode-card,body:has(#home.active) .mode-card:nth-child(n){
-   min-height:clamp(82px,10.5vh,96px);padding:8px 6px;border-width:3px;
- }
+ body:has(#home.active) .mode-card,body:has(#home.active) .mode-card:nth-child(n){min-height:clamp(90px,11vh,106px);padding:8px 6px;border-width:3px}
  body:has(#home.active) #home .mode-kicker{font-size:6px}
  body:has(#home.active) #home .mode-card strong{font-size:clamp(8px,2.4vw,10px);line-height:1.55}
  body:has(#home.active) #home .mode-card small{font-size:12px;line-height:1.1}
  body:has(#home.active) #home .mode-card b{font-size:6px}
- body:has(#home.active) .utility-grid{gap:6px;margin-top:4px}
- body:has(#home.active) #home .utility-card{min-height:58px;padding:7px 8px;column-gap:8px}
- body:has(#home.active) #home .utility-card strong{font-size:7px}
- body:has(#home.active) #home .utility-card small{font-size:12px}
- body:has(#home.active) #home .home-footer{font-size:6px;margin-top:7px}
- body:has(#home.active) .stadium:after{width:230px;height:300px;top:51%;opacity:.24}
-}
-@media(max-width:380px){
- body:has(#home.active) #home .mode-card small{font-size:11px}
+ body:has(#home.active) .utility-grid{gap:10px;margin-top:5px}
+ body:has(#home.active) #home .utility-card{min-width:104px;min-height:70px;padding:8px 12px}
  body:has(#home.active) #home .utility-card strong{font-size:6px}
- body:has(#home.active) #home .utility-card small{font-size:11px}
+ body:has(#home.active) .stadium:after{width:220px;height:290px;top:56%;opacity:.52}
+ body:has(#home.active) .crowd{inset:4% 3% 12%}
 }
-@media(max-height:740px){
- body:has(#home.active) #home.active{gap:6px;padding-top:34px}
- body:has(#home.active) #home .hero{padding-bottom:2px}
- body:has(#home.active) .mode-card,body:has(#home.active) .mode-card:nth-child(n){min-height:70px}
- body:has(#home.active) .utility-grid{margin-top:2px}
- body:has(#home.active) #home .home-footer{display:none}
-}
-@media(prefers-reduced-motion:reduce){
- body:has(#home.active) #home .mode-card,body:has(#home.active) #home .utility-card{transition:none}
-}
+@media(max-width:380px){body:has(#home.active) #home .mode-card small{font-size:11px}body:has(#home.active) #home .utility-card strong{font-size:6px}}
+@media(max-height:740px){body:has(#home.active) #home.active{gap:9px;padding-top:6px}body:has(#home.active) #home .mode-card{min-height:76px}body:has(#home.active) #home .home-footer{display:none}}
+@media(prefers-reduced-motion:reduce){body:has(#home.active) #home .mode-card,body:has(#home.active) #home .utility-card{transition:none}}
