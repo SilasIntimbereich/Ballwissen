@@ -1,30 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 360" role="img" aria-labelledby="title desc" shape-rendering="crispEdges">
-<title id="title">FIFA World Cup trophy in pixel art</title>
-<desc id="desc">A simple, recognizable pixel-art rendering of the gold FIFA World Cup trophy, with its globe, sculpted rising figures, and dark green base.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 440" role="img" aria-labelledby="title desc" shape-rendering="crispEdges">
+<title id="title">FIFA World Cup trophy, pixel-art rendering</title>
+<desc id="desc">The recognisable FIFA World Cup trophy: a round globe held aloft by two intertwined stylised human figures, rising from a two-tier green malachite base, rendered with restrained pixel edges.</desc>
 <defs>
- <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#98601b"/><stop offset=".22" stop-color="#e4b83f"/><stop offset=".48" stop-color="#fff0a0"/><stop offset=".72" stop-color="#d89a2c"/><stop offset="1" stop-color="#875019"/></linearGradient>
- <linearGradient id="base" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#06402f"/><stop offset=".5" stop-color="#16805b"/><stop offset="1" stop-color="#032d23"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2=".15"><stop stop-color="#96601c"/><stop offset=".23" stop-color="#d49a32"/><stop offset=".48" stop-color="#fff0a0"/><stop offset=".72" stop-color="#e0aa3e"/><stop offset="1" stop-color="#895018"/></linearGradient>
+ <linearGradient id="green" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#06402f"/><stop offset=".45" stop-color="#24825d"/><stop offset="1" stop-color="#063426"/></linearGradient>
 </defs>
-<!-- simple pixel silhouette of the official trophy form -->
-<ellipse cx="120" cy="345" rx="66" ry="8" fill="#001b13" opacity=".55"/>
+<ellipse cx="100" cy="427" rx="66" ry="8" fill="#001b13" opacity=".6"/>
 <!-- globe -->
-<circle cx="120" cy="68" r="48" fill="#8d591c"/>
-<circle cx="120" cy="64" r="46" fill="url(#gold)" stroke="#ffe99a" stroke-width="3"/>
-<path d="M92 37h13v-6h13v6h8v8h-7v9h-8v10h-8v-7h-7V49h-7zM132 31h13v7h9v10h-6v8h-9v8h-7v-8h-6V43h6zM133 75h11v-6h9v9h-5v9h-8v8h-7v-8h-6v-8h6z" fill="#b67a26" opacity=".85"/>
-<path d="M89 46h8v-6h15" fill="none" stroke="#fff5c3" stroke-width="4"/>
-<!-- two rising, merged sculpted supports, kept as one clean trophy silhouette -->
-<path d="M96 105h48l-4 14 9 13-5 16-11 13-6 20 9 17 10 16-5 15-15 8h-12l-15-8-5-15 10-16 9-17-6-20-11-13-5-16 9-13z" fill="url(#gold)" stroke="#754719" stroke-width="3"/>
-<path d="M95 111l-15-8-10-12-3-14 8-7 9 5 5 14 11 8 11 8 4 13-8 9zM145 111l15-8 10-12 3-14-8-7-9 5-5 14-11 8-11 8-4 13 8 9z" fill="url(#gold)" stroke="#754719" stroke-width="3"/>
-<path d="M88 83l-5-9 5-4 6 8 3 12M152 83l5-9-5-4-6 8-3 12" fill="none" stroke="#fff0a0" stroke-width="4"/>
-<path d="M110 121l10 7 10-7-3 20 7 17-8 16 4 18-10 12-10-12 4-18-8-16 7-17z" fill="#f9d66b" opacity=".75"/>
-<!-- collar and stem -->
-<path d="M96 218h48l-5 15h-38z" fill="url(#gold)" stroke="#70451a" stroke-width="3"/>
-<path d="M105 232h30l-4 23h-22z" fill="url(#gold)" stroke="#70451a" stroke-width="3"/>
-<path d="M99 252h42v13H99z" fill="#9d671f" stroke="#694018" stroke-width="3"/>
-<!-- green malachite base -->
-<path d="M88 265h64l12 12v48l-12 12H88l-12-12v-48z" fill="url(#base)" stroke="#062b21" stroke-width="4"/>
-<path d="M84 277h72v5H84zM84 318h72v5H84z" fill="#72b58a" opacity=".6"/>
-<rect x="98" y="289" width="44" height="19" fill="#073b2c" stroke="#d7b45a" stroke-width="2"/>
-<path d="M105 295h30v2h-30zM109 301h22v2h-22z" fill="#e7c56a"/>
-<path d="M81 333h78v8H81z" fill="#d3a64a" stroke="#4b3419" stroke-width="2"/>
+<circle cx="100" cy="61" r="48" fill="#8d581d"/>
+<circle cx="100" cy="57" r="46" fill="url(#gold)" stroke="#ffed9a" stroke-width="3"/>
+<!-- simplified raised land forms, not lettering or decoration -->
+<path d="M76 25h13v-6h10v7h9v8h-7v9h-8v8h-8v-7h-7v-8h-6zM116 22h12v7h8v9h-6v8h-8v9h-7v-8h-7v-9h8zM116 65h10v-6h9v9h-6v9h-8v8h-7v-8h-6v-8h8z" fill="#a96f25" opacity=".9"/>
+<path d="M68 44h10v-7h13M119 18h8v7h8" fill="none" stroke="#fff4bd" stroke-width="3"/>
+<!-- left raised figure: arm reaches the globe, body twists into the shared stem -->
+<path d="M72 112 62 103 54 88 55 72 62 65 69 70 68 83 75 94 87 101 91 113 85 125 77 119Z" fill="url(#gold)" stroke="#754719" stroke-width="2"/>
+<path d="M70 121 58 133 57 150 66 168 78 184 82 204 75 225 65 245 68 267 82 289 88 311 81 334 75 355 82 374 100 382 111 373 107 357 101 341 108 322 119 301 119 278 108 255 100 235 105 214 118 195 123 176 115 157 100 143 94 126 86 119Z" fill="url(#gold)" stroke="#754719" stroke-width="3"/>
+<!-- right raised figure, intertwined with the left -->
+<path d="M128 112 138 103 146 88 145 72 138 65 131 70 132 83 125 94 113 101 109 113 115 125 123 119Z" fill="url(#gold)" stroke="#754719" stroke-width="2"/>
+<path d="M130 121 142 133 143 150 134 168 122 184 118 204 125 225 135 245 132 267 118 289 112 311 119 334 125 355 118 374 100 382 89 373 93 357 99 341 92 322 81 301 81 278 92 255 100 235 95 214 82 195 77 176 85 157 100 143 106 126 114 119Z" fill="url(#gold)" stroke="#754719" stroke-width="3"/>
+<!-- highlights define the characteristic rising spiral -->
+<path d="M67 143 77 157 91 171 98 188 92 208 82 229 84 247 97 268 105 291 99 314 91 337" fill="none" stroke="#fff0a0" stroke-width="5"/>
+<path d="M133 143 123 157 109 171 102 188 108 208 118 229 116 247 103 268 95 291 101 314 109 337" fill="none" stroke="#9b621f" stroke-width="5"/>
+<path d="M82 372h36l-4 14H86z" fill="url(#gold)" stroke="#70451a" stroke-width="2"/>
+<!-- two green malachite bands and gold foot -->
+<path d="M72 385h56l9 8v22l-9 8H72l-9-8v-22z" fill="url(#green)" stroke="#062b21" stroke-width="3"/>
+<path d="M69 393h62v4H69zM69 411h62v4H69z" fill="#72b58a" opacity=".7"/>
+<path d="M84 399h32v9H84z" fill="#073b2c" stroke="#d8b45b" stroke-width="1.5"/>
+<path d="M91 402h18v2H91zM94 406h12v1H94z" fill="#e7c56a"/>
+<path d="M67 423h66v7H67z" fill="#d3a64a" stroke="#4b3419" stroke-width="2"/>
 </svg>
