@@ -67,6 +67,8 @@ try{
  await page.locator('[data-mode="easy"]').click();
  await page.locator("#year").selectOption("2018");
  await page.locator("#team-grid .team-button").getByText("Argentina",{exact:true}).click();
+ await page.locator(".crowd-wave-art").first().evaluate(image=>image.decode());
+ assert.equal(await page.locator(".crowd-wave-art").evaluateAll(images=>images.every(image=>image.complete&&image.naturalWidth>0)),true,"all stadium crowd images must remain available offline");
  await page.locator("#guess").fill("Messi");
  await page.locator("#guess").press("Enter");
  await page.waitForFunction(()=>document.querySelector("#score").textContent==="1");
