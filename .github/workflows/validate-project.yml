@@ -1,4 +1,4 @@
-name: Validate FOOTBALL ARCADE
+name: Validate WORLD CUP BALL KNOWLEDGE
 on:
   push:
     branches: [main, v4-arcade-menu-pass]
