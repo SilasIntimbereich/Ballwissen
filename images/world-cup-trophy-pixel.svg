@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400" shape-rendering="crispEdges">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 470" shape-rendering="crispEdges">
   <rect width="320" height="400" fill="none"/>
   <!-- iconic cup silhouette: handles, bowl, stem and stepped plinth -->
   <path fill="#8d641e" d="M92 42h136v18h18v54h-18v36h-18v18h-18v18h-18v36h18v18h18v18h36v18h18v36H56v-36h18v-18h36v-18h18v-18h18v-36h-18v-18h-18v-18H92v-18H74V60h18z"/>
@@ -14,4 +14,11 @@
   <path fill="#d6ad4f" d="M44 330h232v12H44zM38 348h244v12H38z"/>
   <path fill="#fff0a0" d="M92 60h18v12H92zM210 60h18v12h-18zM80 306h160v6H80z"/>
   <path fill="#3c2b16" d="M32 366h256v8H32z"/>
+  <!-- stepped presentation podium: the cup stands on the pitch, not floating above it -->
+  <path fill="#062d20" d="M56 374h208v16h16v16h-16v16H56v-16H40v-16h16z"/>
+  <path fill="#f1d36a" d="M64 374h192v12H64zM56 390h208v12H56z"/>
+  <path fill="#b77c28" d="M72 402h176v28H72z"/>
+  <path fill="#e5b84c" d="M64 430h192v12H64zM48 442h224v16H48z"/>
+  <path fill="#fff0a0" d="M72 378h176v4H72zM64 394h192v4H64zM56 446h208v4H56z"/>
+  <path fill="#3c2b16" d="M48 458h224v8H48z"/>
 </svg>
