@@ -144,6 +144,10 @@ body:has(#home.active) .pitch {
   clip-path:polygon(36% 0,64% 0,100% 100%,0 100%)!important;
   border:0!important;
   background:
+    linear-gradient(#f6f0d9,#f6f0d9) 35.5% 0/2px 19px no-repeat,
+    linear-gradient(90deg,#e84a45 0 72%,transparent 72%) 35.5% 0/13px 7px no-repeat,
+    linear-gradient(#f6f0d9,#f6f0d9) 64.5% 0/2px 19px no-repeat,
+    linear-gradient(90deg,transparent 0 28%,#e84a45 28%) 64.5% 0/13px 7px no-repeat,
     radial-gradient(ellipse 24% 14% at 50% 100%,transparent 91%,#f6f0d9 94% 96%,transparent 98%),
     linear-gradient(#f6f0d9,#f6f0d9) 35.5% 0/3px 100% no-repeat,
     linear-gradient(#f6f0d9,#f6f0d9) 64.5% 0/3px 100% no-repeat,
