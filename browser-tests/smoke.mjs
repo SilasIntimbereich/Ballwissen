@@ -63,7 +63,8 @@ try{
   assert.equal(await alert.locator(".rarity-burst i").count(),counts[tier],"particle count must scale sharply with player rarity");
  };
  await openTeam("easy",2018,"France");
- assert.equal((await page.locator("#game-team > span:last-child").textContent()).trim(),"France");\n assert.equal((await page.locator("#game-team > .pixel-flag").count()),1,"team headers must show the country flag separately from the accessible name");
+ assert.equal((await page.locator("#game-team > span:last-child").textContent()).trim(),"France");
+ assert.equal((await page.locator("#game-team > .pixel-flag").count()),1,"team headers must show the country flag separately from the accessible name");
  assert.match((await page.locator("#game-tournament").textContent()).trim(),/WORLD CUP 2018/);
  assert.equal(await page.locator(".player-card").count(),23);
  assert.equal(await page.locator("#guess").isEnabled(),true);
