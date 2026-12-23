@@ -22,7 +22,7 @@ const origin="http://127.0.0.1:"+server.address().port;
 const chooseMode=async(page,mode)=>{
  const menu=mode.startsWith("daily-")?"daily":"practice";
  await page.locator('[data-menu-toggle="'+menu+'"]').click();
- await chooseMode(page,mode);
+ await page.locator('[data-mode="'+mode+'"]').click();
 };
 const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
 let webkitBrowser;
@@ -283,7 +283,7 @@ assert.equal(await page.locator('[data-mode="tournament"]').count(),0,"Challenge
  webkitPage.on("pageerror",error=>webkitErrors.push(error.message));
  await webkitPage.goto(origin,{waitUntil:"domcontentloaded"});
  await webkitPage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
- await webkitPage.locator('[data-mode="easy"]').click();
+ await chooseMode(webkitPage,"easy");
  await webkitPage.locator("#year").selectOption("2018");
  await webkitPage.locator("#team-grid .team-button").getByText("Argentina",{exact:true}).click();
  await webkitPage.locator("#guess").fill("Messi");await webkitPage.locator("#guess").press("Enter");
