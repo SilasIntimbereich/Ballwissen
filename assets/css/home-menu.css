@@ -248,7 +248,7 @@ body:has(#home.active) .stands:before{
   image-rendering:pixelated!important;filter:drop-shadow(0 3px 0 #062b20)!important;
 }
 body:has(#home.active) .crowd{
-  z-index:2!important;inset:27% 2% 5%!important;opacity:.92!important;
+  z-index:2!important;inset:48% 2% 5%!important;opacity:.92!important;
   background-image:radial-gradient(#ffe77a 2px,transparent 3px),radial-gradient(#ff766c 2px,transparent 3px),radial-gradient(#65dcff 2px,transparent 3px),radial-gradient(#fff 1.5px,transparent 2.5px)!important;
   background-size:23px 21px,31px 27px,37px 33px,17px 19px!important;
 }
