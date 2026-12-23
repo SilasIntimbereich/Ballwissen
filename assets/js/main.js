@@ -309,7 +309,7 @@ $("#guess-form").addEventListener("submit",async event=>{
 });
 $("#give-up").onclick=()=>finish(true).catch(error=>{$("#feedback").textContent=error.message||"Could not finish this round.";$("#give-up").disabled=false;});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncClock();});
-$("#result-home").onclick=()=>{if(dailyState){if(dailyState.current<3){startDailyTeam(dailyState.current+1);return;}if(!dailyState.finalShown){finishDailyOverall();return;}}dailyState=null;clearInterval(tick);show("home");};
+$("#result-home").onclick=()=>{if(dailyState){if(dailyState.current<3){startDailyTeam(dailyState.current+1);return;}if(!dailyState.finalShown){finishDailyOverall();return;}}dailyState=null;clearInterval(tick);document.querySelectorAll(".mode-choice-panel").forEach(panel=>{panel.hidden=true;});document.querySelectorAll("[data-menu-toggle]").forEach(toggle=>toggle.setAttribute("aria-expanded","false"));show("home");};
 document.querySelectorAll("[data-back]").forEach(button=>button.onclick=()=>{clearInterval(tick);tick=null;deadlineAt=0;dailyState=null;show("home");});
 $("#year").onchange=renderTeams;
 document.querySelectorAll("[data-mode]").forEach(button=>button.onclick=()=>{const selected=button.dataset.mode;if(selected.startsWith("daily")){startDaily(selected);return;}practiceOnly=selected==="practice";mode=selected==="hard"?"hard":"easy";show("select");renderTeams();});
