@@ -10,10 +10,10 @@
   --menu-line:#66816c;
 }
 body{background:var(--menu-bg)!important;color:var(--menu-cream)}
-.stadium{background:var(--menu-bg)!important;background-image:linear-gradient(180deg,#0d3527 0%,#0a2e22 100%)!important}
-.stadium:before,.stadium:after{animation:none!important}
-.stadium:before,.lights:before,.stands,.crowd,.pitch,.scanlines{display:none!important}
-.lights{opacity:0!important;background:none!important}
+body:has(#home.active) .stadium{background:var(--menu-bg)!important;background-image:linear-gradient(180deg,#0d3527 0%,#0a2e22 100%)!important}
+body:has(#home.active) .stadium:before,body:has(#home.active) body:has(#home.active) .stadium:after{animation:none!important}
+body:has(#home.active) .stadium:before,body:has(#home.active) .lights:before,body:has(#home.active) .stands,body:has(#home.active) .crowd,body:has(#home.active) .pitch,body:has(#home.active) .scanlines{display:none!important}
+body:has(#home.active) .lights{opacity:0!important;background:none!important}
 .stadium:after{
  display:block!important;content:""!important;position:fixed!important;
  left:50%!important;top:51%!important;right:auto!important;bottom:auto!important;
@@ -120,6 +120,49 @@ body{background:var(--menu-bg)!important;color:var(--menu-cream)}
  .local-play-panel{padding:4px 2px!important}
 }
 @media(prefers-reduced-motion:reduce){.mode-card,.utility-card{transition:none!important}}
+
+/* Country flags: compact pixel-framed badges in selection and game header. */
+.pixel-flag{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:1.55em;height:1.15em;margin-right:.55em;font-family:system-ui,sans-serif;font-size:1.12em;line-height:1;border:1px solid #c8c4a0;border-radius:3px 1px 3px 1px;background:#0a2118;box-shadow:1px 1px 0 #04160f;image-rendering:pixelated;vertical-align:-.08em}
+.team-button-name{display:flex;align-items:center;gap:0}
+.game-meta #game-team{display:flex;align-items:center;justify-content:center;gap:0}
+.game-meta #game-team .pixel-flag{font-size:1.35em}
+.team-button{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.team-button small{margin-left:0}
+/* Keep reveal animations and the stadium motion visible outside the home screen. */
+#game.active .rarity-alert{position:relative;z-index:2;display:flex}
+#game.active .rarity-alert.hidden{display:none!important}
+#game.active .rarity-alert.is-active{animation:player-alert-in .48s steps(4,end) both}
+#game.active .roster{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;align-content:start}
+#game.active .player-card{min-height:42px;padding:6px 7px;gap:6px;border-radius:6px 2px 6px 2px;box-shadow:1px 2px 0 #061e16}
+#game.active .player-number{font-size:6px;flex:0 0 auto}
+#game.active .player-name{font-size:clamp(11px,1.15vw,14px);line-height:1.12;overflow-wrap:anywhere}
+#game.active .player-hint{font-size:clamp(9px,.9vw,11px);line-height:1.1;margin-top:2px}
+#game.active .player-rarity{font-size:5px;margin-top:2px}
+#game.active .game-title{margin:12px 0 8px}
+#game.active .rarity-legend{gap:4px;margin:0 0 8px}
+#game.active .rarity-legend span{font-size:5px;padding:3px 4px}
+#game.active .guess-form input{padding:9px 11px;font-size:16px}
+#game.active .guess-form button{min-height:38px}
+#game.active .game-actions{min-height:32px;font-size:13px}
+@media(max-width:700px){
+ #game.active .roster{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ #game.active .player-card{min-height:40px;padding:5px 6px;gap:5px}
+ #game.active .player-name{font-size:clamp(10px,2.7vw,12px)}
+ #game.active .player-hint{font-size:9px}
+ #game.active .game-title{margin:10px 0 7px}
+ #game.active .rarity-legend{margin-bottom:6px}
+ #game.active .game-head{flex-wrap:nowrap;gap:7px}
+ #game.active .game-meta{order:initial;width:auto;flex:1;min-width:0;flex-direction:column;gap:3px}
+ #game.active .game-meta span{white-space:nowrap}
+ #game.active .back{padding:8px 9px;font-size:6px}
+ #game.active .timer{font-size:12px;padding:8px}
+}
+@media(max-width:390px){
+ #game.active .roster{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ #game.active .player-card{min-height:36px;padding:4px 5px}
+ #game.active .player-name{font-size:10px}
+ #game.active .player-hint{font-size:8px}
+}
 
 /* Mobile viewport fit: keep the complete home dashboard inside one phone screen. */
 @media(max-width:650px){
