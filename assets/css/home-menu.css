@@ -251,3 +251,22 @@ body:has(#home.active) .trophy-podium{z-index:7!important;top:62%!important;widt
  body:has(#home.active) .stadium:after{top:10%!important;width:clamp(110px,15vw,180px)!important;height:32vh!important}
  body:has(#home.active) .trophy-podium{top:48%!important;width:150px!important;height:20px!important}
 }
+
+/* Responsive spectator artwork: keep every person the same apparent size on phone and desktop. */
+body:has(#home.active) .stands>.crowd{display:none!important}
+body:has(#home.active) .side-stand:before{display:none!important}
+body:has(#home.active) .stands>picture{
+ position:absolute!important;z-index:6!important;inset:7% 2% 22% 2%!important;
+ display:block!important;width:96%!important;height:71%!important;
+}
+body:has(#home.active) .stands>picture>.crowd-wave-far{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ object-fit:fill!important;image-rendering:pixelated!important;
+}
+body:has(#home.active) .side-stand>picture{
+ position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;
+}
+body:has(#home.active) .side-stand>picture>.crowd-wave-art{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ object-fit:fill!important;image-rendering:pixelated!important;
+}
