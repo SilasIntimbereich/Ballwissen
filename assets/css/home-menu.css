@@ -543,6 +543,13 @@ body:has(#home.active) .home-sources a {color:#ffe27a!important;text-decoration:
   body:has(#home.active) .utility-grid {min-height:42px!important}
   body:has(#home.active) #home .utility-card {min-height:40px!important}
 }
+@media(max-height:700px) and (orientation:landscape) {
+  body:has(#home.active) .stadium:after {
+    top:17%!important;
+    width:clamp(130px,18vw,210px)!important;
+    height:clamp(150px,32vh,210px)!important;
+  }
+}
 @media(prefers-reduced-motion:reduce) {
   body:has(#home.active) .stadium:after {animation:none!important}
   body:has(#home.active) .menu-main-button {transition:none!important}
