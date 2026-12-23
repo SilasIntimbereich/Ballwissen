@@ -54,3 +54,4 @@ jobs:
 
 # Trigger a fresh validation for the rebuilt stadium perspective.
 # Includes final spectator row counts, animation timing, and field geometry.
+# Verify every row across all three spectator sections.
