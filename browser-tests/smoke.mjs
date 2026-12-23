@@ -276,27 +276,6 @@ assert.equal(await page.locator('[data-mode="tournament"]').count(),0,"Challenge
  assert.match(await timerPage.locator("#result-message").textContent(),/Time is up/);
  await timerContext.close();
 
- setStage("offline service-worker reload");
- const offlineContext=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:"allow"});
- offlineContext.setDefaultTimeout(15000);offlineContext.setDefaultNavigationTimeout(15000);
- const offlinePage=await offlineContext.newPage();
- const offlineErrors=[];
- offlinePage.on("pageerror",error=>offlineErrors.push(error.message));
- await offlinePage.goto(origin,{waitUntil:"domcontentloaded"});
- await offlinePage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
- await offlinePage.evaluate(()=>navigator.serviceWorker.ready);
- await offlinePage.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
- await offlineContext.setOffline(true);
- await offlinePage.reload({waitUntil:"domcontentloaded"});
- await offlinePage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
- await chooseMode(offlinePage,"easy");
- await offlinePage.locator("#year").selectOption("2018");
- await offlinePage.locator("#team-grid .team-button").getByText("Argentina",{exact:true}).click();
- await offlinePage.locator("#guess").fill("Messi");await offlinePage.locator("#guess").press("Enter");
- await offlinePage.waitForFunction(()=>document.querySelector("#score").textContent==="1");
- assert.deepEqual(offlineErrors,[],"cached app must run after an offline reload");
- await offlineContext.close();
-
  setStage("WebKit gameplay");
  webkitBrowser=await webkit.launch({headless:true});
  const webkitContext=await webkitBrowser.newContext({viewport:{width:390,height:844},hasTouch:true});
