@@ -8,7 +8,9 @@ function flagEmoji(teamId,name){
  const slug=String(teamId||"").replace(/-\d{4}$/,"")||String(name||"").toLowerCase().replace(/[^a-z]+/g,"-").replace(/^-|-$/g,"");
  const code=FLAG_CODES[slug];
  if(!code)return "";
- if(code==="gb-eng")return String.fromCodePoint(0x1F3F4,0xE0067,0xE0062,0xE0065,0xE006E,0xE0067,0xE007F);\n if(code==="gb-sct")return String.fromCodePoint(0x1F3F4,0xE0067,0xE0062,0xE0073,0xE0063,0xE0074,0xE007F);\n if(code==="gb-wls")return String.fromCodePoint(0x1F3F4,0xE0067,0xE0062,0xE0077,0xE006C,0xE0073,0xE007F);
+ if(code==="gb-eng")return String.fromCodePoint(0x1F3F4,0xE0067,0xE0062,0xE0065,0xE006E,0xE0067,0xE007F);
+ if(code==="gb-sct")return String.fromCodePoint(0x1F3F4,0xE0067,0xE0062,0xE0073,0xE0063,0xE0074,0xE007F);
+ if(code==="gb-wls")return String.fromCodePoint(0x1F3F4,0xE0067,0xE0062,0xE0077,0xE006C,0xE0073,0xE007F);
  return String.fromCodePoint(...[...code.toUpperCase()].map(char=>0x1F1E6+char.charCodeAt(0)-65));
 }
 function setTeamLabel(element,teamId,name){
