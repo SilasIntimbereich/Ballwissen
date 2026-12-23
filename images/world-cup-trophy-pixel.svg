@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 470" shape-rendering="crispEdges">
-  <rect width="320" height="400" fill="none"/>
+  <rect width="320" height="470" fill="none"/>
   <!-- iconic cup silhouette: handles, bowl, stem and stepped plinth -->
   <path fill="#8d641e" d="M92 42h136v18h18v54h-18v36h-18v18h-18v18h-18v36h18v18h18v18h36v18h18v36H56v-36h18v-18h36v-18h18v-18h18v-36h-18v-18h-18v-18H92v-18H74V60h18z"/>
   <path fill="#f3d66f" d="M104 54h112v18h18v42h-18v30h-18v18h-18v18h-28v-18h-18v-18h-18v-30h-18V72h6z"/>
