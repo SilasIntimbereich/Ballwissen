@@ -44,7 +44,9 @@ try{
  await page.locator(".crowd-wave-art").evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
  assert.equal(await page.locator(".crowd-wave-art").evaluateAll(images=>images.every(image=>image.naturalWidth>0)),true,"all crowd-wave artwork must load");
  const waveMarkup=await page.evaluate(async()=>await (await fetch("./images/stadium-crowd-wave.svg")).text());
- assert.equal((waveMarkup.match(/<animateTransform/g)||[]).length,90,"the pixel crowd must contain 90 independently timed spectators");
+ assert.equal((waveMarkup.match(/<animateTransform/g)||[]).length,72,"the far stand must contain 72 independently timed pixel spectators");
+ const sideWaveMarkup=await page.evaluate(async()=>await (await fetch("./images/stadium-side-crowd-wave.svg")).text());
+ assert.equal((sideWaveMarkup.match(/<animateTransform/g)||[]).length,15,"each side stand must contain 15 independently timed pixel spectators");
  const utilityButtons=page.locator(".future-main");
  assert.equal(await utilityButtons.count(),2,"leaderboard and album must remain two icon-only shortcuts");
  for(let i=0;i<2;i++){
