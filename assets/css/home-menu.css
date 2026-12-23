@@ -212,3 +212,6 @@ body:has(#home.active) .stadium:after{
   .utility-card small{font-size:8px!important}
   .local-play-panel{padding:3px 1px!important}
 }
+
+/* Preserve accessible country names; use visual casing only. */
+.team-button-name > span:last-child,#game-team > span:last-child{text-transform:uppercase}
