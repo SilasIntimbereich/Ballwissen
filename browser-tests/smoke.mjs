@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {createServer} from "node:http";
-import {readFile} from "node:fs/promises";
+import {mkdir,readFile} from "node:fs/promises";
 import {resolve,extname,sep} from "node:path";
 import {chromium,webkit} from "playwright";
 
@@ -19,6 +19,7 @@ const server=createServer(async(req,res)=>{
 });
 await new Promise(done=>server.listen(0,"127.0.0.1",done));
 const origin="http://127.0.0.1:"+server.address().port;
+await mkdir("artifacts",{recursive:true});
 const chooseMode=async(page,mode)=>{
  const menu=mode.startsWith("daily-")?"daily":"practice";
  await page.locator('[data-menu-toggle="'+menu+'"]').click();
@@ -37,6 +38,8 @@ try{
  page.on("pageerror",error=>errors.push(error.message));
  await page.goto(origin,{waitUntil:"domcontentloaded"});
  await page.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
+ await page.evaluate(()=>document.fonts.ready);
+ await page.screenshot({path:"artifacts/home-mobile.png",fullPage:true});
  assert.equal(await page.locator(".data-sources").evaluate(el=>el.open),false,"source credits must start collapsed to keep the menu compact");
  assert.ok(await page.evaluate(()=>document.documentElement.scrollHeight<=window.innerHeight+1),"the home menu must fit on one 390x844 mobile viewport without vertical scrolling");
  await page.locator(".data-sources summary").click();
@@ -47,6 +50,7 @@ try{
  await dailyToggle.click();
  assert.equal(await dailyToggle.getAttribute("aria-expanded"),"true","Daily toggle must expose its expanded state");
  assert.equal(await page.locator("#daily-choices").isVisible(),true,"Daily choices must open on tap");
+ await page.screenshot({path:"artifacts/home-mobile-daily-open.png",fullPage:true});
  await practiceToggle.click();
  assert.equal(await dailyToggle.getAttribute("aria-expanded"),"false","Opening Practice must close Daily");
  assert.equal(await page.locator("#daily-choices").isVisible(),false);
@@ -452,6 +456,8 @@ const openTeamOnPage=async(page,mode,year,name)=>{
  const desktopPage=await desktopContext.newPage();
  await desktopPage.goto(origin,{waitUntil:"domcontentloaded"});
  await desktopPage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
+ await desktopPage.evaluate(()=>document.fonts.ready);
+ await desktopPage.screenshot({path:"artifacts/home-desktop.png",fullPage:true});
  const homeOverflow=await desktopPage.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth);
  assert.equal(homeOverflow,false,"desktop home must not overflow horizontally");
  await chooseMode(desktopPage,"hard");
@@ -460,6 +466,22 @@ const openTeamOnPage=async(page,mode,year,name)=>{
  const gameOverflow=await desktopPage.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth);
  assert.equal(gameOverflow,false,"desktop gameplay must not overflow horizontally");
  await desktopContext.close();
+ const landscapeContext=await browser.newContext({viewport:{width:844,height:390},isMobile:true,hasTouch:true});
+ landscapeContext.setDefaultTimeout(15000);landscapeContext.setDefaultNavigationTimeout(15000);
+ const landscapePage=await landscapeContext.newPage();
+ await landscapePage.goto(origin,{waitUntil:"domcontentloaded"});
+ await landscapePage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
+ await landscapePage.evaluate(()=>document.fonts.ready);
+ await landscapePage.screenshot({path:"artifacts/home-landscape.png",fullPage:true});
+ const landscapeGeometry=await landscapePage.evaluate(()=>{
+  const style=getComputedStyle(document.querySelector(".stadium"),"::after");
+  const cupBottom=parseFloat(style.top)+parseFloat(style.height);
+  const menuTop=document.querySelector(".mode-groups").getBoundingClientRect().top;
+  return {cupBottom,menuTop,scrollHeight:document.documentElement.scrollHeight,viewportHeight:innerHeight};
+ });
+ assert.ok(landscapeGeometry.cupBottom<=landscapeGeometry.menuTop,"the trophy must not overlap the fixed menu in landscape");
+ assert.ok(landscapeGeometry.scrollHeight<=landscapeGeometry.viewportHeight+1,"the landscape home menu must fit without vertical scrolling");
+ await landscapeContext.close();
  console.log("Browser smoke suite passed: Chromium mobile/offline plus WebKit gameplay, all modes, Daily Perfect/Give Up/timeout reveals, normal Perfect Run gold celebration, reduced-motion handling, results, timer, stats and settings.");
 }catch(error){
  console.error("[browser-smoke] FAILED during: "+currentStage);
