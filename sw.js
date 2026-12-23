@@ -1,4 +1,4 @@
-const CACHE_NAME="football-arcade-v12-perspective-crowd";
+const CACHE_NAME="football-arcade-v13-perspective-crowd";
 const APP_SHELL=[
   "./",
   "./index.html",
@@ -9,6 +9,8 @@ const APP_SHELL=[
   "./images/stadium-flags-pixel.svg",
   "./images/stadium-crowd-wave.svg",
   "./images/stadium-side-crowd-wave.svg",
+  "./images/stadium-crowd-wave-mobile.svg",
+  "./images/stadium-side-crowd-wave-mobile.svg",
   "./assets/js/main.js",
   "./assets/js/gameplay.js",
   "./assets/js/matching.js",
