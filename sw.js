@@ -1,4 +1,4 @@
-const CACHE_NAME="football-arcade-v7-stadium-wave-36";
+const CACHE_NAME="football-arcade-v8-wcbk-brand-37";
 const APP_SHELL=[
   "./",
   "./index.html",
