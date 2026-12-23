@@ -47,6 +47,8 @@ try{
  assert.equal((waveMarkup.match(/<animateTransform/g)||[]).length,72,"the far stand must contain 72 independently timed pixel spectators");
  const sideWaveMarkup=await page.evaluate(async()=>await (await fetch("./images/stadium-side-crowd-wave.svg")).text());
  assert.equal((sideWaveMarkup.match(/<animateTransform/g)||[]).length,15,"each side stand must contain 15 independently timed pixel spectators");
+ assert.equal((waveMarkup.match(/<animate attributeName="visibility"/g)||[]).length,144,"far-stand spectators must switch between seated and raised-arm poses");
+ assert.equal((sideWaveMarkup.match(/<animate attributeName="visibility"/g)||[]).length,30,"side-stand spectators must switch between seated and raised-arm poses");
  const mainWavePhases=[...waveMarkup.matchAll(/begin="(-?[0-9.]+)s"/g)].map(match=>match[1]);
  const sideWavePhases=[...sideWaveMarkup.matchAll(/begin="(-?[0-9.]+)s"/g)].map(match=>match[1]);
  assert.ok(new Set(mainWavePhases).size>=24,"the far-stand La Ola must have staggered timing across the row");
