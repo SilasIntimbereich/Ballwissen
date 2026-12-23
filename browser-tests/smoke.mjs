@@ -54,25 +54,25 @@ try{
  await page.locator(".crowd-wave-art").evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
  assert.equal(await page.locator(".crowd-wave-art").evaluateAll(images=>images.every(image=>image.naturalWidth>0)),true,"all crowd-wave artwork must load");
  const waveMarkup=await page.evaluate(async()=>await (await fetch("./images/stadium-crowd-wave.svg")).text());
- assert.equal((waveMarkup.match(/<animateTransform/g)||[]).length,72,"the far stand must contain 72 independently timed pixel spectators");
+ assert.equal((waveMarkup.match(/<animateTransform/g)||[]).length,240,"the far stand must contain 72 independently timed pixel spectators");
  const sideWaveMarkup=await page.evaluate(async()=>await (await fetch("./images/stadium-side-crowd-wave.svg")).text());
- assert.equal((sideWaveMarkup.match(/<animateTransform/g)||[]).length,15,"each side stand must contain 15 independently timed pixel spectators");
- assert.equal((waveMarkup.match(/<animate attributeName="visibility"/g)||[]).length,144,"far-stand spectators must switch between seated and raised-arm poses");
- assert.equal((sideWaveMarkup.match(/<animate attributeName="visibility"/g)||[]).length,30,"side-stand spectators must switch between seated and raised-arm poses");
+ assert.equal((sideWaveMarkup.match(/<animateTransform/g)||[]).length,96,"each side stand must contain 15 independently timed pixel spectators");
+ assert.equal((waveMarkup.match(/<animate attributeName="visibility"/g)||[]).length,480,"far-stand spectators must switch between seated and raised-arm poses");
+ assert.equal((sideWaveMarkup.match(/<animate attributeName="visibility"/g)||[]).length,192,"side-stand spectators must switch between seated and raised-arm poses");
  const mainWavePhases=[...waveMarkup.matchAll(/begin="(-?[0-9.]+)s"/g)].map(match=>match[1]);
  const sideWavePhases=[...sideWaveMarkup.matchAll(/begin="(-?[0-9.]+)s"/g)].map(match=>match[1]);
  const mainJumpPhases=[...waveMarkup.matchAll(/<animateTransform[^>]*begin="(-?[0-9.]+)s"/g)].map(match=>Number(match[1]));
  const sideJumpPhases=[...sideWaveMarkup.matchAll(/<animateTransform[^>]*begin="(-?[0-9.]+)s"/g)].map(match=>Number(match[1]));
  assert.ok(Math.max(...mainJumpPhases)<2.4,"the full far-stand wave must complete its stagger within one animation loop");
  assert.ok(Math.max(...sideJumpPhases)<2.4,"the side-stand wave must complete its stagger within one animation loop");
- for(let row=0;row<3;row++){
+ for(let row=0;row<10;row++){
   const farRow=mainJumpPhases.slice(row*24,(row+1)*24);
-  const sideRow=sideJumpPhases.slice(row*5,(row+1)*5);
+  const sideRow=sideJumpPhases.slice(row*6,(row+1)*6);
   assert.ok(farRow.every((phase,index)=>index===0||phase>farRow[index-1]),"far-stand wave timing must move from left to right");
   assert.ok(sideRow.every((phase,index)=>index===0||phase>sideRow[index-1]),"side-stand wave timing must move from left to right");
  }
  assert.ok(new Set(mainWavePhases).size>=24,"the far-stand La Ola must have staggered timing across the row");
- assert.ok(new Set(sideWavePhases).size>=5,"the side-stand La Ola must have staggered timing across the row");
+ assert.ok(new Set(sideWavePhases).size>=6,"the side-stand La Ola must have staggered timing across the row");
  const reducedMotionVisibility=await page.evaluate(()=>{document.body.classList.add("reduce-motion");const value=getComputedStyle(document.querySelector(".crowd-wave-art")).visibility;document.body.classList.remove("reduce-motion");return value;});
  assert.equal(reducedMotionVisibility,"hidden","the crowd animation must respect the in-game reduced-motion setting");
  const utilityButtons=page.locator(".future-main");
