@@ -47,6 +47,12 @@ try{
  assert.equal((waveMarkup.match(/<animateTransform/g)||[]).length,72,"the far stand must contain 72 independently timed pixel spectators");
  const sideWaveMarkup=await page.evaluate(async()=>await (await fetch("./images/stadium-side-crowd-wave.svg")).text());
  assert.equal((sideWaveMarkup.match(/<animateTransform/g)||[]).length,15,"each side stand must contain 15 independently timed pixel spectators");
+ const mainWavePhases=[...waveMarkup.matchAll(/begin="(-?[0-9.]+)s"/g)].map(match=>match[1]);
+ const sideWavePhases=[...sideWaveMarkup.matchAll(/begin="(-?[0-9.]+)s"/g)].map(match=>match[1]);
+ assert.ok(new Set(mainWavePhases).size>=24,"the far-stand La Ola must have staggered timing across the row");
+ assert.ok(new Set(sideWavePhases).size>=5,"the side-stand La Ola must have staggered timing across the row");
+ const reducedMotionVisibility=await page.evaluate(()=>{document.body.classList.add("reduce-motion");const value=getComputedStyle(document.querySelector(".crowd-wave-art")).visibility;document.body.classList.remove("reduce-motion");return value;});
+ assert.equal(reducedMotionVisibility,"hidden","the crowd animation must respect the in-game reduced-motion setting");
  const utilityButtons=page.locator(".future-main");
  assert.equal(await utilityButtons.count(),2,"leaderboard and album must remain two icon-only shortcuts");
  for(let i=0;i<2;i++){
