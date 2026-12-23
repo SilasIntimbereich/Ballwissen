@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" role="img" aria-labelledby="title desc" shape-rendering="crispEdges">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 470" role="img" aria-labelledby="title desc" shape-rendering="crispEdges">
   <title id="title">FIFA World Cup inspired golden trophy</title>
   <desc id="desc">A richly detailed golden world football trophy in layered pixel art, with a globe, two rising human forms, engraved gold facets and a dark green malachite base.</desc>
   <defs>
@@ -14,7 +14,10 @@
   <!-- globe, stepped silhouette -->
   <path fill="url(#shadowGold)" d="M146 54h108v10h16v16h10v20h8v36h-8v20h-10v16h-16v12h-16v8h-60v-8h-16v-12h-16v-16h-10v-20h-8v-36h8V80h10V64h16z"/>
   <path fill="url(#sun)" d="M150 48h100v10h16v16h10v20h8v32h-8v20h-10v16h-16v12h-20v8h-60v-8h-20v-12h-16v-16h-10v-20h-8V94h8V74h10V58h16z"/>
-  <!-- globe highlights and continents -->
+  <!-- globe highlights, latitude bands and continents -->
+  <path d="M151 105h8v-18h10V72h16V64h42v8h14v16h8v18h-8v20h-10v14h-14v8h-50v-8h-14v-14h-8z" fill="none" stroke="#9c6724" stroke-width="3" opacity=".55"/>
+  <path d="M154 108h8v16h10v12h14v8h28v-8h14v-12h10v-16h8" fill="none" stroke="#fff0a0" stroke-width="3" opacity=".7"/>
+  <path d="M172 58v10h-8v18h-6v26h6v18h8v16h12M228 58v10h8v18h6v26h-6v18h-8v16h-12" fill="none" stroke="#b77b28" stroke-width="3" opacity=".7"/>
   <path fill="#fff5bb" d="M164 60h52v8h-36v8h-16v16h-8V72h8zM150 96h8v28h-8zM178 48h32v6h-32z" opacity=".9"/>
   <path fill="#e2a43b" d="M218 58h30v10h12v18h-10v10h-14V84h-10V72h-8zM244 112h16v22h-10v14h-14v-18h8zM174 146h18v12h-10v10h-18v-12h10z"/>
   <path fill="#fff0a0" d="M164 78h12v8h-12zM184 66h24v6h-24zM150 106h6v18h-6zM226 90h8v12h-8z"/>
@@ -54,6 +57,9 @@
   <path fill="url(#gold)" d="M120 428h160v10H120z"/>
   <path fill="#fff0a0" d="M128 430h144v3H128z"/>
   <!-- fine pixel engravings, edge facets and jewel details -->
+  <path d="M180 350h40M176 356h48M156 376h16v4h-16zM228 378h16v4h-16z" fill="none" stroke="#b6e3a2" stroke-width="3" opacity=".65"/>
+  <path d="M184 406h32M176 414h48M168 422h64" fill="none" stroke="#80521f" stroke-width="2" opacity=".75"/>
+  <path d="M188 434h24M178 438h44" fill="none" stroke="#fff0a0" stroke-width="2" opacity=".9"/>
   <path fill="#fff5c5" d="M146 84h6v22h-6zM142 112h6v14h-6zM174 54h26v4h-26zM238 82h6v14h-6zM254 112h5v18h-5zM158 204h5v18h-5zM237 204h5v18h-5zM184 314h4v14h-4z"/>
   <path fill="#9b6320" d="M142 250h12v8h-12zM246 250h12v8h-12zM164 350h72v4h-72z"/>
   <path fill="#fff0a0" d="M190 362h20v3h-20zM188 370h6v6h-6zM206 370h6v6h-6z"/>
