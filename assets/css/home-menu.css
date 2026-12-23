@@ -231,3 +231,117 @@ body:has(#home.active) .pitch{
     height:clamp(250px,42vh,330px)!important;
   }
 }
+
+
+/* Rebuild the stadium layers and the complete six-destination arcade dock. */
+body:has(#home.active) .stadium{background:linear-gradient(180deg,#087d40 0%,#087d40 25%,#075c36 45%,#06452f 100%)!important}
+body:has(#home.active) .stadium:before{z-index:0!important;background:linear-gradient(180deg,#0a8c49 0 20%,transparent 48%),radial-gradient(ellipse at 50% 62%,#ffe47a20,transparent 55%)!important}
+body:has(#home.active) .stands{
+  z-index:2!important;top:8%!important;left:-10%!important;right:-10%!important;height:37%!important;
+  overflow:hidden!important;border-radius:0 0 50% 50%/0 0 18% 18%!important;
+  background:#06472e!important;transform:perspective(850px) rotateX(-8deg)!important;
+  box-shadow:0 7px 0 #f4e9c2,0 13px 0 #062f25,0 22px 34px #001c10aa!important;
+}
+body:has(#home.active) .stands:before{
+  content:""!important;position:absolute!important;z-index:4!important;left:0!important;right:0!important;top:0!important;height:27%!important;
+  background:url("../../images/stadium-flags-pixel.svg") center top/100% 100% no-repeat!important;
+  image-rendering:pixelated!important;filter:drop-shadow(0 3px 0 #062b20)!important;
+}
+body:has(#home.active) .crowd{
+  z-index:2!important;inset:27% 2% 5%!important;opacity:.92!important;
+  background-image:radial-gradient(#ffe77a 2px,transparent 3px),radial-gradient(#ff766c 2px,transparent 3px),radial-gradient(#65dcff 2px,transparent 3px),radial-gradient(#fff 1.5px,transparent 2.5px)!important;
+  background-size:23px 21px,31px 27px,37px 33px,17px 19px!important;
+}
+body:has(#home.active) .pitch{
+  z-index:3!important;top:39%!important;left:-35%!important;right:-35%!important;bottom:-45%!important;
+  clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)!important;
+  transform:none!important;border-top:4px solid #f5efd0!important;
+  background:repeating-linear-gradient(90deg,#087541 0 12%,#0b8246 12% 24%)!important;
+  box-shadow:0 -12px 28px #032c1dcc!important;
+}
+body:has(#home.active) .pitch:before{
+  left:36%!important;right:36%!important;top:6%!important;bottom:0!important;
+  border:3px solid #f6f0d477!important;border-bottom:0!important;
+}
+body:has(#home.active) .pitch:after{
+  top:7%!important;width:clamp(125px,25vw,240px)!important;height:clamp(46px,8vh,92px)!important;
+  aspect-ratio:auto!important;border:3px solid #f6f0d477!important;border-radius:50%!important;
+  transform:translateX(-50%) perspective(220px) rotateX(48deg)!important;
+}
+body:has(#home.active) .pitch-line{top:6%!important;bottom:0!important;background:#f6f0d455!important}
+body:has(#home.active) .stadium:after{
+  z-index:6!important;top:55%!important;width:clamp(190px,29vw,330px)!important;
+  height:clamp(270px,44vh,410px)!important;opacity:1!important;
+  background:url("../../images/world-cup-trophy-pixel.svg") center bottom/contain no-repeat!important;
+  filter:drop-shadow(7px 9px 0 #032817)!important;
+}
+body:has(#home.active) .mode-groups{
+  z-index:12!important;bottom:calc(env(safe-area-inset-bottom) + 56px)!important;
+  width:min(440px,calc(100vw - 28px))!important;
+}
+body:has(#home.active) .main-menu-grid{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-template-rows:repeat(2,clamp(42px,6.2vh,54px))!important;gap:7px!important;
+}
+body:has(#home.active) .menu-main-button{
+  position:relative!important;min-height:0!important;height:100%!important;padding:6px 8px!important;
+  border:0!important;border-radius:0!important;clip-path:none!important;
+  background-image:none!important;box-shadow:none!important;
+  outline:3px solid #fff!important;outline-offset:-3px!important;
+  font:clamp(7px,1.55vw,9px)/1.4 "Press Start 2P"!important;
+  text-shadow:2px 2px 0 #172017!important;
+  image-rendering:pixelated!important;transition:transform .08s steps(2,end),filter .08s linear!important;
+}
+body:has(#home.active) .menu-main-button:before{
+  content:""!important;position:absolute!important;inset:4px!important;border:1px solid #ffffff65!important;pointer-events:none!important;
+}
+body:has(#home.active) .menu-main-button:after{
+  content:""!important;position:absolute!important;left:5px!important;right:5px!important;bottom:5px!important;height:3px!important;
+  background:#0003!important;pointer-events:none!important;
+}
+body:has(#home.active) .daily-main{background:#e5a817!important;color:#fff9dd!important}
+body:has(#home.active) .practice-main{background:#16894a!important;color:#fff9dd!important}
+body:has(#home.active) .future-main{background:#174d3c!important;color:#fff9dd!important}
+body:has(#home.active) .menu-main-button:active{transform:translate(2px,2px)!important;filter:brightness(.92)!important}
+body:has(#home.active) .menu-main-button:disabled{opacity:1!important;cursor:default!important}
+body:has(#home.active) .menu-main-button.future-main.icon-only{
+  flex-direction:row!important;gap:8px!important;justify-content:center!important;
+}
+body:has(#home.active) .menu-main-button.future-main.icon-only svg{
+  width:21px!important;height:21px!important;flex:0 0 21px!important;
+  fill:#fff4c9!important;stroke:#fff4c9!important;filter:none!important;
+}
+body:has(#home.active) .menu-main-button.future-main.icon-only:after{display:none!important}
+body:has(#home.active) .utility-grid{
+  position:fixed!important;z-index:12!important;left:50%!important;right:auto!important;
+  bottom:env(safe-area-inset-bottom)!important;translate:-50% 0!important;
+  width:min(440px,calc(100vw - 28px))!important;min-height:48px!important;
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;
+  padding:0!important;background:transparent!important;
+}
+body:has(#home.active) #home .utility-card{
+  min-width:0!important;min-height:44px!important;padding:5px 8px!important;
+  display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+  border:0!important;outline:3px solid #fff!important;outline-offset:-3px!important;
+  border-radius:0!important;background:#174d3c!important;box-shadow:none!important;
+}
+body:has(#home.active) #home .utility-card:before{content:""!important;position:absolute!important;inset:4px!important;border:1px solid #ffffff55!important;pointer-events:none!important}
+body:has(#home.active) #home .utility-icon{display:block!important;flex:0 0 20px!important;width:20px!important;height:20px!important;color:#fff4c9!important}
+body:has(#home.active) #home .utility-icon svg{width:100%!important;height:100%!important;stroke:currentColor!important;stroke-width:2.5!important;fill:none!important}
+body:has(#home.active) #home .utility-card strong{display:block!important;color:#fff9dd!important;font:6px/1.5 "Press Start 2P"!important;text-align:center!important}
+body:has(#home.active) #home .utility-card small,body:has(#home.active) #home .utility-card b{display:none!important}
+@media(max-width:600px){
+ body:has(#home.active) .stands{top:9%!important;height:34%!important}
+ body:has(#home.active) .stands:before{height:25%!important}
+ body:has(#home.active) .pitch{top:37%!important;left:-48%!important;right:-48%!important;bottom:-39%!important}
+ body:has(#home.active) .stadium:after{top:53%!important;width:clamp(180px,48vw,245px)!important;height:clamp(250px,39vh,310px)!important}
+ body:has(#home.active) .mode-groups{bottom:calc(env(safe-area-inset-bottom) + 56px)!important;width:calc(100vw - 24px)!important}
+ body:has(#home.active) .main-menu-grid{grid-template-rows:repeat(2,clamp(40px,5.8vh,49px))!important;gap:7px!important}
+ body:has(#home.active) .menu-main-button{font-size:clamp(6px,1.65vw,8px)!important}
+ body:has(#home.active) .utility-grid{width:calc(100vw - 24px)!important;min-height:44px!important}
+ body:has(#home.active) #home .utility-card{min-height:42px!important}
+}
+@media(max-width:370px){
+ body:has(#home.active) .menu-main-button.future-main.icon-only svg{width:18px!important;height:18px!important;flex-basis:18px!important}
+ body:has(#home.active) .menu-main-button.future-main.icon-only{font-size:5px!important}
+}
