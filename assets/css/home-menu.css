@@ -85,3 +85,31 @@ body:has(#home.active) .crowd-wave-art{position:absolute!important;z-index:6!imp
 body:has(#home.active) .stands .crowd{overflow:hidden!important}
 body:has(#home.active) .side-stand .crowd-wave-art{opacity:.9!important;filter:saturate(.9)!important}
 @media(prefers-reduced-motion:reduce){body:has(#home.active) .crowd-wave-art{visibility:hidden!important}}
+
+/* Leaderboard and album are quiet icon-only shortcuts, not coloured menu tiles. */
+body:has(#home.active) .menu-main-button.future-main.icon-only{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:0!important;padding:0!important;min-width:0!important;
+  color:#fff4c9!important;background:transparent!important;
+  border:0!important;outline:0!important;border-radius:0!important;
+  box-shadow:none!important;filter:none!important;
+  clip-path:none!important;
+}
+body:has(#home.active) .menu-main-button.future-main.icon-only:before{
+  content:none!important;display:none!important;border:0!important;
+}
+body:has(#home.active) .menu-main-button.future-main.icon-only span{display:none!important}
+body:has(#home.active) .menu-main-button.future-main.icon-only svg{
+  display:block!important;flex:0 0 42px!important;width:42px!important;height:42px!important;
+  fill:#fff4c9!important;stroke:#fff4c9!important;stroke-width:1.2!important;
+  shape-rendering:crispEdges!important;filter:drop-shadow(2px 2px 0 #173523)!important;
+}
+body:has(#home.active) .menu-main-button.future-main.icon-only:active{
+  transform:translateY(2px) scale(.94)!important;box-shadow:none!important;filter:brightness(1.15)!important;
+}
+body:has(#home.active) .menu-main-button.future-main.icon-only:focus-visible{
+  outline:2px dashed #fff4c9!important;outline-offset:5px!important;
+}
+@media(max-width:600px){
+ body:has(#home.active) .menu-main-button.future-main.icon-only svg{width:34px!important;height:34px!important;flex-basis:34px!important}
+}
