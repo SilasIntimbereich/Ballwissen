@@ -1,4 +1,4 @@
-const CACHE_NAME="football-arcade-v5-compact-mode-menu-31";
+const CACHE_NAME="football-arcade-v5-icon-menu-32";
 const APP_SHELL=[
   "./",
   "./index.html",
