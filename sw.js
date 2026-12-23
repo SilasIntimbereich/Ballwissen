@@ -1,9 +1,12 @@
-const CACHE_NAME="football-arcade-v4-shell-26";
+const CACHE_NAME="football-arcade-v5-home-menu-27";
 const APP_SHELL=[
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./assets/css/styles.css",
+  "./assets/css/home-menu.css",
+  "./images/world-cup-trophy-pixel.svg",
+  "./images/stadium-flags-pixel.svg",
   "./assets/js/main.js",
   "./assets/js/gameplay.js",
   "./assets/js/matching.js",
