@@ -59,3 +59,5 @@ jobs:
 # Revalidate responsive spectator assets and final pitch geometry.
 
 # Recheck all ten pitch-marking paths in the responsive stadium test.
+
+# Validate the final dense side-stand crowd and offline precache.
