@@ -124,3 +124,6 @@ body:has(#home.active) .side-stand-right{right:-2%!important}
 @media(min-width:760px){body:has(#home.active) .side-stand{top:23%!important;width:25%!important;height:26%!important}}
 @media(max-width:600px){body:has(#home.active) .side-stand{top:24%!important;width:21%!important;height:25%!important}}
 body.reduce-motion:has(#home.active) .crowd-wave-art{visibility:hidden!important}
+
+/* Remove the legacy in-stadium title plaque; the game title already lives at the top. */
+body:has(#home.active) .lights:after{display:none!important;content:none!important}
