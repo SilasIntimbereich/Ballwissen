@@ -56,9 +56,9 @@ try{
  const waveMarkup=await page.evaluate(async()=>await (await fetch("./images/stadium-crowd-wave.svg")).text());
  assert.equal((waveMarkup.match(/<animateTransform/g)||[]).length,240,"the far stand must contain 240 independently timed pixel spectators");
  const sideWaveMarkup=await page.evaluate(async()=>await (await fetch("./images/stadium-side-crowd-wave.svg")).text());
- assert.equal((sideWaveMarkup.match(/<animateTransform/g)||[]).length,96,"each side stand must contain 96 independently timed pixel spectators");
+ assert.equal((sideWaveMarkup.match(/<animateTransform/g)||[]).length,156,"each side stand must contain 96 independently timed pixel spectators");
  assert.equal((waveMarkup.match(/<animate attributeName="visibility"/g)||[]).length,480,"far-stand spectators must switch between seated and raised-arm poses");
- assert.equal((sideWaveMarkup.match(/<animate attributeName="visibility"/g)||[]).length,192,"side-stand spectators must switch between seated and raised-arm poses");
+ assert.equal((sideWaveMarkup.match(/<animate attributeName="visibility"/g)||[]).length,312,"side-stand spectators must switch between seated and raised-arm poses");
  const mainWavePhases=[...waveMarkup.matchAll(/begin="(-?[0-9.]+)s"/g)].map(match=>match[1]);
  const sideWavePhases=[...sideWaveMarkup.matchAll(/begin="(-?[0-9.]+)s"/g)].map(match=>match[1]);
  const mainJumpPhases=[...waveMarkup.matchAll(/<animateTransform[^>]*begin="(-?[0-9.]+)s"/g)].map(match=>Number(match[1]));
@@ -69,7 +69,7 @@ try{
   const farRow=mainJumpPhases.slice(row*24,(row+1)*24);
   assert.ok(farRow.every((phase,index)=>index===0||phase>farRow[index-1]),"far-stand wave timing must move from left to right");
  }
- for(let row=0;row<16;row++){
+ for(let row=0;row<26;row++){
   const sideRow=sideJumpPhases.slice(row*6,(row+1)*6);
   assert.ok(sideRow.every((phase,index)=>index===0||phase>sideRow[index-1]),"side-stand wave timing must move from left to right");
  }
