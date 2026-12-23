@@ -43,6 +43,14 @@ try{
  assert.equal(await page.locator(".corner-flag").count(),2,"the far end of the pitch must have two corner flags");
  assert.ok(await page.locator(".corner-flag").first().evaluate(el=>getComputedStyle(el,":after").clipPath.includes("polygon")),"corner flags must keep their pixel-triangle shape");
  assert.equal(await page.locator(".crowd-wave-art").count(),3,"the far stand and both side stands must each render the crowd wave");
+ assert.equal(await page.locator(".field-markings path").count(),7,"the pitch must use a single coherent set of perspective field markings");
+ assert.equal(await page.locator(".pitch-line").count(),0,"the obsolete floating field line must be removed");
+ const fieldGeometry=await page.locator(".field-markings").boundingBox();
+ assert.ok(fieldGeometry.width>0&&fieldGeometry.height>0,"field markings must render over the complete trapezoid pitch");
+ const sideGeometry=await page.locator(".side-stand-left").boundingBox();
+ assert.ok(sideGeometry.width>=page.viewportSize().width*.35,"left side stand must occupy the pitch-side stadium space");
+ assert.ok(await page.locator(".stands>.crowd-wave-far").evaluate(el=>el.getAttribute("src").includes("stadium-crowd-wave.svg")),"the far stand must use its dedicated spectator rows");
+
  await page.locator(".crowd-wave-art").evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
  assert.equal(await page.locator(".crowd-wave-art").evaluateAll(images=>images.every(image=>image.naturalWidth>0)),true,"all crowd-wave artwork must load");
  const waveMarkup=await page.evaluate(async()=>await (await fetch("./images/stadium-crowd-wave.svg")).text());
