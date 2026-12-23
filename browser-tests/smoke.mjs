@@ -55,6 +55,8 @@ try{
  const sideWavePhases=[...sideWaveMarkup.matchAll(/begin="(-?[0-9.]+)s"/g)].map(match=>match[1]);
  const mainJumpPhases=[...waveMarkup.matchAll(/<animateTransform[^>]*begin="(-?[0-9.]+)s"/g)].map(match=>Number(match[1]));
  const sideJumpPhases=[...sideWaveMarkup.matchAll(/<animateTransform[^>]*begin="(-?[0-9.]+)s"/g)].map(match=>Number(match[1]));
+ assert.ok(Math.max(...mainJumpPhases)<2.4,"the full far-stand wave must complete its stagger within one animation loop");
+ assert.ok(Math.max(...sideJumpPhases)<2.4,"the side-stand wave must complete its stagger within one animation loop");
  for(let row=0;row<3;row++){
   const farRow=mainJumpPhases.slice(row*24,(row+1)*24);
   const sideRow=sideJumpPhases.slice(row*5,(row+1)*5);
