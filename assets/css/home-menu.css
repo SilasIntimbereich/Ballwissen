@@ -279,3 +279,5 @@ body:has(#home.active) .side-stand-right{
  background:repeating-linear-gradient(195deg,#092f25 0 5.5%,#176044 5.5% 7%,#0b382a 7% 13%,#1d6b49 13% 14.5%,#0b392b 14.5% 21%,#1b6546 21% 22.5%,#0a3829 22.5% 29%,#1b6546 29% 30.5%,#092f25 30.5% 100%)!important;
 }
 body:has(#home.active) .side-stand-right .crowd-wave-art{transform:scaleX(-1)!important}
+
+body:has(#home.active) .stadium:after{image-rendering:pixelated!important}
