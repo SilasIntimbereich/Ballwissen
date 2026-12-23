@@ -183,3 +183,5 @@ body:has(#home.active) .corner-flag:after{
 }
 body:has(#home.active) .corner-flag-left{left:36.5%!important}
 body:has(#home.active) .corner-flag-right{right:36.5%!important}
+
+body:has(#home.active) .corner-flag-right:after{transform:scaleX(-1)!important}
