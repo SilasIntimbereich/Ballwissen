@@ -15,7 +15,7 @@ function setTeamLabel(element,teamId,name){
  if(!element)return;
  element.replaceChildren();
  const flag=flagEmoji(teamId,name);
- const label=document.createElement("span");label.textContent=String(name||"").toUpperCase();
+ const label=document.createElement("span");label.textContent=String(name||"");
  if(flag){const badge=document.createElement("span");badge.className="pixel-flag";badge.setAttribute("aria-hidden","true");badge.textContent=flag;element.append(badge);}
  element.append(label);
 }
