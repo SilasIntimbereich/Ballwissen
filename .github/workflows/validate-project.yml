@@ -51,3 +51,5 @@ jobs:
             echo "Checking $file"
             deno check "$file"
           done
+
+# Trigger a fresh validation for the rebuilt stadium perspective.
