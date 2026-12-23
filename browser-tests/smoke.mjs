@@ -39,6 +39,25 @@ try{
  await page.goto(origin,{waitUntil:"domcontentloaded"});
  await page.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
  await page.evaluate(()=>document.fonts.ready);
+ // Check the three animated crowd layers and the two minimal utility shortcuts.
+ assert.equal(await page.locator(".crowd-wave-art").count(),3,"the far stand and both side stands must each render the crowd wave");
+ await page.locator(".crowd-wave-art").evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
+ assert.equal(await page.locator(".crowd-wave-art").evaluateAll(images=>images.every(image=>image.naturalWidth>0)),true,"all crowd-wave artwork must load");
+ const waveMarkup=await page.evaluate(async()=>await (await fetch("./images/stadium-crowd-wave.svg")).text());
+ assert.equal((waveMarkup.match(/<animateTransform/g)||[]).length,90,"the pixel crowd must contain 90 independently timed spectators");
+ const utilityButtons=page.locator(".future-main");
+ assert.equal(await utilityButtons.count(),2,"leaderboard and album must remain two icon-only shortcuts");
+ for(let i=0;i<2;i++){
+  const button=utilityButtons.nth(i);
+  assert.equal(await button.locator("span").evaluate(el=>getComputedStyle(el).display),"none","utility shortcut labels must stay hidden");
+  const style=await button.evaluate(el=>{const s=getComputedStyle(el);return {background:s.backgroundColor,border:s.borderTopWidth,shadow:s.boxShadow};});
+  assert.equal(style.background,"rgba(0, 0, 0, 0)","utility shortcuts must have no tile background");
+  assert.equal(style.border,"0px","utility shortcuts must have no frame");
+  assert.equal(style.shadow,"none","utility shortcuts must have no tile shadow");
+ }
+ const primaryBorder=await page.locator(".daily-main").evaluate(el=>({width:getComputedStyle(el).borderTopWidth,shape:getComputedStyle(el).clipPath}));
+ assert.equal(primaryBorder.width,"4px","primary menu buttons must retain their thick continuous frame");
+ assert.ok(primaryBorder.shape.includes("polygon"),"primary menu buttons must retain stepped pixel corners");
  await page.screenshot({path:"artifacts/home-mobile.png",fullPage:true});
  assert.equal(await page.locator(".data-sources").evaluate(el=>el.open),false,"source credits must start collapsed to keep the menu compact");
  assert.ok(await page.evaluate(()=>document.documentElement.scrollHeight<=window.innerHeight+1),"the home menu must fit on one 390x844 mobile viewport without vertical scrolling");
