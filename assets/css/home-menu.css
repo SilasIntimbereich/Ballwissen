@@ -309,3 +309,69 @@ body:has(#home.active) .stadium:after{z-index:1!important}
     background-size:100vw auto!important;opacity:.82!important;
   }
 }
+
+
+/* Final home-only layout corrections: keep the artwork behind the menu and readable on phones. */
+body:has(#home.active) .stadium{position:fixed!important;inset:0!important;z-index:0!important;isolation:isolate!important;pointer-events:none!important}
+body:has(#home.active) .stadium:before{
+  display:block!important;position:absolute!important;inset:0 0 auto 0!important;
+  width:100%!important;height:clamp(170px,30vh,270px)!important;
+  background:url("../images/stadium-flags-pixel.svg") center top / min(100vw,1200px) auto no-repeat!important;
+  opacity:.92!important;filter:drop-shadow(0 5px 0 rgba(4,24,15,.7))!important;
+  z-index:0!important;pointer-events:none!important;animation:none!important;
+}
+body:has(#home.active) .stadium:after{
+  position:absolute!important;left:50%!important;top:52%!important;right:auto!important;bottom:auto!important;
+  width:clamp(280px,38vw,470px)!important;height:clamp(340px,64vh,560px)!important;
+  transform:translate(-50%,-50%)!important;z-index:0!important;opacity:.5!important;
+}
+body:has(#home.active) .shell,body:has(#home.active) #home,
+body:has(#home.active) #home .hero,body:has(#home.active) #home .mode-groups,
+body:has(#home.active) #home .utility-grid,body:has(#home.active) #home .home-footer{
+  position:relative!important;z-index:2!important;
+}
+body:has(#home.active) #home .mode-card,
+body:has(#home.active) #home .mode-card:nth-child(n){
+  min-height:108px!important;padding:14px 14px!important;
+  background:#174c35!important;border:0!important;border-radius:0!important;
+  clip-path:polygon(0 8px,8px 8px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 8px),0 calc(100% - 8px))!important;
+  outline:3px solid #e0ca7d!important;outline-offset:-3px!important;
+  filter:drop-shadow(0 5px 0 #04180f)!important;overflow:hidden!important;
+}
+body:has(#home.active) #home .mode-card strong{
+  display:block!important;font-family:"Press Start 2P",monospace!important;
+  font-size:clamp(11px,1.15vw,14px)!important;line-height:1.6!important;
+  color:#fff3c4!important;text-shadow:2px 2px 0 #092719!important;
+}
+body:has(#home.active) #home .mode-card:before{
+  content:""!important;display:block!important;position:absolute!important;inset:5px!important;
+  border:2px solid rgba(231,220,168,.45)!important;pointer-events:none!important;
+}
+body:has(#home.active) #home .mode-card small,
+body:has(#home.active) #home .mode-card b,
+body:has(#home.active) #home .mode-kicker{display:none!important}
+body:has(#home.active) #home .mode-card:hover,
+body:has(#home.active) #home .mode-card:focus-visible{
+  transform:translateY(-3px)!important;background:#246b47!important;
+  outline-color:#fff0a0!important;filter:drop-shadow(0 8px 0 #04180f)!important;
+}
+body:has(#home.active) #home .utility-card,
+body:has(#home.active) #home .utility-card.practice,
+body:has(#home.active) #home .utility-card.tournament,
+body:has(#home.active) #home .utility-card.stats-link,
+body:has(#home.active) #home .utility-card.settings-link{
+  background:#102f24!important;border:0!important;border-radius:0!important;
+  outline:2px solid #a2ae78!important;outline-offset:-2px!important;
+  clip-path:polygon(0 6px,6px 6px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 6px),0 calc(100% - 6px))!important;
+  filter:drop-shadow(0 4px 0 #04180f)!important;
+}
+@media(max-width:760px){
+  body:has(#home.active) .stadium:before{height:clamp(135px,24vh,205px)!important;background-size:100vw auto!important;opacity:.88!important}
+  body:has(#home.active) .stadium:after{width:clamp(230px,65vw,330px)!important;height:clamp(290px,48vh,390px)!important;top:53%!important;opacity:.36!important}
+  body:has(#home.active) #home .mode-card,body:has(#home.active) #home .mode-card:nth-child(n){min-height:84px!important;padding:11px 9px!important}
+  body:has(#home.active) #home .mode-card strong{font-size:clamp(11px,3vw,13px)!important;line-height:1.55!important}
+}
+@media(max-width:420px){
+  body:has(#home.active) #home .mode-card,body:has(#home.active) #home .mode-card:nth-child(n){min-height:78px!important;padding:9px 7px!important}
+  body:has(#home.active) #home .mode-card strong{font-size:clamp(10px,2.9vw,12px)!important}
+}
