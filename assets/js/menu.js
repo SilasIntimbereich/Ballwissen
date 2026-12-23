@@ -29,6 +29,21 @@ function loadSettings() {
   document.body.classList.toggle("reduce-motion", !!settings.reducedMotion);
   document.body.classList.toggle("compact-ui", !!settings.compact);
 }
+
+document.querySelectorAll("[data-menu-toggle]").forEach(button => {
+  button.addEventListener("click", () => {
+    const target = button.dataset.menuToggle;
+    const panel = document.getElementById(target + "-choices");
+    const wasOpen = !panel.hidden;
+    document.querySelectorAll(".mode-choice-panel").forEach(choice => { choice.hidden = true; });
+    document.querySelectorAll("[data-menu-toggle]").forEach(toggle => toggle.setAttribute("aria-expanded", "false"));
+    if (!wasOpen) {
+      panel.hidden = false;
+      button.setAttribute("aria-expanded", "true");
+    }
+  });
+});
+
 document.querySelectorAll("[data-open-screen]").forEach(button => {
   button.addEventListener("click", () => {
     if (button.dataset.openScreen === "stats") renderStats();
