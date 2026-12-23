@@ -67,3 +67,30 @@ body:has(#home.active) #home .local-play-panel,body:has(#home.active) #home .hom
  body:has(#home.active) #home .mode-card b{margin-top:3px!important}
 }
 @media(prefers-reduced-motion:reduce){body:has(#home.active) #home .mode-card,body:has(#home.active) #home .utility-card{transition:none!important}}
+
+/* Final refinement: on-pitch camera, larger cup, separated matte pixel buttons. */
+body:has(#home.active) .stadium:after{top:59%!important;width:clamp(190px,29vw,340px)!important;height:clamp(245px,44vh,430px)!important;opacity:1!important;filter:drop-shadow(5px 7px 0 #032817)!important}
+body:has(#home.active) .stands{top:5%!important;height:39%!important;left:-12%!important;right:-12%!important;background-position:center 0,center!important;box-shadow:0 6px 0 #f4e9c2,0 12px 0 #062f25!important}
+body:has(#home.active) .crowd{inset:23% 0 2%!important;opacity:.82!important}
+body:has(#home.active) .pitch{top:34%!important;left:-42%!important;right:-42%!important;bottom:-50%!important;clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)!important;background:repeating-linear-gradient(90deg,#087541 0 12%,#0b8246 12% 24%)!important;border-top:3px solid #f5efd0!important;box-shadow:0 -10px 24px #032c1d!important}
+body:has(#home.active) .pitch:before{left:36%!important;right:36%!important;top:7%!important;border:2px solid #f6f0d477!important;border-bottom:0!important}
+body:has(#home.active) .pitch:after{top:8%!important;width:clamp(130px,26vw,250px)!important;height:clamp(52px,10vh,105px)!important;aspect-ratio:auto!important;border:3px solid #f6f0d477!important;border-radius:50%!important;transform:translateX(-50%) perspective(220px) rotateX(48deg)!important}
+body:has(#home.active) .pitch-line{top:7%!important;bottom:0!important;background:#f6f0d455!important}
+body:has(#home.active) .mode-grid{gap:7px!important;filter:none!important}
+body:has(#home.active) .mode-card+.mode-card{margin-left:0!important}
+body:has(#home.active) .mode-card,body:has(#home.active) .mode-card:nth-child(n){border:4px solid #fff!important;border-radius:5px!important;clip-path:polygon(0 5px,5px 5px,5px 0,calc(100% - 5px) 0,calc(100% - 5px) 5px,100% 5px,100% calc(100% - 5px),calc(100% - 5px) calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,5px calc(100% - 5px),0 calc(100% - 5px))!important;box-shadow:3px 4px 0 #032817!important;background-image:none!important;filter:none!important}
+body:has(#home.active) #home .mode-card:before{display:none!important}
+body:has(#home.active) #home .mode-card strong,body:has(#home.active) #home .mode-card small,body:has(#home.active) #home .mode-card b,body:has(#home.active) #home .mode-kicker{text-shadow:1px 1px #251b17!important}
+body:has(#home.active) .daily-grid .mode-card:nth-child(1){background:#dfb817!important}
+body:has(#home.active) .daily-grid .mode-card:nth-child(2){background:#e96e12!important}
+body:has(#home.active) .daily-grid .mode-card:nth-child(3){background:#cb302d!important}
+body:has(#home.active) .normal-grid .mode-card:nth-child(1){background:#d93691!important}
+body:has(#home.active) .normal-grid .mode-card:nth-child(2){background:#145fc9!important}
+body:has(#home.active) .mode-card:hover,body:has(#home.active) .mode-card:focus-visible{filter:brightness(1.06)!important;transform:translateY(-1px)!important}
+@media(max-width:600px){
+ body:has(#home.active) .stadium:after{top:58%!important;width:clamp(180px,49vw,245px)!important;height:clamp(235px,39vh,310px)!important}
+ body:has(#home.active) .pitch{top:33%!important;left:-54%!important;right:-54%!important;bottom:-42%!important}
+ body:has(#home.active) .pitch:after{width:clamp(120px,39vw,175px)!important;height:clamp(42px,8vh,68px)!important}
+ body:has(#home.active) .mode-grid{gap:6px!important}
+ body:has(#home.active) .mode-card,body:has(#home.active) .mode-card:nth-child(n){border-width:3px!important;border-radius:4px!important;min-height:clamp(62px,8.5vh,78px)!important}
+}
