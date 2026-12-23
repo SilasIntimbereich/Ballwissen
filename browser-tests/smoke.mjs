@@ -24,10 +24,14 @@ const chooseMode=async(page,mode)=>{
  await page.locator('[data-menu-toggle="'+menu+'"]').click();
  await page.locator('[data-mode="'+mode+'"]').click();
 };
+let currentStage="browser startup";
+const setStage=name=>{currentStage=name;console.log("\n[browser-smoke] START "+name);};
 const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
 let webkitBrowser;
 try{
  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:"block"});
+ context.setDefaultTimeout(15000);context.setDefaultNavigationTimeout(15000);
+ setStage("mobile menu, navigation and core gameplay");
  const page=await context.newPage();
  const errors=[];
  page.on("pageerror",error=>errors.push(error.message));
@@ -230,7 +234,9 @@ assert.equal(await page.locator('[data-mode="tournament"]').count(),0,"Challenge
  assert.deepEqual(errors,[],"mobile gameplay must not throw runtime errors");
  await context.close();
 
+ setStage("timer thresholds and background-time accounting");
  const timerContext=await browser.newContext({viewport:{width:390,height:844}});
+ timerContext.setDefaultTimeout(15000);timerContext.setDefaultNavigationTimeout(15000);
  const timerPage=await timerContext.newPage();
  const timerErrors=[];
  timerPage.on("pageerror",error=>timerErrors.push(error.message));
@@ -270,7 +276,9 @@ assert.equal(await page.locator('[data-mode="tournament"]').count(),0,"Challenge
  assert.match(await timerPage.locator("#result-message").textContent(),/Time is up/);
  await timerContext.close();
 
+ setStage("offline service-worker reload");
  const offlineContext=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:"allow"});
+ offlineContext.setDefaultTimeout(15000);offlineContext.setDefaultNavigationTimeout(15000);
  const offlinePage=await offlineContext.newPage();
  const offlineErrors=[];
  offlinePage.on("pageerror",error=>offlineErrors.push(error.message));
@@ -289,8 +297,10 @@ assert.equal(await page.locator('[data-mode="tournament"]').count(),0,"Challenge
  assert.deepEqual(offlineErrors,[],"cached app must run after an offline reload");
  await offlineContext.close();
 
+ setStage("WebKit gameplay");
  webkitBrowser=await webkit.launch({headless:true});
  const webkitContext=await webkitBrowser.newContext({viewport:{width:390,height:844},hasTouch:true});
+ webkitContext.setDefaultTimeout(15000);webkitContext.setDefaultNavigationTimeout(15000);
  const webkitPage=await webkitContext.newPage();
  const webkitErrors=[];
  webkitPage.on("pageerror",error=>webkitErrors.push(error.message));
@@ -310,7 +320,9 @@ assert.equal(await page.locator('[data-mode="tournament"]').count(),0,"Challenge
  await webkitContext.close();
  await webkitBrowser.close();
  webkitBrowser=null;
+ setStage("Daily Legendary timeout reveal");
  const dailyTimerContext=await browser.newContext({viewport:{width:390,height:844}});
+ dailyTimerContext.setDefaultTimeout(15000);dailyTimerContext.setDefaultNavigationTimeout(15000);
  const dailyTimerPage=await dailyTimerContext.newPage();
  const dailyTimerErrors=[];
  dailyTimerPage.on("pageerror",error=>dailyTimerErrors.push(error.message));
@@ -329,7 +341,9 @@ assert.equal(await page.locator('[data-mode="tournament"]').count(),0,"Challenge
  assert.equal(await dailyTimerPage.locator(".player-card .player-hint").filter({hasText:"NOT FOUND"}).count(),0,"Daily timeout must reveal available player details");
  assert.deepEqual(dailyTimerErrors,[]);
  await dailyTimerContext.close();
+ setStage("Perfect Run and reduced-motion behavior");
  const perfectContext=await browser.newContext({viewport:{width:390,height:844},reducedMotion:"reduce"});
+ perfectContext.setDefaultTimeout(15000);perfectContext.setDefaultNavigationTimeout(15000);
  const perfectPage=await perfectContext.newPage();
  const perfectErrors=[];
  perfectPage.on("pageerror",error=>perfectErrors.push(error.message));
@@ -362,7 +376,9 @@ const openTeamOnPage=async(page,mode,year,name)=>{
 };
 
  // Regression: abandoning a round must stop its timer and a fresh round must reset all state.
+ setStage("desktop round lifecycle reset");
  const lifecycleContext=await browser.newContext({viewport:{width:1440,height:900}});
+ lifecycleContext.setDefaultTimeout(15000);lifecycleContext.setDefaultNavigationTimeout(15000);
  const lifecyclePage=await lifecycleContext.newPage();
  const lifecycleErrors=[];
  lifecyclePage.on("pageerror",error=>lifecycleErrors.push(error.message));
@@ -389,7 +405,9 @@ const openTeamOnPage=async(page,mode,year,name)=>{
  await lifecycleContext.close();
 
  // Regression: a rapid duplicate submit on the final answer must finish and record exactly once.
+ setStage("duplicate final-answer submission");
  const rapidContext=await browser.newContext({viewport:{width:1280,height:800}});
+ rapidContext.setDefaultTimeout(15000);rapidContext.setDefaultNavigationTimeout(15000);
  const rapidPage=await rapidContext.newPage();
  const rapidErrors=[];
  rapidPage.on("pageerror",error=>rapidErrors.push(error.message));
@@ -422,8 +440,10 @@ const openTeamOnPage=async(page,mode,year,name)=>{
  await rapidContext.close();
 
  // Regression: Daily Common and Niche must both handle timeout across all three rounds.
+ setStage("Daily Common and Niche timeout across all rounds");
  for(const tier of ["common","niche"]){
   const dailyTimeoutContext=await browser.newContext({viewport:{width:1280,height:800}});
+  dailyTimeoutContext.setDefaultTimeout(15000);dailyTimeoutContext.setDefaultNavigationTimeout(15000);
   const dailyTimeoutPage=await dailyTimeoutContext.newPage();
   const dailyTimeoutErrors=[];
   dailyTimeoutPage.on("pageerror",error=>dailyTimeoutErrors.push(error.message));
@@ -447,7 +467,9 @@ const openTeamOnPage=async(page,mode,year,name)=>{
  }
 
  // Desktop layout sanity: the main game must not create horizontal page overflow.
+ setStage("desktop overflow checks");
  const desktopContext=await browser.newContext({viewport:{width:1440,height:900}});
+ desktopContext.setDefaultTimeout(15000);desktopContext.setDefaultNavigationTimeout(15000);
  const desktopPage=await desktopContext.newPage();
  await desktopPage.goto(origin,{waitUntil:"domcontentloaded"});
  await desktopPage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
@@ -460,6 +482,9 @@ const openTeamOnPage=async(page,mode,year,name)=>{
  assert.equal(gameOverflow,false,"desktop gameplay must not overflow horizontally");
  await desktopContext.close();
  console.log("Browser smoke suite passed: Chromium mobile/offline plus WebKit gameplay, all modes, Daily Perfect/Give Up/timeout reveals, normal Perfect Run gold celebration, reduced-motion handling, results, timer, stats and settings.");
+}catch(error){
+ console.error("[browser-smoke] FAILED during: "+currentStage);
+ throw error;
 }finally{
  if(webkitBrowser)await webkitBrowser.close();
  await browser.close();
