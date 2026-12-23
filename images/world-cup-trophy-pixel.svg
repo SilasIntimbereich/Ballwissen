@@ -12,6 +12,8 @@
 <!-- simplified raised land forms, not lettering or decoration -->
 <path d="M76 25h13v-6h10v7h9v8h-7v9h-8v8h-8v-7h-7v-8h-6zM116 22h12v7h8v9h-6v8h-8v9h-7v-8h-7v-9h8zM116 65h10v-6h9v9h-6v9h-8v8h-7v-8h-6v-8h8z" fill="#a96f25" opacity=".9"/>
 <path d="M68 44h10v-7h13M119 18h8v7h8" fill="none" stroke="#fff4bd" stroke-width="3"/>
+<!-- two small heads make the raised human figures unmistakable -->
+<path d="M67 111h5v-5h8v5h5v8h-5v5h-8v-5h-5zM115 111h5v-5h8v5h5v8h-5v5h-8v-5h-5z" fill="url(#gold)" stroke="#754719" stroke-width="2"/>
 <!-- left raised figure: arm reaches the globe, body twists into the shared stem -->
 <path d="M72 112 62 103 54 88 55 72 62 65 69 70 68 83 75 94 87 101 91 113 85 125 77 119Z" fill="url(#gold)" stroke="#754719" stroke-width="2"/>
 <path d="M70 121 58 133 57 150 66 168 78 184 82 204 75 225 65 245 68 267 82 289 88 311 81 334 75 355 82 374 100 382 111 373 107 357 101 341 108 322 119 301 119 278 108 255 100 235 105 214 118 195 123 176 115 157 100 143 94 126 86 119Z" fill="url(#gold)" stroke="#754719" stroke-width="3"/>
