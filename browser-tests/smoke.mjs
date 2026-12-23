@@ -40,6 +40,8 @@ try{
  await page.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
  await page.evaluate(()=>document.fonts.ready);
  // Check the three animated crowd layers and the two minimal utility shortcuts.
+ assert.equal(await page.locator(".corner-flag").count(),2,"the far end of the pitch must have two corner flags");
+ assert.ok(await page.locator(".corner-flag").first().evaluate(el=>getComputedStyle(el,":after").clipPath.includes("polygon")),"corner flags must keep their pixel-triangle shape");
  assert.equal(await page.locator(".crowd-wave-art").count(),3,"the far stand and both side stands must each render the crowd wave");
  await page.locator(".crowd-wave-art").evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
  assert.equal(await page.locator(".crowd-wave-art").evaluateAll(images=>images.every(image=>image.naturalWidth>0)),true,"all crowd-wave artwork must load");
