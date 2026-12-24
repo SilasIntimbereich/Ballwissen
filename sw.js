@@ -1,4 +1,4 @@
-const CACHE_NAME="football-arcade-v19-dense-mobile-spectators";
+const CACHE_NAME="football-arcade-v20-final-trophy-art";
 const APP_SHELL=[
   "./",
   "./index.html",
