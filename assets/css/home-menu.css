@@ -477,3 +477,76 @@ body:has(#home.active) .trophy-podium{
 @media (max-width: 950px) and (max-height: 500px) and (orientation: landscape){
  body:has(#home.active) .stadium:after{opacity:1!important}
 }
+
+/* FINAL STADIUM COMPOSITION: separate phone portrait and MacBook landscape art direction. */
+body:has(#home.active) .stadium{background:linear-gradient(180deg,#73c9ef 0 14%,#b5e5f4 14.2% 16%,#194c3c 16.5% 19%,#082f25 19.5% 46%,#0b5436 46.5% 100%)!important}
+body:has(#home.active) .stadium-flags{
+ top:14.5%!important;left:0!important;right:0!important;width:100%!important;
+ height:clamp(62px,8vw,112px)!important;background-size:100% 100%!important;
+}
+body:has(#home.active) .stands{
+ top:18%!important;left:8%!important;right:8%!important;height:34%!important;
+ z-index:4!important;clip-path:polygon(4% 0,96% 0,100% 100%,0 100%)!important;
+ background:repeating-linear-gradient(180deg,#0b3429 0 9%,#1b6546 9% 12%,#0a3b2b 12% 21%,#15583e 21% 24%,#0b402f 24% 100%)!important;
+}
+body:has(#home.active) .stands .crowd-wave-art{inset:0!important;width:100%!important;height:100%!important;object-fit:fill!important;opacity:1!important}
+body:has(#home.active) .side-stand{
+ top:22%!important;width:39%!important;height:34%!important;z-index:3!important;
+ background:#0b3429!important;overflow:hidden!important;
+}
+body:has(#home.active) .side-stand-left{
+ left:0!important;right:auto!important;
+ clip-path:polygon(0 0,100% 23%,100% 100%,0 100%)!important;
+ transform:perspective(700px) rotateY(14deg)!important;transform-origin:left center!important;
+}
+body:has(#home.active) .side-stand-right{
+ right:0!important;left:auto!important;
+ clip-path:polygon(0 23%,100% 0,100% 100%,0 100%)!important;
+ transform:perspective(700px) rotateY(-14deg)!important;transform-origin:right center!important;
+}
+body:has(#home.active) .side-stand .crowd-wave-art{
+ inset:0!important;width:100%!important;height:100%!important;object-fit:fill!important;
+ opacity:1!important;filter:none!important;
+}
+body:has(#home.active) .pitch{
+ top:48%!important;left:0!important;right:0!important;bottom:0!important;
+ clip-path:polygon(36% 0,64% 0,100% 100%,0 100%)!important;
+}
+body:has(#home.active) .stadium:after{
+ z-index:7!important;top:15%!important;left:50%!important;
+ width:clamp(255px,25vw,365px)!important;height:43vh!important;
+ opacity:1!important;background-position:center bottom!important;
+ filter:drop-shadow(0 7px 0 #3b2814) drop-shadow(0 12px 12px #001c13a8)!important;
+}
+body:has(#home.active) .trophy-podium{
+ z-index:8!important;top:56%!important;left:50%!important;
+ width:clamp(185px,17vw,250px)!important;height:34px!important;
+ transform:translateX(-50%)!important;
+}
+/* MacBook profile: wider, more distant grandstand and deeper side-stand perspective. */
+@media (min-width:900px) and (min-height:650px){
+ body:has(#home.active) .stadium-flags{top:13.5%!important;height:clamp(90px,9vw,132px)!important}
+ body:has(#home.active) .stands{top:18%!important;left:7%!important;right:7%!important;height:35%!important}
+ body:has(#home.active) .side-stand{top:21%!important;width:40%!important;height:36%!important}
+ body:has(#home.active) .pitch{top:48%!important;clip-path:polygon(37% 0,63% 0,100% 100%,0 100%)!important}
+ body:has(#home.active) .stadium:after{top:14%!important;width:clamp(290px,26vw,390px)!important;height:44vh!important}
+ body:has(#home.active) .trophy-podium{top:56%!important;width:clamp(205px,17vw,260px)!important;height:38px!important}
+}
+/* Phone profile: the flags and crowd stay legible, with a tighter central trophy. */
+@media (max-width:600px) and (orientation:portrait){
+ body:has(#home.active) .stadium-flags{top:16%!important;height:clamp(58px,15vw,78px)!important}
+ body:has(#home.active) .stands{top:19%!important;left:3%!important;right:3%!important;height:33%!important}
+ body:has(#home.active) .side-stand{top:23%!important;width:42%!important;height:31%!important}
+ body:has(#home.active) .pitch{top:49%!important;clip-path:polygon(34% 0,66% 0,100% 100%,0 100%)!important}
+ body:has(#home.active) .stadium:after{top:18%!important;width:min(68vw,270px)!important;height:37vh!important}
+ body:has(#home.active) .trophy-podium{top:55%!important;width:min(51vw,195px)!important;height:28px!important}
+}
+/* Small landscape phone profile stays deliberately shallow. */
+@media (max-width:950px) and (max-height:500px) and (orientation:landscape){
+ body:has(#home.active) .stadium-flags{top:12%!important;height:46px!important}
+ body:has(#home.active) .stands{top:16%!important;left:9%!important;right:9%!important;height:31%!important}
+ body:has(#home.active) .side-stand{top:18%!important;width:38%!important;height:30%!important}
+ body:has(#home.active) .pitch{top:43%!important}
+ body:has(#home.active) .stadium:after{top:7%!important;width:clamp(120px,18vw,165px)!important;height:30vh!important}
+ body:has(#home.active) .trophy-podium{top:37%!important;width:145px!important;height:18px!important}
+}
