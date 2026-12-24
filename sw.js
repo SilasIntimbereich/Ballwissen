@@ -1,4 +1,4 @@
-const CACHE_NAME="football-arcade-v18-dense-stadium-crowd";
+const CACHE_NAME="football-arcade-v19-dense-mobile-spectators";
 const APP_SHELL=[
   "./",
   "./index.html",
