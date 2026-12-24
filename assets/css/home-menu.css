@@ -281,3 +281,85 @@ body:has(#home.active) .side-stand-right{
 body:has(#home.active) .side-stand-right .crowd-wave-art{transform:scaleX(-1)!important}
 
 body:has(#home.active) .stadium:after{image-rendering:pixelated!important}
+
+
+/* Home-menu art direction: match the approved stadium-centre-circle mockup. */
+body:has(#home.active) #home .hero h1{
+  font-family:"Press Start 2P",monospace!important;
+  font-size:clamp(15px,3.2vw,34px)!important;
+  line-height:1.55!important;letter-spacing:-.055em!important;
+  text-shadow:4px 4px 0 #092719,7px 7px 0 #03180f!important;
+}
+body:has(#home.active) #home .hero h1 span{
+  color:#ffd34e!important;-webkit-text-fill-color:#ffd34e!important;
+  text-shadow:4px 4px 0 #7a3d12,7px 7px 0 #03180f!important;
+}
+body:has(#home.active) .stadium-flags{
+  left:0!important;right:0!important;width:100%!important;
+  top:15%!important;height:clamp(66px,8.5vw,120px)!important;
+  background-size:100% 100%!important;
+}
+body:has(#home.active) .stands{
+  background-color:#103d2c!important;
+  box-shadow:0 5px 0 #e7d49b,0 11px 0 #06291e,0 18px 24px #00170f99!important;
+}
+body:has(#home.active) .side-stand{
+  width:43%!important;top:21%!important;height:34%!important;
+  box-shadow:inset 0 0 0 4px #082c22,0 9px 0 #052c21,0 16px 20px #00170fa8!important;
+}
+body:has(#home.active) .side-stand-left{
+  clip-path:polygon(0 0,100% 24%,100% 100%,0 100%)!important;
+}
+body:has(#home.active) .side-stand-right{
+  clip-path:polygon(0 24%,100% 0,100% 100%,0 100%)!important;
+}
+body:has(#home.active) .stadium:after{
+  top:16%!important;width:clamp(220px,24vw,330px)!important;
+  height:clamp(320px,47vh,430px)!important;
+  filter:drop-shadow(0 5px 0 #3b2814) drop-shadow(0 12px 12px #001c13a8)!important;
+}
+body:has(#home.active) .trophy-podium{
+  top:62%!important;width:clamp(180px,23vw,270px)!important;
+  height:38px!important;background:linear-gradient(180deg,#eac85e 0 13%,#9a6827 13% 22%,#14543a 22% 100%)!important;
+}
+body:has(#home.active) .pitch{
+  top:47%!important;
+  background:repeating-linear-gradient(90deg,#168d49 0 12.5%,#107a3e 12.5% 25%)!important;
+}
+body:has(#home.active) .field-markings{
+  opacity:.92!important;filter:drop-shadow(1px 1px 0 #164b31)!important;
+}
+body:has(#home.active) .menu-main-button .main-button-icon{
+  display:block!important;flex:0 0 clamp(25px,3vw,34px)!important;
+  width:clamp(25px,3vw,34px)!important;height:clamp(25px,3vw,34px)!important;
+  shape-rendering:crispEdges!important;filter:drop-shadow(2px 2px 0 #173523)!important;
+}
+body:has(#home.active) .menu-main-button.daily-main{
+  background:#f4bd22!important;color:#fff9e8!important;
+  box-shadow:0 7px 0 #70440d,0 11px 0 #031b14,inset 0 3px 0 #fff5b0,inset 0 -5px 0 #b87912!important;
+}
+body:has(#home.active) .menu-main-button.practice-main{
+  background:#159b45!important;color:#fff9e8!important;
+  box-shadow:0 7px 0 #07552c,0 11px 0 #031b14,inset 0 3px 0 #8fe78a,inset 0 -5px 0 #08652f!important;
+}
+body:has(#home.active) .menu-main-button span{
+  font:800 clamp(15px,2.1vw,21px)/1 "Barlow Condensed",sans-serif!important;
+  letter-spacing:.1em!important;
+}
+body:has(#home.active) .menu-main-button.daily-main:active,
+body:has(#home.active) .menu-main-button.practice-main:active{
+  box-shadow:0 1px 0 #042819,0 3px 0 #031b14,inset 0 3px 0 #ffffff55!important;
+}
+@media(min-width:760px){
+ body:has(#home.active) .stadium:after{top:13%!important;width:clamp(270px,24vw,360px)!important;height:48vh!important}
+ body:has(#home.active) .pitch{top:46%!important}
+ body:has(#home.active) .side-stand{width:44%!important;top:20%!important;height:36%!important}
+}
+@media(max-width:600px){
+ body:has(#home.active) #home .hero h1{font-size:clamp(13px,4vw,20px)!important}
+ body:has(#home.active) .stadium:after{top:18%!important;width:min(68vw,285px)!important;height:39vh!important}
+ body:has(#home.active) .trophy-podium{top:59%!important;width:190px!important;height:28px!important}
+ body:has(#home.active) .pitch{top:47%!important}
+ body:has(#home.active) .side-stand{width:45%!important;top:23%!important;height:32%!important}
+ body:has(#home.active) .menu-main-button .main-button-icon{width:24px!important;height:24px!important;flex-basis:24px!important}
+}
