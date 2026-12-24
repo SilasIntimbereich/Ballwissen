@@ -31,6 +31,12 @@ test("home menu exposes every offline mode and utility screen", async () => {
   assert.ok(css.includes(".normal-grid .mode-card:nth-child(2)"));
   assert.ok(css.includes(".daily-grid .mode-card,.normal-grid .mode-card{grid-column:span 1!important}"));
   assert.ok(css.includes("h1 span{background:none;color:#f0c64a"));
+  const manifest = JSON.parse(await read("dist/manifest.webmanifest"));
+  assert.equal(manifest.name, "WORLD CUP BALL KNOWLEDGE");
+  assert.equal(manifest.short_name, "WORLD CUP BALL");
+  const appIcon = await read("dist/assets/icons/football-arcade.svg");
+  assert.match(appIcon, /World Cup Ball Knowledge app icon/);
+  assert.doesNotMatch(appIcon, />FA</);
   const serviceWorker = await read("dist/sw.js");
   assert.match(serviceWorker, /\.\/assets\/js\/menu\.js/);
   assert.match(serviceWorker, /ATTRIBUTION\.txt/);

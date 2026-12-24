@@ -13,7 +13,8 @@
     "build:public": "node scripts/build-public.mjs",
     "build": "npm run build:public",
     "test:browser": "node browser-tests/smoke.mjs",
-    "audit:rarity": "node scripts/audit-rarity-distribution.mjs"
+    "audit:rarity": "node scripts/audit-rarity-distribution.mjs",
+    "test:offline": "node browser-tests/offline.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.0"

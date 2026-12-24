@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {createServer} from "node:http";
-import {readFile} from "node:fs/promises";
+import {mkdir,readFile} from "node:fs/promises";
 import {resolve,extname,sep} from "node:path";
 import {chromium,webkit} from "playwright";
 
@@ -19,32 +19,115 @@ const server=createServer(async(req,res)=>{
 });
 await new Promise(done=>server.listen(0,"127.0.0.1",done));
 const origin="http://127.0.0.1:"+server.address().port;
+await mkdir("artifacts",{recursive:true});
+const chooseMode=async(page,mode)=>{
+ const menu=mode.startsWith("daily-")?"daily":"practice";
+ await page.locator('[data-menu-toggle="'+menu+'"]').click();
+ await page.locator('[data-mode="'+mode+'"]').click();
+};
+let currentStage="browser startup";
+const setStage=name=>{currentStage=name;console.log("\n[browser-smoke] START "+name);};
 const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
 let webkitBrowser;
 try{
  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:"block"});
+ context.setDefaultTimeout(15000);context.setDefaultNavigationTimeout(15000);
+ setStage("mobile menu, navigation and core gameplay");
  const page=await context.newPage();
  const errors=[];
  page.on("pageerror",error=>errors.push(error.message));
  await page.goto(origin,{waitUntil:"domcontentloaded"});
  await page.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
+ await page.evaluate(()=>document.fonts.ready);
+ // Check the three animated crowd layers and the two minimal utility shortcuts.
+ assert.equal(await page.locator(".corner-flag").count(),2,"the far end of the pitch must have two corner flags");
+ assert.ok(await page.locator(".corner-flag").first().evaluate(el=>getComputedStyle(el,":after").clipPath.includes("polygon")),"corner flags must keep their pixel-triangle shape");
+ assert.equal(await page.locator(".crowd-wave-art").count(),3,"the far stand and both side stands must each render the crowd wave");
+ assert.equal(await page.locator(".field-markings path").count(),10,"the pitch must use a single coherent set of perspective field markings");
+ assert.equal(await page.locator(".pitch-line").count(),0,"the obsolete floating field line must be removed");
+ const fieldGeometry=await page.locator(".field-markings").boundingBox();
+ assert.ok(fieldGeometry.width>0&&fieldGeometry.height>0,"field markings must render over the complete trapezoid pitch");
+ const sideGeometry=await page.locator(".side-stand-left").boundingBox();
+ assert.ok(sideGeometry.width>=page.viewportSize().width*.35,"left side stand must occupy the pitch-side stadium space");
+ assert.ok(await page.locator(".stands picture>.crowd-wave-far").evaluate(el=>el.getAttribute("src").includes("stadium-crowd-wave.svg")),"the far stand must use its dedicated spectator rows");
+
+ await page.locator(".crowd-wave-art").evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
+ assert.equal(await page.locator(".crowd-wave-art").evaluateAll(images=>images.every(image=>image.naturalWidth>0)),true,"all crowd-wave artwork must load");
+ const waveMarkup=await page.evaluate(async()=>await (await fetch("./images/stadium-crowd-wave.svg")).text());
+ assert.equal((waveMarkup.match(/<animateTransform/g)||[]).length,240,"the far stand must contain 240 independently timed pixel spectators");
+ const sideWaveMarkup=await page.evaluate(async()=>await (await fetch("./images/stadium-side-crowd-wave.svg")).text());
+ assert.equal((sideWaveMarkup.match(/<animateTransform/g)||[]).length,156,"each side stand must contain 96 independently timed pixel spectators");
+ assert.equal((waveMarkup.match(/<animate attributeName="visibility"/g)||[]).length,480,"far-stand spectators must switch between seated and raised-arm poses");
+ assert.equal((sideWaveMarkup.match(/<animate attributeName="visibility"/g)||[]).length,312,"side-stand spectators must switch between seated and raised-arm poses");
+ const mainWavePhases=[...waveMarkup.matchAll(/begin="(-?[0-9.]+)s"/g)].map(match=>match[1]);
+ const sideWavePhases=[...sideWaveMarkup.matchAll(/begin="(-?[0-9.]+)s"/g)].map(match=>match[1]);
+ const mainJumpPhases=[...waveMarkup.matchAll(/<animateTransform[^>]*begin="(-?[0-9.]+)s"/g)].map(match=>Number(match[1]));
+ const sideJumpPhases=[...sideWaveMarkup.matchAll(/<animateTransform[^>]*begin="(-?[0-9.]+)s"/g)].map(match=>Number(match[1]));
+ assert.ok(Math.max(...mainJumpPhases)<2.4,"the full far-stand wave must complete its stagger within one animation loop");
+ assert.ok(Math.max(...sideJumpPhases)<2.4,"the side-stand wave must complete its stagger within one animation loop");
+ for(let row=0;row<10;row++){
+  const farRow=mainJumpPhases.slice(row*24,(row+1)*24);
+  assert.ok(farRow.every((phase,index)=>index===0||phase>farRow[index-1]),"far-stand wave timing must move from left to right");
+ }
+ for(let row=0;row<26;row++){
+  const sideRow=sideJumpPhases.slice(row*6,(row+1)*6);
+  assert.ok(sideRow.every((phase,index)=>index===0||phase>sideRow[index-1]),"side-stand wave timing must move from left to right");
+ }
+ assert.ok(new Set(mainWavePhases).size>=24,"the far-stand La Ola must have staggered timing across the row");
+ assert.ok(new Set(sideWavePhases).size>=6,"the side-stand La Ola must have staggered timing across the row");
+ const reducedMotionVisibility=await page.evaluate(()=>{document.body.classList.add("reduce-motion");const value=getComputedStyle(document.querySelector(".crowd-wave-art")).visibility;document.body.classList.remove("reduce-motion");return value;});
+ assert.equal(reducedMotionVisibility,"hidden","the crowd animation must respect the in-game reduced-motion setting");
+ const utilityButtons=page.locator(".future-main");
+ assert.equal(await utilityButtons.count(),2,"leaderboard and album must remain two icon-only shortcuts");
+ for(let i=0;i<2;i++){
+  const button=utilityButtons.nth(i);
+  assert.equal(await button.locator("span").evaluate(el=>getComputedStyle(el).display),"none","utility shortcut labels must stay hidden");
+  const style=await button.evaluate(el=>{const s=getComputedStyle(el);return {background:s.backgroundColor,border:s.borderTopWidth,shadow:s.boxShadow};});
+  assert.equal(style.background,"rgba(0, 0, 0, 0)","utility shortcuts must have no tile background");
+  assert.equal(style.border,"0px","utility shortcuts must have no frame");
+  assert.equal(style.shadow,"none","utility shortcuts must have no tile shadow");
+ }
+ const primaryBorder=await page.locator(".daily-main").evaluate(el=>({width:getComputedStyle(el).borderTopWidth,shape:getComputedStyle(el).clipPath}));
+ assert.equal(primaryBorder.width,"4px","primary menu buttons must retain their thick continuous frame");
+ assert.ok(primaryBorder.shape.includes("polygon"),"primary menu buttons must retain stepped pixel corners");
+ const subChoiceShape=await page.locator("#daily-choices .mode-card").first().evaluate(el=>getComputedStyle(el).clipPath);
+ const utilityShape=await page.locator("#home .utility-card").first().evaluate(el=>getComputedStyle(el).clipPath);
+ assert.ok(subChoiceShape.includes("polygon"),"Daily difficulty buttons must use stepped pixel corners");
+ const difficultyLabelSize=await page.locator("#daily-choices .mode-card strong").first().evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
+ assert.ok(difficultyLabelSize>=13,"Daily and Practice difficulty labels must remain readable on mobile");
+ assert.ok(utilityShape.includes("polygon"),"statistics and settings buttons must use stepped pixel corners");
+ await page.screenshot({path:"artifacts/home-mobile.png",fullPage:true});
  assert.equal(await page.locator(".data-sources").evaluate(el=>el.open),false,"source credits must start collapsed to keep the menu compact");
  assert.ok(await page.evaluate(()=>document.documentElement.scrollHeight<=window.innerHeight+1),"the home menu must fit on one 390x844 mobile viewport without vertical scrolling");
  await page.locator(".data-sources summary").click();
  assert.equal(await page.locator(".data-sources").evaluate(el=>el.open),true,"source credits must expand on demand");
  await page.locator(".data-sources summary").click();
+ const dailyToggle=page.locator('[data-menu-toggle="daily"]');
+ const practiceToggle=page.locator('[data-menu-toggle="practice"]');
+ await dailyToggle.click();
+ assert.equal(await dailyToggle.getAttribute("aria-expanded"),"true","Daily toggle must expose its expanded state");
+ assert.equal(await page.locator("#daily-choices").isVisible(),true,"Daily choices must open on tap");
+ await page.screenshot({path:"artifacts/home-mobile-daily-open.png",fullPage:true});
+ await practiceToggle.click();
+ assert.equal(await dailyToggle.getAttribute("aria-expanded"),"false","Opening Practice must close Daily");
+ assert.equal(await page.locator("#daily-choices").isVisible(),false);
+ assert.equal(await practiceToggle.getAttribute("aria-expanded"),"true");
+ assert.equal(await page.locator("#practice-choices").isVisible(),true,"Practice choices must open on tap");
+ await practiceToggle.click();
+ assert.equal(await practiceToggle.getAttribute("aria-expanded"),"false","Tapping an open menu must close it");
+ assert.equal(await page.locator("#practice-choices").isVisible(),false);
  const tileBackgrounds=await page.locator(".mode-card").evaluateAll(cards=>cards.map(card=>getComputedStyle(card).backgroundImage));
  assert.ok(tileBackgrounds.every(value=>value==="none"),"menu mode tiles must use flat colours, not gradients");
  assert.equal(await page.locator("[data-mode]").count(),5,"the home menu must expose only the five retained game modes");
  assert.equal(await page.locator("[data-mode^='daily-']:not(:disabled)").count(),3);
  for(const [year,count] of [[2010,32],[2014,32],[2018,32],[2022,32],[2026,48]]){
-  await page.locator('[data-mode="easy"]').click();
+  await chooseMode(page,"easy");
   await page.locator("#year").selectOption(String(year));
   assert.equal(await page.locator(".team-button").count(),count,year+" must expose every team");
   await page.locator("#select [data-back]").click();
  }
  const openTeam=async(mode,year,name)=>{
-  await page.locator('[data-mode="'+mode+'"]').click();
+  await chooseMode(page,mode);
   await page.locator("#year").selectOption(String(year));
   await page.locator("#team-grid .team-button").getByText(name,{exact:true}).click();
   await page.waitForFunction(()=>document.querySelectorAll(".player-card").length>0);
@@ -63,6 +146,7 @@ try{
   assert.equal(await alert.locator(".rarity-burst i").count(),counts[tier],"particle count must scale sharply with player rarity");
  };
  await openTeam("easy",2018,"France");
+ assert.equal((await page.locator("#game-mode").textContent()).trim(),"PRACTICE EASY","the Easy submenu must be labelled as Practice Easy in-game");
  assert.equal((await page.locator("#game-team > span:last-child").textContent()).trim(),"France");
  assert.equal((await page.locator("#game-team > .pixel-flag").count()),1,"team headers must show the country flag separately from the accessible name");
  assert.match((await page.locator("#game-tournament").textContent()).trim(),/WORLD CUP 2018/);
@@ -107,6 +191,7 @@ try{
  assert.equal((await page.locator("#local-best").textContent()).trim(),"43%");
  await page.locator("#stats [data-back]").click();
  await openTeam("hard",2018,"Argentina");
+ assert.equal((await page.locator("#game-mode").textContent()).trim(),"PRACTICE HARD","the Hard submenu must be labelled as Practice Hard in-game");
  assert.equal((await page.locator(".player-hint").first().textContent()).trim(),"HIDDEN PLAYER");
  await page.locator("#guess").fill("Messi");await page.locator("#guess").press("Enter");
  await page.waitForFunction(()=>document.querySelector(".player-card.found .player-name")?.textContent==="Lionel Messi");
@@ -115,7 +200,7 @@ try{
   assert.equal(await page.locator('[data-mode="practice"]').count(),0,"Practice must stay hidden from the home menu");
 assert.equal(await page.locator('[data-mode="tournament"]').count(),0,"Challenge must stay hidden from the home menu");
  const dailyStart=async tier=>{
-  await page.locator('[data-mode="daily-'+tier+'"]').click();
+  await chooseMode(page,"daily-"+tier);
   await page.waitForFunction(()=>document.querySelector("#game").classList.contains("active"));
   assert.ok(await page.locator(".player-card").count()>0,"Daily must load a squad");
  };
@@ -212,14 +297,16 @@ assert.equal(await page.locator('[data-mode="tournament"]').count(),0,"Challenge
  assert.deepEqual(errors,[],"mobile gameplay must not throw runtime errors");
  await context.close();
 
+ setStage("timer thresholds and background-time accounting");
  const timerContext=await browser.newContext({viewport:{width:390,height:844}});
+ timerContext.setDefaultTimeout(15000);timerContext.setDefaultNavigationTimeout(15000);
  const timerPage=await timerContext.newPage();
  const timerErrors=[];
  timerPage.on("pageerror",error=>timerErrors.push(error.message));
  await timerPage.clock.install();
  await timerPage.goto(origin,{waitUntil:"domcontentloaded"});
  await timerPage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
- await timerPage.locator('[data-mode="easy"]').click();
+ await chooseMode(timerPage,"easy");
  await timerPage.locator("#year").selectOption("2018");
  await timerPage.locator("#team-grid .team-button").getByText("Argentina",{exact:true}).click();
  await timerPage.clock.fastForward(90_000);
@@ -239,7 +326,7 @@ assert.equal(await page.locator('[data-mode="tournament"]').count(),0,"Challenge
  // Return to the home menu before starting the background-time scenario.
  await timerPage.locator("#result-home").click();
  // Background time is charged when the page becomes visible again.
- await timerPage.locator('[data-mode="easy"]').click();
+ await chooseMode(timerPage,"easy");
  await timerPage.locator("#year").selectOption("2018");
  await timerPage.locator("#team-grid .team-button").getByText("Argentina",{exact:true}).click();
   await timerPage.evaluate(()=>Object.defineProperty(document,"hidden",{configurable:true,get:()=>window.__simulatedHidden}));
@@ -252,33 +339,16 @@ assert.equal(await page.locator('[data-mode="tournament"]').count(),0,"Challenge
  assert.match(await timerPage.locator("#result-message").textContent(),/Time is up/);
  await timerContext.close();
 
- const offlineContext=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:"allow"});
- const offlinePage=await offlineContext.newPage();
- const offlineErrors=[];
- offlinePage.on("pageerror",error=>offlineErrors.push(error.message));
- await offlinePage.goto(origin,{waitUntil:"domcontentloaded"});
- await offlinePage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
- await offlinePage.evaluate(()=>navigator.serviceWorker.ready);
- await offlinePage.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
- await offlineContext.setOffline(true);
- await offlinePage.reload({waitUntil:"domcontentloaded"});
- await offlinePage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
- await offlinePage.locator('[data-mode="easy"]').click();
- await offlinePage.locator("#year").selectOption("2018");
- await offlinePage.locator("#team-grid .team-button").getByText("Argentina",{exact:true}).click();
- await offlinePage.locator("#guess").fill("Messi");await offlinePage.locator("#guess").press("Enter");
- await offlinePage.waitForFunction(()=>document.querySelector("#score").textContent==="1");
- assert.deepEqual(offlineErrors,[],"cached app must run after an offline reload");
- await offlineContext.close();
-
+ setStage("WebKit gameplay");
  webkitBrowser=await webkit.launch({headless:true});
  const webkitContext=await webkitBrowser.newContext({viewport:{width:390,height:844},hasTouch:true});
+ webkitContext.setDefaultTimeout(15000);webkitContext.setDefaultNavigationTimeout(15000);
  const webkitPage=await webkitContext.newPage();
  const webkitErrors=[];
  webkitPage.on("pageerror",error=>webkitErrors.push(error.message));
  await webkitPage.goto(origin,{waitUntil:"domcontentloaded"});
  await webkitPage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
- await webkitPage.locator('[data-mode="easy"]').click();
+ await chooseMode(webkitPage,"easy");
  await webkitPage.locator("#year").selectOption("2018");
  await webkitPage.locator("#team-grid .team-button").getByText("Argentina",{exact:true}).click();
  await webkitPage.locator("#guess").fill("Messi");await webkitPage.locator("#guess").press("Enter");
@@ -292,14 +362,16 @@ assert.equal(await page.locator('[data-mode="tournament"]').count(),0,"Challenge
  await webkitContext.close();
  await webkitBrowser.close();
  webkitBrowser=null;
+ setStage("Daily Legendary timeout reveal");
  const dailyTimerContext=await browser.newContext({viewport:{width:390,height:844}});
+ dailyTimerContext.setDefaultTimeout(15000);dailyTimerContext.setDefaultNavigationTimeout(15000);
  const dailyTimerPage=await dailyTimerContext.newPage();
  const dailyTimerErrors=[];
  dailyTimerPage.on("pageerror",error=>dailyTimerErrors.push(error.message));
  await dailyTimerPage.clock.install();
  await dailyTimerPage.goto(origin,{waitUntil:"domcontentloaded"});
  await dailyTimerPage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
- await dailyTimerPage.locator('[data-mode="daily-legendary"]').click();
+ await chooseMode(dailyTimerPage,"daily-legendary");
  await dailyTimerPage.waitForFunction(()=>document.querySelector("#game").classList.contains("active"));
  assert.equal((await dailyTimerPage.locator("#game-team > span:last-child").textContent()).trim(),"MYSTERY SQUAD");
  await dailyTimerPage.clock.runFor(120_000);
@@ -311,13 +383,15 @@ assert.equal(await page.locator('[data-mode="tournament"]').count(),0,"Challenge
  assert.equal(await dailyTimerPage.locator(".player-card .player-hint").filter({hasText:"NOT FOUND"}).count(),0,"Daily timeout must reveal available player details");
  assert.deepEqual(dailyTimerErrors,[]);
  await dailyTimerContext.close();
+ setStage("Perfect Run and reduced-motion behavior");
  const perfectContext=await browser.newContext({viewport:{width:390,height:844},reducedMotion:"reduce"});
+ perfectContext.setDefaultTimeout(15000);perfectContext.setDefaultNavigationTimeout(15000);
  const perfectPage=await perfectContext.newPage();
  const perfectErrors=[];
  perfectPage.on("pageerror",error=>perfectErrors.push(error.message));
  await perfectPage.goto(origin,{waitUntil:"domcontentloaded"});
  await perfectPage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
- await perfectPage.locator('[data-mode="easy"]').click();
+ await chooseMode(perfectPage,"easy");
  await perfectPage.locator("#year").selectOption("2018");
  await perfectPage.locator("#team-grid .team-button").getByText("France",{exact:true}).click();
  const perfectNames=await perfectPage.evaluate(async()=>{
@@ -337,14 +411,16 @@ assert.equal(await page.locator('[data-mode="tournament"]').count(),0,"Challenge
  assert.deepEqual(perfectErrors,[],"normal Perfect Run celebration must not throw runtime errors");
  await perfectContext.close();
 const openTeamOnPage=async(page,mode,year,name)=>{
- await page.locator('[data-mode="'+mode+'"]').click();
+ await chooseMode(page,mode);
  await page.locator("#year").selectOption(String(year));
  await page.locator("#team-grid .team-button").getByText(name,{exact:true}).click();
  await page.waitForFunction(()=>document.querySelectorAll(".player-card").length>0);
 };
 
  // Regression: abandoning a round must stop its timer and a fresh round must reset all state.
+ setStage("desktop round lifecycle reset");
  const lifecycleContext=await browser.newContext({viewport:{width:1440,height:900}});
+ lifecycleContext.setDefaultTimeout(15000);lifecycleContext.setDefaultNavigationTimeout(15000);
  const lifecyclePage=await lifecycleContext.newPage();
  const lifecycleErrors=[];
  lifecyclePage.on("pageerror",error=>lifecycleErrors.push(error.message));
@@ -355,7 +431,7 @@ const openTeamOnPage=async(page,mode,year,name)=>{
  await lifecyclePage.locator("#guess").press("Enter");
  await lifecyclePage.waitForFunction(()=>document.querySelector("#score").textContent==="1");
  await lifecyclePage.locator("#game [data-back]").click();
- await lifecyclePage.locator('[data-mode="easy"]').click();
+ await chooseMode(lifecyclePage,"easy");
  await lifecyclePage.locator("#year").selectOption("2018");
  await lifecyclePage.locator("#team-grid .team-button").getByText("France",{exact:true}).click();
  await lifecyclePage.waitForFunction(()=>document.querySelectorAll(".player-card").length===23);
@@ -371,13 +447,15 @@ const openTeamOnPage=async(page,mode,year,name)=>{
  await lifecycleContext.close();
 
  // Regression: a rapid duplicate submit on the final answer must finish and record exactly once.
+ setStage("duplicate final-answer submission");
  const rapidContext=await browser.newContext({viewport:{width:1280,height:800}});
+ rapidContext.setDefaultTimeout(15000);rapidContext.setDefaultNavigationTimeout(15000);
  const rapidPage=await rapidContext.newPage();
  const rapidErrors=[];
  rapidPage.on("pageerror",error=>rapidErrors.push(error.message));
  await rapidPage.goto(origin,{waitUntil:"domcontentloaded"});
  await rapidPage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
- await rapidPage.locator('[data-mode="easy"]').click();
+ await chooseMode(rapidPage,"easy");
  await rapidPage.locator("#year").selectOption("2018");
  await rapidPage.locator("#team-grid .team-button").getByText("France",{exact:true}).click();
  const rapidNames=await rapidPage.evaluate(async()=>{
@@ -404,15 +482,17 @@ const openTeamOnPage=async(page,mode,year,name)=>{
  await rapidContext.close();
 
  // Regression: Daily Common and Niche must both handle timeout across all three rounds.
+ setStage("Daily Common and Niche timeout across all rounds");
  for(const tier of ["common","niche"]){
   const dailyTimeoutContext=await browser.newContext({viewport:{width:1280,height:800}});
+  dailyTimeoutContext.setDefaultTimeout(15000);dailyTimeoutContext.setDefaultNavigationTimeout(15000);
   const dailyTimeoutPage=await dailyTimeoutContext.newPage();
   const dailyTimeoutErrors=[];
   dailyTimeoutPage.on("pageerror",error=>dailyTimeoutErrors.push(error.message));
   await dailyTimeoutPage.clock.install();
   await dailyTimeoutPage.goto(origin,{waitUntil:"domcontentloaded"});
   await dailyTimeoutPage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
-  await dailyTimeoutPage.locator('[data-mode="daily-'+tier+'"]').click();
+  await chooseMode(dailyTimeoutPage,"daily-"+tier);
   await dailyTimeoutPage.waitForFunction(()=>document.querySelector("#game").classList.contains("active"));
   for(let round=0;round<3;round++){
    await dailyTimeoutPage.clock.runFor(120_000);
@@ -429,19 +509,42 @@ const openTeamOnPage=async(page,mode,year,name)=>{
  }
 
  // Desktop layout sanity: the main game must not create horizontal page overflow.
+ setStage("desktop overflow checks");
  const desktopContext=await browser.newContext({viewport:{width:1440,height:900}});
+ desktopContext.setDefaultTimeout(15000);desktopContext.setDefaultNavigationTimeout(15000);
  const desktopPage=await desktopContext.newPage();
  await desktopPage.goto(origin,{waitUntil:"domcontentloaded"});
  await desktopPage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
+ await desktopPage.evaluate(()=>document.fonts.ready);
+ await desktopPage.screenshot({path:"artifacts/home-desktop.png",fullPage:true});
  const homeOverflow=await desktopPage.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth);
  assert.equal(homeOverflow,false,"desktop home must not overflow horizontally");
- await desktopPage.locator('[data-mode="hard"]').click();
+ await chooseMode(desktopPage,"hard");
  await desktopPage.locator("#year").selectOption("2018");
  await desktopPage.locator("#team-grid .team-button").getByText("Argentina",{exact:true}).click();
  const gameOverflow=await desktopPage.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth);
  assert.equal(gameOverflow,false,"desktop gameplay must not overflow horizontally");
  await desktopContext.close();
+ const landscapeContext=await browser.newContext({viewport:{width:844,height:390},isMobile:true,hasTouch:true});
+ landscapeContext.setDefaultTimeout(15000);landscapeContext.setDefaultNavigationTimeout(15000);
+ const landscapePage=await landscapeContext.newPage();
+ await landscapePage.goto(origin,{waitUntil:"domcontentloaded"});
+ await landscapePage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
+ await landscapePage.evaluate(()=>document.fonts.ready);
+ await landscapePage.screenshot({path:"artifacts/home-landscape.png",fullPage:true});
+ const landscapeGeometry=await landscapePage.evaluate(()=>{
+  const style=getComputedStyle(document.querySelector(".stadium"),"::after");
+  const cupBottom=parseFloat(style.top)+parseFloat(style.height);
+  const menuTop=document.querySelector(".mode-groups").getBoundingClientRect().top;
+  return {cupBottom,menuTop,scrollHeight:document.documentElement.scrollHeight,viewportHeight:innerHeight};
+ });
+ assert.ok(landscapeGeometry.cupBottom<=landscapeGeometry.menuTop,"the trophy must not overlap the fixed menu in landscape");
+ assert.ok(landscapeGeometry.scrollHeight<=landscapeGeometry.viewportHeight+1,"the landscape home menu must fit without vertical scrolling");
+ await landscapeContext.close();
  console.log("Browser smoke suite passed: Chromium mobile/offline plus WebKit gameplay, all modes, Daily Perfect/Give Up/timeout reveals, normal Perfect Run gold celebration, reduced-motion handling, results, timer, stats and settings.");
+}catch(error){
+ console.error("[browser-smoke] FAILED during: "+currentStage);
+ throw error;
 }finally{
  if(webkitBrowser)await webkitBrowser.close();
  await browser.close();

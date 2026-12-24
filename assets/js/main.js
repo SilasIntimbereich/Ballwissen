@@ -114,7 +114,7 @@ async function startGame(selected){
  dailyState=null;mode=mode==="hard"?"hard":"easy";team=selected;
  resetGameView();
  setTeamLabel($("#game-team"),team.id,team.name);$("#game-tournament").textContent="WORLD CUP "+team.year;
- $("#game-mode").textContent=practiceOnly?"PRACTICE · NO TIMER":mode==="easy"?"NORMAL EASY":"NORMAL HARD";
+ $("#game-mode").textContent=practiceOnly?"PRACTICE · NO TIMER":mode==="easy"?"PRACTICE EASY":"PRACTICE HARD";
  $("#game-heading").textContent="NAME THE SQUAD";show("game");clearInterval(tick);updateTimer();
  if(!Array.isArray(team.players)||!team.players.length){
   $("#online-message").textContent="This squad's local roster could not be loaded. Return to the menu and refresh the app.";
@@ -309,7 +309,7 @@ $("#guess-form").addEventListener("submit",async event=>{
 });
 $("#give-up").onclick=()=>finish(true).catch(error=>{$("#feedback").textContent=error.message||"Could not finish this round.";$("#give-up").disabled=false;});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncClock();});
-$("#result-home").onclick=()=>{if(dailyState){if(dailyState.current<3){startDailyTeam(dailyState.current+1);return;}if(!dailyState.finalShown){finishDailyOverall();return;}}dailyState=null;clearInterval(tick);show("home");};
+$("#result-home").onclick=()=>{if(dailyState){if(dailyState.current<3){startDailyTeam(dailyState.current+1);return;}if(!dailyState.finalShown){finishDailyOverall();return;}}dailyState=null;clearInterval(tick);document.querySelectorAll(".mode-choice-panel").forEach(panel=>{panel.hidden=true;});document.querySelectorAll("[data-menu-toggle]").forEach(toggle=>toggle.setAttribute("aria-expanded","false"));show("home");};
 document.querySelectorAll("[data-back]").forEach(button=>button.onclick=()=>{clearInterval(tick);tick=null;deadlineAt=0;dailyState=null;show("home");});
 $("#year").onchange=renderTeams;
 document.querySelectorAll("[data-mode]").forEach(button=>button.onclick=()=>{const selected=button.dataset.mode;if(selected.startsWith("daily")){startDaily(selected);return;}practiceOnly=selected==="practice";mode=selected==="hard"?"hard":"easy";show("select");renderTeams();});
@@ -323,7 +323,8 @@ for(const tier of ["common","niche","legendary"]){
  const ready=dailyCounts[tier]>=3;
  button.disabled=!ready;
  button.title=ready?"Local unranked challenge with three squads from this tier.":"Daily mode needs at least three eligible local squads.";
- button.querySelector("small").textContent=ready?"3 teams · unranked":"Not enough eligible teams";
+ const statusLabel=button.querySelector("small");
+ if(statusLabel)statusLabel.textContent=ready?"3 teams · unranked":"Not enough eligible teams";
 }
 $("#data-status").textContent="LOCAL SQUADS: "+allTeams.filter(item=>item.players.length).length+" · LOCAL UNRANKED PLAY";
 renderTeams();

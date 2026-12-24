@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 500" role="img" aria-labelledby="title desc" shape-rendering="crispEdges">
+<title id="title">FIFA World Cup trophy, pixel-art rendering</title>
+<desc id="desc">A restrained pixel-art interpretation of the FIFA World Cup trophy: a large globe lifted by two intertwined stylised human figures above the distinctive green malachite base.</desc>
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2=".1"><stop stop-color="#805019"/><stop offset=".2" stop-color="#c88a25"/><stop offset=".43" stop-color="#f8d96a"/><stop offset=".62" stop-color="#fff0a0"/><stop offset=".82" stop-color="#d89a2d"/><stop offset="1" stop-color="#744718"/></linearGradient>
+ <linearGradient id="globe" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff2a1"/><stop offset=".38" stop-color="#f5d451"/><stop offset=".72" stop-color="#d99a29"/><stop offset="1" stop-color="#98601e"/></linearGradient>
+ <linearGradient id="malachite" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#052c22"/><stop offset=".28" stop-color="#176747"/><stop offset=".52" stop-color="#368b60"/><stop offset=".78" stop-color="#14583e"/><stop offset="1" stop-color="#04271e"/></linearGradient>
+</defs>
+<ellipse cx="100" cy="493" rx="66" ry="5" fill="#00170f" opacity=".45"/>
+<!-- Globe -->
+<circle cx="100" cy="72" r="61" fill="url(#globe)" stroke="#87531b" stroke-width="3"/>
+<path d="M54 43 67 31 81 35 86 47 77 57 70 72 57 68Z M108 20 124 25 133 38 122 48 110 44 99 33Z M119 66 133 73 136 89 126 103 123 119 111 113 113 94 103 81Z" fill="#b77c28" opacity=".85"/>
+<path d="M51 62Q61 29 91 17" fill="none" stroke="#fff5bf" stroke-width="4" opacity=".55"/>
+<!-- Two intertwined figures and their raised arms -->
+<g stroke="#704719" stroke-width="2.5" stroke-linejoin="miter">
+ <path d="M79 402 68 382 65 357 70 333 62 309 54 284 51 257 57 230 68 205 79 181 78 161 66 143 54 128 53 116 61 111 70 119 84 136 96 154 101 176 96 199 85 222 80 246 84 269 98 291 108 316 108 342 101 369 105 402Z" fill="url(#gold)"/>
+ <path d="M121 402 132 382 135 357 130 333 138 309 146 284 149 257 143 230 132 205 121 181 122 161 134 143 146 128 147 116 139 111 130 119 116 136 104 154 99 176 104 199 115 222 120 246 116 269 102 291 92 316 92 342 99 369 95 402Z" fill="url(#gold)"/>
+ <path d="M54 118 46 106 48 96 56 93 65 101 72 114 66 122Z M146 118 154 106 152 96 144 93 135 101 128 114 134 122Z" fill="#f3cf5b"/>
+ <path d="M80 177 92 194 89 221 78 247 80 273 96 300 101 327 94 353 84 377" fill="none" stroke="#fff0a0" stroke-width="4"/>
+ <path d="M120 177 108 194 111 221 122 247 120 273 104 300 99 327 106 353 116 377" fill="none" stroke="#98601e" stroke-width="4"/>
+ <path d="M70 137H77V132H85V137H90V147H85V153H77V148H70Z" fill="#e7b94b" stroke="#704719" stroke-width="2"/>
+ <path d="M130 137H123V132H115V137H110V147H115V153H123V148H130Z" fill="#e7b94b" stroke="#704719" stroke-width="2"/>
+ <path d="M75 155 85 161 94 177M125 155 115 161 106 177" fill="none" stroke="#fff0a0" stroke-width="3"/>
+</g>
+<!-- Neck and distinctive flared shoulder beneath the figures -->
+<path d="M78 390H122L129 410H71Z" fill="url(#gold)" stroke="#704719" stroke-width="3"/>
+<!-- Green malachite base -->
+<path d="M48 410H152L162 420V477L153 489H47L38 477V420Z" fill="url(#malachite)" stroke="#06271e" stroke-width="3"/>
+<path d="M43 422H157V428H43ZM43 469H157V475H43Z" fill="#78b48a"/>
+<path d="M62 438H138V461H62Z" fill="#063729" stroke="#d9b85e" stroke-width="2"/>
+<path d="M71 445H129V449H71ZM79 453H121V457H79Z" fill="#e9c86a"/>
+<path d="M35 489H165V500H35Z" fill="#c9953e" stroke="#553716" stroke-width="2"/>
+</svg>

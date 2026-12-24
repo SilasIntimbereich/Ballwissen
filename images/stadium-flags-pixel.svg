@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 150" shape-rendering="crispEdges">
+<title>Continuous row of World Cup flags across the stadium roof</title>
+<path fill="#061f18" d="M0 0h1600v15H0z"/><path fill="#d9b95c" d="M0 15h1600v6H0z"/>
+<g stroke="#14281e" stroke-width="4" fill="none"><path d="M40 20v112M145 20v112M250 20v112M355 20v112M460 20v112M565 20v112M670 20v112M775 20v112M880 20v112M985 20v112M1090 20v112M1195 20v112M1300 20v112M1405 20v112M1510 20v112"/></g>
+<g stroke="#17271f" stroke-width="3">
+<g transform="translate(12 43)"><rect width="72" height="48" fill="#fff"/><path fill="#75aadb" d="M0 0h72v16H0zM0 32h72v16H0z"/><path fill="#e9bb43" stroke="none" d="M34 17h4v5h5v4h-5v5h-4v-5h-5v-4h5z"/></g>
+<g transform="translate(117 43)"><rect width="72" height="48" fill="#159447"/><path fill="#f6d447" stroke="none" d="M36 5 66 24 36 43 6 24z"/><circle cx="36" cy="24" r="10" fill="#2454a4" stroke="none"/></g>
+<g transform="translate(222 43)"><rect width="72" height="48" fill="#fff"/><path fill="#20469a" d="M0 0h24v48H0z"/><path fill="#e33d49" d="M48 0h24v48H48z"/></g>
+<g transform="translate(327 43)"><rect width="72" height="48" fill="#e4c34d"/><path fill="#111" d="M0 0h72v16H0z"/><path fill="#d83a3a" d="M0 16h72v16H0z"/></g>
+<g transform="translate(432 43)"><rect width="72" height="48" fill="#fff"/><path fill="#16834a" d="M0 0h24v48H0z"/><path fill="#d83c43" d="M48 0h24v48H48z"/></g>
+<g transform="translate(537 43)"><rect width="72" height="48" fill="#fff"/><circle cx="36" cy="24" r="14" fill="#d7353c" stroke="none"/></g>
+<g transform="translate(642 43)"><rect width="72" height="48" fill="#e9c33f"/><path fill="#c92f37" d="M0 0h72v12H0zM0 36h72v12H0z"/></g>
+<g transform="translate(747 43)"><rect width="72" height="48" fill="#fff"/><path fill="#d7353c" stroke="none" d="M29 0h14v48H29zM0 17h72v14H0z"/></g>
+<g transform="translate(852 43)"><rect width="72" height="48" fill="#fff"/><path fill="#d7353c" d="M0 0h72v16H0z"/><path fill="#21458e" d="M0 32h72v16H0z"/></g>
+<g transform="translate(957 43)"><rect width="72" height="48" fill="#fff"/><path fill="#d7353c" d="M0 0h72v6H0zM0 12h72v6H0zM0 24h72v6H0zM0 36h72v6H0z"/><rect width="31" height="25" fill="#24468b" stroke="none"/></g>
+<g transform="translate(1062 43)"><rect width="72" height="48" fill="#fff"/><path fill="#1e4b9b" d="M0 0h24v48H0z"/><path fill="#d83a43" d="M48 0h24v48H48z"/></g>
+<g transform="translate(1167 43)"><rect width="72" height="48" fill="#fff"/><path fill="#d83b40" d="M0 0h72v16H0zM0 32h72v16H0z"/><rect x="28" width="16" height="48" fill="#d83b40"/></g>
+<g transform="translate(1272 43)"><rect width="72" height="48" fill="#e6c13d"/><path fill="#b72c35" d="M0 0h72v16H0zM0 32h72v16H0z"/></g>
+<g transform="translate(1377 43)"><rect width="72" height="48" fill="#fff"/><path fill="#d83b40" d="M0 0h72v16H0zM0 32h72v16H0z"/></g>
+<g transform="translate(1482 43)"><rect width="72" height="48" fill="#fff"/><path fill="#d83b40" d="M0 0h72v8H0zM0 20h72v8H0zM0 40h72v8H0z"/></g>
+</g>
+<path fill="#082e22" d="M0 132h1600v12H0z"/><path fill="#d7bb68" d="M0 144h1600v6H0z"/>
+</svg>
