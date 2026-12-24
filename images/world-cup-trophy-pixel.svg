@@ -18,6 +18,9 @@
  <path d="M54 118 46 106 48 96 56 93 65 101 72 114 66 122Z M146 118 154 106 152 96 144 93 135 101 128 114 134 122Z" fill="#f3cf5b"/>
  <path d="M80 177 92 194 89 221 78 247 80 273 96 300 101 327 94 353 84 377" fill="none" stroke="#fff0a0" stroke-width="4"/>
  <path d="M120 177 108 194 111 221 122 247 120 273 104 300 99 327 106 353 116 377" fill="none" stroke="#98601e" stroke-width="4"/>
+ <path d="M70 137H77V132H85V137H90V147H85V153H77V148H70Z" fill="#e7b94b" stroke="#704719" stroke-width="2"/>
+ <path d="M130 137H123V132H115V137H110V147H115V153H123V148H130Z" fill="#e7b94b" stroke="#704719" stroke-width="2"/>
+ <path d="M75 155 85 161 94 177M125 155 115 161 106 177" fill="none" stroke="#fff0a0" stroke-width="3"/>
 </g>
 <!-- Neck and distinctive flared shoulder beneath the figures -->
 <path d="M78 390H122L129 410H71Z" fill="url(#gold)" stroke="#704719" stroke-width="3"/>
