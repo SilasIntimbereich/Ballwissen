@@ -1,4 +1,4 @@
-const CACHE_NAME="football-arcade-v23-reference-arena";
+const CACHE_NAME="football-arcade-v24-perspective-pitch";
 const APP_SHELL=[
   "./",
   "./index.html",
