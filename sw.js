@@ -1,4 +1,4 @@
-const CACHE_NAME="football-arcade-v21-mobile-crowd-bounds";
+const CACHE_NAME="football-arcade-v22-stadium-geometry";
 const APP_SHELL=[
   "./",
   "./index.html",
