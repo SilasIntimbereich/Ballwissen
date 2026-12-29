@@ -82,6 +82,7 @@ try{
  assert.ok(fieldStructure.sideRows.every((scale,index)=>index===0||scale>fieldStructure.sideRows[index-1]),"side-stand spectators must grow toward the camera");
  assert.equal(fieldStructure.clips,true,"all three stand sections must have independent perspective boundaries");
  assert.ok(fieldStructure.shells.every(shell=>shell.fill==="#193653"&&shell.stroke===null),"the three stand sections must share one continuous shell without dark diagonal boundary strokes");
+ assert.ok(fieldStructure.sideRails.every(path=>path===undefined),"the old dark diagonal side-stand rails must be absent");
  const legacyLayers=await page.locator(".stadium>.side-stand,.stadium>.stands,.stadium>.stadium-flags,.stadium>.pitch,.stadium>.lights").evaluateAll(els=>els.map(el=>getComputedStyle(el).display));
  assert.ok(legacyLayers.length>=5&&legacyLayers.every(value=>value==="none"),"the phone must not layer obsolete crowd and pitch artwork over the integrated stadium SVG");
  const trophyStyle=await page.locator(".stadium").evaluate(el=>{const style=getComputedStyle(el,":after");return {image:style.backgroundImage,display:style.display,z:style.zIndex,podiumZ:getComputedStyle(document.querySelector(".trophy-podium")).zIndex,borderRadius:style.borderRadius,opacity:style.opacity};});
