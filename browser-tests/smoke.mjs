@@ -550,9 +550,11 @@ const openTeamOnPage=async(page,mode,year,name)=>{
   const heightPx=style.height.endsWith("vh")?parseFloat(style.height)/100*innerHeight:parseFloat(style.height);
   const cupBottom=topPx+heightPx;
   const menuTop=document.querySelector(".mode-groups").getBoundingClientRect().top;
-  return {cupBottom,menuTop,scrollHeight:document.documentElement.scrollHeight,viewportHeight:innerHeight};
+  const podium=document.querySelector(".trophy-podium").getBoundingClientRect();
+  return {cupBottom,menuTop,podiumBottom:podium.bottom,scrollHeight:document.documentElement.scrollHeight,viewportHeight:innerHeight};
  });
  assert.ok(landscapeGeometry.cupBottom<=landscapeGeometry.menuTop,"the trophy must not overlap the fixed menu in landscape");
+ assert.ok(landscapeGeometry.podiumBottom<=landscapeGeometry.menuTop+1,"the podium must also stay clear of the fixed menu in landscape");
  assert.ok(landscapeGeometry.scrollHeight<=landscapeGeometry.viewportHeight+1,"the landscape home menu must fit without vertical scrolling");
  await landscapeContext.close();
  console.log("Browser smoke suite passed: Chromium mobile/offline plus WebKit gameplay, all modes, Daily Perfect/Give Up/timeout reveals, normal Perfect Run gold celebration, reduced-motion handling, results, timer, stats and settings.");
