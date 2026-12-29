@@ -290,6 +290,7 @@ body:has(#home.active) #home .utility-card{
 
 /* Keep all three Daily tiers on one readable line at phone width. */
 @media(max-width:600px) and (orientation:portrait){
+ body:has(#home.active) .mode-choice-panel{left:-8px!important;right:-8px!important;padding:10px!important}
  body:has(#home.active) .mode-choice-panel .mode-card strong{
   white-space:nowrap!important;
   word-break:normal!important;
@@ -297,7 +298,7 @@ body:has(#home.active) #home .utility-card{
   font-size:12px!important;
   letter-spacing:0!important;
   display:block!important;
-  transform:scaleX(.88)!important;
+  transform:scaleX(.92)!important;
   transform-origin:center!important;
  }
 }
