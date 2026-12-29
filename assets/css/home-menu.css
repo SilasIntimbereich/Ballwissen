@@ -281,8 +281,8 @@ body:has(#home.active) #home .utility-card{
   animation:none!important;
  }
  body:has(#home.active) .trophy-podium{
-  top:42%!important;
+  top:41.5%!important;
   width:120px!important;
-  height:18px!important;
+  height:16px!important;
  }
 }
