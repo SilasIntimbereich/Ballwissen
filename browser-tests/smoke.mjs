@@ -53,7 +53,8 @@ try{
   const viewBox=doc.documentElement.getAttribute("viewBox").split(/\s+/).map(Number);
   const intrinsicSize=[Number(doc.documentElement.getAttribute("width")),Number(doc.documentElement.getAttribute("height"))];
   const compositionScale=Number((doc.querySelector("#phone-composition").getAttribute("transform").match(/scale\(([0-9.]+)/)||[])[1]);
-  return {parseErrors:doc.querySelectorAll("parsererror").length,viewBox,intrinsicSize,compositionScale,markings,fanCount:doc.querySelectorAll(".stand-fan").length,flagCount:flags.length,flags,mainRows,sideRows,clips:["mainStandClip","leftStandClip","rightStandClip"].every(id=>doc.querySelector("#"+id)),rightCrowd:!!doc.querySelector("#right-side-stand-crowd[clip-path=\"url(#rightStandClip)\"]")};
+  const shells=["main-stand-shell","left-stand-shell","right-stand-shell"].map(id=>{const el=doc.querySelector("#"+id);return {id,fill:el?.getAttribute("fill"),stroke:el?.getAttribute("stroke")};});
+  return {parseErrors:doc.querySelectorAll("parsererror").length,viewBox,intrinsicSize,compositionScale,markings,fanCount:doc.querySelectorAll(".stand-fan").length,flagCount:flags.length,flags,mainRows,sideRows,shells,clips:["mainStandClip","leftStandClip","rightStandClip"].every(id=>doc.querySelector("#"+id)),rightCrowd:!!doc.querySelector("#right-side-stand-crowd[clip-path=\"url(#rightStandClip)\"]")};
  },fieldSvg);
  const fieldMarkings=fieldStructure.markings;
  assert.equal(fieldStructure.parseErrors,0,"the phone stadium SVG must be valid XML");
@@ -78,6 +79,7 @@ try{
  assert.equal(fieldStructure.sideRows.length,11,"the side stands must have eleven perspective-scaled spectator rows");
  assert.ok(fieldStructure.sideRows.every((scale,index)=>index===0||scale>fieldStructure.sideRows[index-1]),"side-stand spectators must grow toward the camera");
  assert.equal(fieldStructure.clips,true,"all three stand sections must have independent perspective boundaries");
+ assert.ok(fieldStructure.shells.every(shell=>shell.fill==="#193653"&&shell.stroke===null),"the three stand sections must share one continuous shell without dark diagonal boundary strokes");
  const legacyLayers=await page.locator(".stadium>.side-stand,.stadium>.stands,.stadium>.stadium-flags,.stadium>.pitch,.stadium>.lights").evaluateAll(els=>els.map(el=>getComputedStyle(el).display));
  assert.ok(legacyLayers.length>=5&&legacyLayers.every(value=>value==="none"),"the phone must not layer obsolete crowd and pitch artwork over the integrated stadium SVG");
  const trophyStyle=await page.locator(".stadium").evaluate(el=>{const style=getComputedStyle(el,":after");return {image:style.backgroundImage,display:style.display,z:style.zIndex,podiumZ:getComputedStyle(document.querySelector(".trophy-podium")).zIndex,borderRadius:style.borderRadius,opacity:style.opacity};});
