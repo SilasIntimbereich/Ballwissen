@@ -53,6 +53,17 @@ try{
  assert.equal(fieldDoc.querySelector("#penalty-area").getAttribute("d").endsWith("Z"),true,"the penalty area must be a closed shape");
  assert.equal(fieldDoc.querySelector("#six-yard-box").getAttribute("d").endsWith("Z"),true,"the six-yard box must be a closed shape");
  assert.equal(fieldDoc.querySelector("#pitch-touchlines").getAttribute("d").includes("V1600"),false,"touchlines must be two straight perspective edges, not a centre line");
+ const standFans=fieldDoc.querySelectorAll(".stand-fan");
+ assert.ok(standFans.length>=400,"the far and side stands must contain a dense, individually drawn crowd");
+ assert.equal(fieldDoc.querySelectorAll("#winner-flags .winner-flag").length,15,"winner flags must span the roofline as a single aligned row");
+ const mainRows=[...fieldDoc.querySelectorAll("#main-stand-crowd .main-crowd-row")];
+ assert.equal(mainRows.length,11,"the main stand must have eleven perspective-scaled spectator rows");
+ assert.ok(mainRows.every((row,index)=>index===0||Number(row.dataset.scale)>Number(mainRows[index-1].dataset.scale)),"main-stand spectators must grow toward the pitch");
+ const sideRows=[...fieldDoc.querySelectorAll("#side-stand-crowd .side-crowd-row")];
+ assert.equal(sideRows.length,11,"the side stand must have eleven perspective-scaled spectator rows");
+ assert.ok(sideRows.every((row,index)=>index===0||Number(row.dataset.scale)>Number(sideRows[index-1].dataset.scale)),"side-stand spectators must grow toward the camera");
+ assert.ok(fieldDoc.querySelector("#mainStandClip")&&fieldDoc.querySelector("#leftStandClip")&&fieldDoc.querySelector("#rightStandClip"),"all three stand sections must have independent perspective boundaries");
+
  const sideGeometry=await page.locator(".side-stand-left").boundingBox();
  assert.ok(sideGeometry.width>=page.viewportSize().width*.35,"left side stand must occupy the pitch-side stadium space");
  assert.ok(await page.locator(".stands picture>.crowd-wave-far").evaluate(el=>el.getAttribute("src").includes("stadium-crowd-wave.svg")),"the far stand must use its dedicated spectator rows");
