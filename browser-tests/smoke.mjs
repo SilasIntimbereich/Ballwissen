@@ -56,10 +56,11 @@ try{
   const shells=["main-stand-shell","left-stand-shell","right-stand-shell"].map(id=>{const el=doc.querySelector("#"+id);return {id,fill:el?.getAttribute("fill"),stroke:el?.getAttribute("stroke")};});
   const mainRails=[...doc.querySelectorAll("#main-stand-rails path")].map(path=>Number(path.getAttribute("stroke-width")));
   const seatContrast=[...doc.querySelectorAll("#mainSeats rect,#mainSeats path,#sideSeats rect,#sideSeats path")].map(el=>el.getAttribute("fill")).filter(Boolean);
+  const fanDetails=[...doc.querySelectorAll(".stand-fan")].map(fan=>({transform:fan.getAttribute("transform"),color:fan.getAttribute("color")}));
   const goalFrame=doc.querySelector("#goal-frame-inner");
   const goalNet=doc.querySelector("#goal-net-mesh");
   const sideRails=["left-side-stand-outer-rail","right-side-stand-outer-rail"].map(id=>{const el=doc.querySelector("#"+id);return {d:el?.getAttribute("d"),stroke:el?.getAttribute("stroke")||el?.parentElement?.getAttribute("stroke"),width:Number(el?.getAttribute("stroke-width")||el?.parentElement?.getAttribute("stroke-width"))};});
-  return {parseErrors:doc.querySelectorAll("parsererror").length,viewBox,intrinsicSize,compositionScale,markings,fanCount:doc.querySelectorAll(".stand-fan").length,flagCount:flags.length,flags,mainRows,sideRows,shells,sideRails,goalFrame:{path:goalFrame?.getAttribute("d"),stroke:goalFrame?.getAttribute("stroke"),netLines:goalNet?.getAttribute("d").split("M").length-1},clips:["mainStandClip","leftStandClip","rightStandClip"].every(id=>doc.querySelector("#"+id)),rightCrowd:!!doc.querySelector("#right-side-stand-crowd[clip-path=\"url(#rightStandClip)\"]"),mainRails,seatContrast};
+  return {parseErrors:doc.querySelectorAll("parsererror").length,viewBox,intrinsicSize,compositionScale,markings,fanCount:doc.querySelectorAll(".stand-fan").length,flagCount:flags.length,flags,mainRows,sideRows,shells,sideRails,goalFrame:{path:goalFrame?.getAttribute("d"),stroke:goalFrame?.getAttribute("stroke"),netLines:goalNet?.getAttribute("d").split("M").length-1},clips:["mainStandClip","leftStandClip","rightStandClip"].every(id=>doc.querySelector("#"+id)),rightCrowd:!!doc.querySelector("#right-side-stand-crowd[clip-path=\"url(#rightStandClip)\"]"),mainRails,seatContrast,fanDetails};
  },fieldSvg);
  const fieldMarkings=fieldStructure.markings;
  assert.equal(fieldStructure.parseErrors,0,"the phone stadium SVG must be valid XML");
@@ -75,6 +76,8 @@ try{
  assert.equal(fieldMarkings.find(path=>path.id==="six-yard-box").d.endsWith("Z"),true,"the six-yard box must be a closed shape");
  assert.equal(fieldMarkings.find(path=>path.id==="pitch-touchlines").d.includes("V1600"),false,"touchlines must be two straight perspective edges, not a centre line");
  assert.ok(fieldStructure.fanCount>=400,"the far and side stands must contain a dense, individually drawn crowd");
+ assert.ok(fieldStructure.fanDetails&&new Set(fieldStructure.fanDetails.map(fan=>fan.color)).size>=9,"spectator clothing must use a broad, balanced palette");
+ assert.ok(fieldStructure.fanDetails&&fieldStructure.fanDetails.filter(fan=>/rotate\((?!0\))/.test(fan.transform)).length>fieldStructure.fanCount*.9,"spectators must have subtle individual pose variation rather than perfectly repeated rows");
  assert.equal(fieldStructure.flagCount,8,"the roofline must show one flag for each World Cup-winning country");
  assert.deepEqual(fieldStructure.flags.map(flag=>flag.name),["Uruguay","Italy","Germany","Brazil","England","Argentina","France","Spain"],"all eight World Cup-winning countries must be represented exactly once");
  assert.ok(fieldStructure.flags.every((flag,index)=>index===0||flag.x>fieldStructure.flags[index-1].x),"champion flags must be evenly ordered across the full roofline");
@@ -91,7 +94,7 @@ try{
  assert.equal(fieldStructure.goalFrame.stroke,"#f8f1db","the goal frame must remain visible against the crowd and pitch");
  assert.ok(fieldStructure.goalFrame.netLines>=14,"the far goal must include a visible net mesh, not just a bare line");
  assert.ok(fieldStructure.shells.every(shell=>shell.fill==="#193653"&&shell.stroke===null),"the three stand sections must share one continuous shell without dark diagonal boundary strokes");
- assert.ok(fieldStructure.sideRails.every((rail,index)=>rail.d===(index===0?"M0 370L290 825":"M900 370L610 825")&&rail.stroke==="#52677a"&&rail.width<=2.5),"side-stand boundaries must be symmetrical, subtle and never use the old heavy dark strokes");
+ assert.ok(fieldStructure.sideRails.every((rail,index)=>rail.d===(index===0?"M0 370L290 825":"M900 370L610 825")&&rail.stroke==="#70869a"&&rail.width<=2),"side-stand boundaries must be symmetrical, subtle and never use the old heavy dark strokes");
  const legacyLayers=await page.locator(".stadium>.side-stand,.stadium>.stands,.stadium>.stadium-flags,.stadium>.pitch,.stadium>.lights").evaluateAll(els=>els.map(el=>getComputedStyle(el).display));
  assert.ok(legacyLayers.length>=5&&legacyLayers.every(value=>value==="none"),"the phone must not layer obsolete crowd and pitch artwork over the integrated stadium SVG");
  const trophyStyle=await page.locator(".stadium").evaluate(el=>{const style=getComputedStyle(el,":after");return {image:style.backgroundImage,display:style.display,z:style.zIndex,podiumZ:getComputedStyle(document.querySelector(".trophy-podium")).zIndex,borderRadius:style.borderRadius,opacity:style.opacity};});
