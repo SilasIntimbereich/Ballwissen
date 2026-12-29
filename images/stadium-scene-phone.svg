@@ -31,6 +31,11 @@
  <path id="left-side-stand-outer-rail" d="M0 370L290 825"/>
  <path id="right-side-stand-outer-rail" d="M900 370L610 825"/>
 </g>
+<g id="goal-frame">
+ <path id="goal-net-mesh" d="M385 782H515M384 790H516M383 798H517M390 778V824M402 778V824M414 778V824M426 778V824M438 778V824M450 778V824M462 778V824M474 778V824M486 778V824M498 778V824M510 778V824" fill="none" stroke="#e5e4d6" stroke-width="1" opacity=".5"/>
+ <path id="goal-frame-outline" d="M382 825V775H518V825" fill="none" stroke="#102b46" stroke-width="9" stroke-linejoin="miter"/>
+ <path id="goal-frame-inner" d="M382 825V775H518V825" fill="none" stroke="#f8f1db" stroke-width="5" stroke-linejoin="miter"/>
+</g>
 <g id="field-markings">
  <path id="far-goal-line" d="M382 825H518" stroke="#f6f1d8" stroke-width="5" fill="none"/>
  <path id="penalty-area" d="M382 825H518L650 1110H250Z" fill="none" stroke="#f6f1d8" stroke-width="5"/>
