@@ -54,10 +54,12 @@ try{
   const intrinsicSize=[Number(doc.documentElement.getAttribute("width")),Number(doc.documentElement.getAttribute("height"))];
   const compositionScale=Number((doc.querySelector("#phone-composition").getAttribute("transform").match(/scale\(([0-9.]+)/)||[])[1]);
   const shells=["main-stand-shell","left-stand-shell","right-stand-shell"].map(id=>{const el=doc.querySelector("#"+id);return {id,fill:el?.getAttribute("fill"),stroke:el?.getAttribute("stroke")};});
+  const mainRails=[...doc.querySelectorAll("#main-stand-rails path")].map(path=>Number(path.getAttribute("stroke-width")));
+  const seatContrast=[...doc.querySelectorAll("#mainSeats rect,#mainSeats path,#sideSeats rect,#sideSeats path")].map(el=>el.getAttribute("fill")).filter(Boolean);
   const goalFrame=doc.querySelector("#goal-frame-inner");
   const goalNet=doc.querySelector("#goal-net-mesh");
   const sideRails=["left-side-stand-outer-rail","right-side-stand-outer-rail"].map(id=>{const el=doc.querySelector("#"+id);return {d:el?.getAttribute("d"),stroke:el?.getAttribute("stroke")||el?.parentElement?.getAttribute("stroke"),width:Number(el?.getAttribute("stroke-width")||el?.parentElement?.getAttribute("stroke-width"))};});
-  return {parseErrors:doc.querySelectorAll("parsererror").length,viewBox,intrinsicSize,compositionScale,markings,fanCount:doc.querySelectorAll(".stand-fan").length,flagCount:flags.length,flags,mainRows,sideRows,shells,sideRails,goalFrame:{path:goalFrame?.getAttribute("d"),stroke:goalFrame?.getAttribute("stroke"),netLines:goalNet?.getAttribute("d").split("M").length-1},clips:["mainStandClip","leftStandClip","rightStandClip"].every(id=>doc.querySelector("#"+id)),rightCrowd:!!doc.querySelector("#right-side-stand-crowd[clip-path=\"url(#rightStandClip)\"]")};
+  return {parseErrors:doc.querySelectorAll("parsererror").length,viewBox,intrinsicSize,compositionScale,markings,fanCount:doc.querySelectorAll(".stand-fan").length,flagCount:flags.length,flags,mainRows,sideRows,shells,sideRails,goalFrame:{path:goalFrame?.getAttribute("d"),stroke:goalFrame?.getAttribute("stroke"),netLines:goalNet?.getAttribute("d").split("M").length-1},clips:["mainStandClip","leftStandClip","rightStandClip"].every(id=>doc.querySelector("#"+id)),rightCrowd:!!doc.querySelector("#right-side-stand-crowd[clip-path=\"url(#rightStandClip)\"]"),mainRails,seatContrast};
  },fieldSvg);
  const fieldMarkings=fieldStructure.markings;
  assert.equal(fieldStructure.parseErrors,0,"the phone stadium SVG must be valid XML");
@@ -65,6 +67,8 @@ try{
  assert.deepEqual(fieldStructure.intrinsicSize,[738,1600],"the SVG intrinsic dimensions must match its portrait viewBox to prevent object-fit cropping");
  assert.equal(fieldStructure.rightCrowd,true,"the right-side spectators must be clipped to the right stand");
  assert.equal(fieldStructure.sideRails.length,2,"both side stands must have explicit outer structural rails");
+ assert.ok(fieldStructure.mainRails.length===2&&fieldStructure.mainRails.every(width=>width<=3.5),"main stand rails must remain subtle enough not to overpower the crowd");
+ assert.ok(fieldStructure.seatContrast.includes("#304b62")&&fieldStructure.seatContrast.includes("#2b465d"),"seat pattern contrast must stay subdued behind the spectators");
  assert.equal(fieldMarkings.length,5,"the phone stadium artwork must contain exactly five deliberate pitch-marking paths");
  assert.deepEqual(fieldMarkings.map(path=>path.id),["far-goal-line","penalty-area","six-yard-box","near-halfway-circle","pitch-touchlines"],"field markings must be explicit and consistently named");
  assert.equal(fieldMarkings.find(path=>path.id==="penalty-area").d.endsWith("Z"),true,"the penalty area must be a closed shape");
