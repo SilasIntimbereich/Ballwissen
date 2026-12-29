@@ -22,8 +22,8 @@
  <path d="M0 825L382 825H518L900 825V1600H0Z" fill="#08783e"/>
  <path d="M0 825L382 825L300 1600H0Z" fill="#138c49" opacity=".8"/>
  <path d="M900 825L518 825L600 1600H900Z" fill="#138c49" opacity=".8"/>
- <path d="M382 825L518 825L1040 1600H-140Z" fill="none" stroke="#f6f1d8" stroke-width="5"/>
- <path d="M450 825V1600" stroke="#f6f1d8" stroke-width="5"/>
+ <path d="M382 825H518" stroke="#f6f1d8" stroke-width="5" fill="none"/>
+ 
  <path d="M382 825H518L650 1110H250Z" fill="none" stroke="#f6f1d8" stroke-width="5"/>
  <path d="M410 825H490L535 955H365Z" fill="none" stroke="#f6f1d8" stroke-width="4"/>
  <path d="M115 1600Q450 1260 785 1600" fill="none" stroke="#f6f1d8" stroke-width="6"/>
