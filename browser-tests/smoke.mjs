@@ -52,7 +52,8 @@ try{
   const flags=[...doc.querySelectorAll("#winner-flags .winner-flag")].map(flag=>({name:flag.getAttribute("data-country"),x:Number((flag.getAttribute("transform").match(/translate\(([0-9.]+)/)||[])[1]),scale:Number((flag.getAttribute("transform").match(/scale\(([0-9.]+)/)||[])[1])}));
   const viewBox=doc.documentElement.getAttribute("viewBox").split(/\s+/).map(Number);
   const intrinsicSize=[Number(doc.documentElement.getAttribute("width")),Number(doc.documentElement.getAttribute("height"))];
-  return {parseErrors:doc.querySelectorAll("parsererror").length,viewBox,intrinsicSize,markings,fanCount:doc.querySelectorAll(".stand-fan").length,flagCount:flags.length,flags,mainRows,sideRows,clips:["mainStandClip","leftStandClip","rightStandClip"].every(id=>doc.querySelector("#"+id)),rightCrowd:!!doc.querySelector("#right-side-stand-crowd[clip-path=\"url(#rightStandClip)\"]")};
+  const compositionScale=Number((doc.querySelector("#phone-composition").getAttribute("transform").match(/scale\(([0-9.]+)/)||[])[1]);
+  return {parseErrors:doc.querySelectorAll("parsererror").length,viewBox,intrinsicSize,compositionScale,markings,fanCount:doc.querySelectorAll(".stand-fan").length,flagCount:flags.length,flags,mainRows,sideRows,clips:["mainStandClip","leftStandClip","rightStandClip"].every(id=>doc.querySelector("#"+id)),rightCrowd:!!doc.querySelector("#right-side-stand-crowd[clip-path=\"url(#rightStandClip)\"]")};
  },fieldSvg);
  const fieldMarkings=fieldStructure.markings;
  assert.equal(fieldStructure.parseErrors,0,"the phone stadium SVG must be valid XML");
@@ -70,7 +71,8 @@ try{
  assert.ok(fieldStructure.flags.every((flag,index)=>index===0||flag.x>fieldStructure.flags[index-1].x),"champion flags must be evenly ordered across the full roofline");
  assert.ok(fieldStructure.flags[0].x>=95&&fieldStructure.flags[7].x<=805,"all eight champion flags must stay inside the horizontal phone crop");
  assert.ok(fieldStructure.flags.every(flag=>flag.scale>=1.14),"champion flags must be large enough to read at phone scale");
- assert.ok(fieldStructure.flags.every(flag=>flag.x>=0&&flag.x+34*flag.scale<=fieldStructure.viewBox[2]),"all eight champion flags must remain fully inside the phone viewport");
+ assert.ok(Math.abs(fieldStructure.compositionScale-fieldStructure.viewBox[2]/900)<0.002,"the phone composition must be scaled to the portrait viewBox width");
+ assert.ok(fieldStructure.flags.every(flag=>flag.x*fieldStructure.compositionScale>=0&&(flag.x+34*flag.scale)*fieldStructure.compositionScale<=fieldStructure.viewBox[2]),"all eight champion flags must remain fully inside the phone viewport");
  assert.equal(fieldStructure.mainRows.length,11,"the main stand must have eleven perspective-scaled spectator rows");
  assert.ok(fieldStructure.mainRows.every((scale,index)=>index===0||scale>fieldStructure.mainRows[index-1]),"main-stand spectators must grow toward the pitch");
  assert.equal(fieldStructure.sideRows.length,11,"the side stands must have eleven perspective-scaled spectator rows");
