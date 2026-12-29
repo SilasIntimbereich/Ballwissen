@@ -1,4 +1,4 @@
-const CACHE_NAME="football-arcade-v25-champion-flags";
+const CACHE_NAME="football-arcade-v26-unified-stadium-scene";
 const APP_SHELL=[
   "./",
   "./index.html",
@@ -11,6 +11,8 @@ const APP_SHELL=[
   "./images/stadium-side-crowd-wave.svg",
   "./images/stadium-crowd-wave-mobile.svg",
   "./images/stadium-side-crowd-wave-mobile.svg",
+  "./images/stadium-scene-phone.svg",
+  "./images/stadium-scene-desktop.svg",
   "./assets/js/main.js",
   "./assets/js/gameplay.js",
   "./assets/js/matching.js",
