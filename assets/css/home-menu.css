@@ -296,5 +296,8 @@ body:has(#home.active) #home .utility-card{
   overflow-wrap:normal!important;
   font-size:12px!important;
   letter-spacing:0!important;
+  display:block!important;
+  transform:scaleX(.88)!important;
+  transform-origin:center!important;
  }
 }
