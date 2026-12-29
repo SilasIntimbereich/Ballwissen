@@ -68,3 +68,84 @@ body:has(#home.active) .home-sources a{color:#ffe27a!important;text-decoration:u
  body:has(#home.active) .utility-grid{bottom:5px}
 }
 @media(prefers-reduced-motion:reduce){body:has(#home.active) .stadium:after{animation:none}}
+
+
+/* Reference pass: only Daily and Practice carry labels. All secondary actions are icon-only. */
+body:has(#home.active) .main-menu-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-template-rows:clamp(58px,7.5vh,76px) clamp(42px,5vh,52px)!important;
+  align-items:center!important;
+  gap:clamp(9px,1.3vw,15px)!important;
+  max-width:min(520px,calc(100vw - 30px))!important;
+  margin-inline:auto!important;
+}
+body:has(#home.active) .menu-main-button.daily-main,
+body:has(#home.active) .menu-main-button.practice-main{
+  min-height:0!important;
+  height:100%!important;
+  padding:8px 14px!important;
+  border:4px solid #fff4d8!important;
+  border-radius:0!important;
+  clip-path:polygon(0 7px,7px 7px,7px 0,calc(100% - 7px) 0,calc(100% - 7px) 7px,100% 7px,100% calc(100% - 7px),calc(100% - 7px) calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,7px calc(100% - 7px),0 calc(100% - 7px))!important;
+  box-shadow:0 6px 0 #09291c,0 9px 0 #031b14,inset 0 3px 0 #fff8d080,inset 0 -5px 0 #68420e55!important;
+  font-size:clamp(15px,2vw,20px)!important;
+  letter-spacing:.12em!important;
+  text-shadow:2px 2px 0 #3c2b13!important;
+}
+body:has(#home.active) .daily-main{background:linear-gradient(180deg,#f6cf42 0%,#e9ad20 100%)!important}
+body:has(#home.active) .practice-main{background:linear-gradient(180deg,#31b66b 0%,#138348 100%)!important}
+body:has(#home.active) .daily-main .main-button-icon,
+body:has(#home.active) .practice-main .main-button-icon{
+  width:clamp(23px,3vw,30px)!important;height:clamp(23px,3vw,30px)!important;flex:0 0 auto!important;
+  shape-rendering:crispEdges!important;filter:drop-shadow(1px 2px 0 #173321)!important;
+}
+body:has(#home.active) .menu-main-button.future-main.icon-only{
+  justify-self:center!important;align-self:center!important;
+  width:clamp(40px,5vh,52px)!important;height:clamp(40px,5vh,52px)!important;
+  min-height:0!important;min-width:0!important;padding:5px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  border:0!important;outline:0!important;border-radius:0!important;
+  clip-path:none!important;background:transparent!important;
+  box-shadow:none!important;text-shadow:none!important;
+}
+body:has(#home.active) .menu-main-button.future-main.icon-only:disabled{opacity:1!important}
+body:has(#home.active) .menu-main-button.future-main.icon-only span{display:none!important}
+body:has(#home.active) .menu-main-button.future-main.icon-only svg{
+  display:block!important;width:100%!important;height:100%!important;
+  fill:#fff1b8!important;stroke:#092d20!important;stroke-width:1.6!important;
+  filter:drop-shadow(2px 3px 0 #03271b)!important;shape-rendering:crispEdges!important;
+}
+body:has(#home.active) .utility-grid{
+  position:fixed!important;z-index:14!important;left:50%!important;
+  bottom:calc(env(safe-area-inset-bottom) + 10px)!important;
+  translate:-50% 0!important;width:min(520px,calc(100vw - 30px))!important;
+  min-height:42px!important;display:flex!important;align-items:center!important;
+  justify-content:space-evenly!important;gap:clamp(35px,10vw,90px)!important;
+  margin:0!important;padding:0!important;background:transparent!important;
+}
+body:has(#home.active) #home .utility-card{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;
+  padding:3px!important;margin:0!important;border:0!important;border-radius:0!important;
+  color:#fff1b8!important;background:transparent!important;box-shadow:none!important;
+}
+body:has(#home.active) #home .utility-icon{
+  display:block!important;width:34px!important;height:34px!important;flex:0 0 34px!important;
+  color:#fff1b8!important;filter:drop-shadow(2px 3px 0 #03271b)!important;
+}
+body:has(#home.active) #home .utility-icon svg{
+  width:100%!important;height:100%!important;fill:none!important;stroke:currentColor!important;
+  stroke-width:2.6!important;stroke-linecap:square!important;stroke-linejoin:miter!important;
+  shape-rendering:crispEdges!important;
+}
+body:has(#home.active) #home .utility-card strong,
+body:has(#home.active) #home .utility-card small,
+body:has(#home.active) #home .utility-card b{display:none!important}
+@media(max-width:600px) and (orientation:portrait){
+ body:has(#home.active) .main-menu-grid{grid-template-rows:60px 42px!important;gap:9px!important;max-width:calc(100vw - 34px)!important}
+ body:has(#home.active) .menu-main-button.daily-main,body:has(#home.active) .menu-main-button.practice-main{font-size:15px!important;padding:7px 9px!important;gap:8px!important}
+ body:has(#home.active) .menu-main-button.future-main.icon-only{width:39px!important;height:39px!important}
+ body:has(#home.active) .utility-grid{bottom:calc(env(safe-area-inset-bottom) + 9px)!important;gap:clamp(48px,16vw,86px)!important}
+ body:has(#home.active) #home .utility-card{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important}
+ body:has(#home.active) #home .utility-icon{width:31px!important;height:31px!important;flex-basis:31px!important}
+}
