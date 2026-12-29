@@ -49,8 +49,8 @@ try{
   const markings=[...doc.querySelectorAll("#field-markings path")].map(path=>({id:path.id,d:path.getAttribute("d")}));
   const mainRows=[...doc.querySelectorAll("#main-stand-crowd .main-crowd-row")].map(row=>Number(row.getAttribute("data-scale")));
   const sideRows=[...doc.querySelectorAll("#side-stand-crowd .side-crowd-row")].map(row=>Number(row.getAttribute("data-scale")));
-  const flags=[...doc.querySelectorAll("#winner-flags .winner-flag")].map(flag=>Number((flag.getAttribute("transform").match(/scale\(([0-9.]+)/)||[])[1]));
-  return {parseErrors:doc.querySelectorAll("parsererror").length,markings,fanCount:doc.querySelectorAll(".stand-fan").length,flagCount:flags.length,flagScales:flags,mainRows,sideRows,clips:["mainStandClip","leftStandClip","rightStandClip"].every(id=>doc.querySelector("#"+id))};
+  const flags=[...doc.querySelectorAll("#winner-flags .winner-flag")].map(flag=>({name:flag.getAttribute("data-country"),x:Number((flag.getAttribute("transform").match(/translate\\(([0-9.]+)/)||[])[1]),scale:Number((flag.getAttribute("transform").match(/scale\\(([0-9.]+)/)||[])[1])}));
+  return {parseErrors:doc.querySelectorAll("parsererror").length,markings,fanCount:doc.querySelectorAll(".stand-fan").length,flagCount:flags.length,flags,mainRows,sideRows,clips:["mainStandClip","leftStandClip","rightStandClip"].every(id=>doc.querySelector("#"+id))};
  },fieldSvg);
  const fieldMarkings=fieldStructure.markings;
  assert.equal(fieldStructure.parseErrors,0,"the phone stadium SVG must be valid XML");
@@ -60,8 +60,10 @@ try{
  assert.equal(fieldMarkings.find(path=>path.id==="six-yard-box").d.endsWith("Z"),true,"the six-yard box must be a closed shape");
  assert.equal(fieldMarkings.find(path=>path.id==="pitch-touchlines").d.includes("V1600"),false,"touchlines must be two straight perspective edges, not a centre line");
  assert.ok(fieldStructure.fanCount>=400,"the far and side stands must contain a dense, individually drawn crowd");
- assert.equal(fieldStructure.flagCount,15,"winner flags must span the roofline as a single aligned row");
- assert.ok(fieldStructure.flagScales[0]>0.9&&fieldStructure.flagScales[7]>=1.14&&fieldStructure.flagScales[14]>0.9,"roofline flags must remain clearly legible at phone scale and grow toward the centre");
+ assert.equal(fieldStructure.flagCount,8,"the roofline must show one flag for each World Cup-winning country");
+ assert.deepEqual(fieldStructure.flags.map(flag=>flag.name),["Uruguay","Italy","Germany","Brazil","England","Argentina","France","Spain"],"all eight World Cup-winning countries must be represented exactly once");
+ assert.ok(fieldStructure.flags.every((flag,index)=>index===0||flag.x>fieldStructure.flags[index-1].x),"champion flags must be evenly ordered across the full roofline");
+ assert.ok(fieldStructure.flags.every(flag=>flag.scale>=1.14),"champion flags must be large enough to read at phone scale");
  assert.equal(fieldStructure.mainRows.length,11,"the main stand must have eleven perspective-scaled spectator rows");
  assert.ok(fieldStructure.mainRows.every((scale,index)=>index===0||scale>fieldStructure.mainRows[index-1]),"main-stand spectators must grow toward the pitch");
  assert.equal(fieldStructure.sideRows.length,11,"the side stands must have eleven perspective-scaled spectator rows");
