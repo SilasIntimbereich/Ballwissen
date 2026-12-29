@@ -5,7 +5,7 @@ body:has(#home.active) .stadium{position:fixed!important;inset:0!important;z-ind
 body:has(#home.active) .stadium-scene{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;object-fit:fill!important;image-rendering:pixelated!important}
 body:has(#home.active) .stadium>.lights,body:has(#home.active) .stadium>.stadium-flags,body:has(#home.active) .stadium>.stands,body:has(#home.active) .stadium>.side-stand,body:has(#home.active) .stadium>.pitch,body:has(#home.active) .stadium>.scanlines{display:none!important}
 body:has(#home.active) .stadium:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,#061b301a 0 23%,transparent 42%),linear-gradient(0deg,#032a1b55,transparent 28%)}
-body:has(#home.active) .stadium:after{content:""!important;display:block!important;position:absolute;z-index:7;left:50%;top:30%;width:clamp(115px,13vw,185px);height:clamp(260px,34vh,365px);transform:translateX(-50%);background:url("../../images/world-cup-trophy-pixel.svg") center bottom/contain no-repeat;filter:drop-shadow(0 5px 0 #3b2814) drop-shadow(0 12px 12px #001c13a8);opacity:1;animation:cup-arrive .7s steps(5,end) both}
+body:has(#home.active) .stadium:after{content:""!important;display:block!important;position:absolute!important;z-index:7!important;border-radius:0!important;max-width:none!important;max-height:none!important;opacity:1!important;left:50%;top:30%;width:clamp(115px,13vw,185px);height:clamp(260px,34vh,365px);transform:translateX(-50%);background:url("../../images/world-cup-trophy-pixel.svg") center bottom/contain no-repeat;filter:drop-shadow(0 5px 0 #3b2814) drop-shadow(0 12px 12px #001c13a8);opacity:1;animation:cup-arrive .7s steps(5,end) both}
 body:has(#home.active) .trophy-podium{position:absolute!important;z-index:8!important;left:50%!important;top:58%!important;width:clamp(125px,14vw,205px)!important;height:27px!important;transform:translateX(-50%)!important;background:linear-gradient(180deg,#e7bd53 0 13%,#986321 13% 21%,#174b3a 21% 100%)!important;clip-path:polygon(8% 0,92% 0,100% 100%,0 100%)!important;filter:drop-shadow(0 8px 0 #05281d)!important}
 body:has(#home.active) .shell{position:relative!important;z-index:10!important;display:block!important;width:100%!important;max-width:none!important;height:100svh!important;min-height:100svh!important;margin:0!important;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)!important;overflow:hidden!important;box-sizing:border-box!important}
 body:has(#home.active) .topbar,body:has(#home.active) .brand{display:none!important}
@@ -194,4 +194,10 @@ body:has(#home.active) .mode-choice-panel .mode-card{
 @media(max-width:600px) and (orientation:portrait){
  body:has(#home.active) #daily-choices .mode-card strong,
  body:has(#home.active) #practice-choices .mode-card strong{font-size:14px!important;line-height:1.15!important}
+}
+
+/* Icon-only shortcuts keep a crisp stepped hit shape without adding a tile. */
+
+body:has(#home.active) #home .utility-card{
+ clip-path:polygon(0 6px,6px 6px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 6px),0 calc(100% - 6px))!important;
 }
