@@ -246,3 +246,25 @@ body:has(#home.active) #home .utility-card{
   clip-path:polygon(0 5px,5px 5px,5px 0,calc(100% - 5px) 0,calc(100% - 5px) 5px,100% 5px,100% calc(100% - 5px),calc(100% - 5px) calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,5px calc(100% - 5px),0 calc(100% - 5px))!important;
  }
 }
+
+
+/* Short phone landscape: keep the trophy between the title and fixed controls. */
+@media(max-width:950px) and (max-height:500px) and (orientation:landscape){
+ body:has(#home.active) .stadium:after{
+  content:""!important;display:block!important;position:absolute!important;
+  z-index:7!important;left:50%!important;right:auto!important;
+  top:13%!important;bottom:auto!important;
+  width:clamp(100px,16vw,135px)!important;height:34vh!important;
+  max-width:none!important;max-height:none!important;border-radius:0!important;
+  transform:translateX(-50%)!important;
+  background-image:url("../../images/world-cup-trophy-pixel.svg")!important;
+  background-position:center bottom!important;background-size:contain!important;background-repeat:no-repeat!important;
+  opacity:1!important;filter:drop-shadow(0 4px 0 #3b2814) drop-shadow(0 8px 8px #001c13a8)!important;
+  animation:none!important;pointer-events:none!important;
+ }
+ body:has(#home.active) .trophy-podium{
+  position:absolute!important;z-index:6!important;left:50%!important;right:auto!important;
+  top:48%!important;bottom:auto!important;width:clamp(110px,18vw,150px)!important;
+  height:20px!important;transform:translateX(-50%)!important;
+ }
+}
