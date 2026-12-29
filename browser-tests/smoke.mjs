@@ -111,6 +111,8 @@ try{
  assert.ok(subChoiceShape.includes("polygon"),"Daily difficulty buttons must use stepped pixel corners");
  const difficultyLabelSize=await page.locator("#daily-choices .mode-card strong").first().evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
  assert.ok(difficultyLabelSize>=13,"Daily and Practice difficulty labels must remain readable on mobile");
+ const difficultyLabelsFit=await page.locator("#daily-choices .mode-card strong").evaluateAll(els=>els.every(el=>getComputedStyle(el).whiteSpace==="nowrap"&&el.scrollWidth<=el.clientWidth+1));
+ assert.equal(difficultyLabelsFit,true,"Daily tier labels must stay on one line without clipping on phone screens");
  assert.ok(utilityShape.includes("polygon"),"statistics and settings buttons must use stepped pixel corners");
  assert.equal(await page.locator(".data-sources").evaluate(el=>el.open),false,"source credits must start collapsed to keep the menu compact");
  assert.ok(await page.evaluate(()=>document.documentElement.scrollHeight<=window.innerHeight+1),"the home menu must fit on one 390x844 mobile viewport without vertical scrolling");
