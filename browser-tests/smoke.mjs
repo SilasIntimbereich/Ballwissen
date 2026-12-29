@@ -75,7 +75,7 @@ try{
  assert.deepEqual(fieldStructure.flags.map(flag=>flag.name),["Uruguay","Italy","Germany","Brazil","England","Argentina","France","Spain"],"all eight World Cup-winning countries must be represented exactly once");
  assert.ok(fieldStructure.flags.every((flag,index)=>index===0||flag.x>fieldStructure.flags[index-1].x),"champion flags must be evenly ordered across the full roofline");
  assert.ok(fieldStructure.flags[0].x===70&&fieldStructure.flags[7].x===791,"all eight champion flags must stay inside the horizontal phone crop");
- assert.ok(fieldStructure.flags.every(flag=>flag.scale>=1.14),"champion flags must be large enough to read at phone scale");
+ assert.ok(fieldStructure.flags.every(flag=>flag.scale>=1.29),"champion flags must be large enough to read at phone scale");
  assert.ok(Math.abs(fieldStructure.compositionScale-fieldStructure.viewBox[2]/900)<0.002,"the phone composition must be scaled to the portrait viewBox width");
  assert.ok(fieldStructure.flags.every(flag=>flag.x*fieldStructure.compositionScale>=0&&(flag.x+34*flag.scale)*fieldStructure.compositionScale<=fieldStructure.viewBox[2]),"all eight champion flags must remain fully inside the phone viewport");
  assert.equal(fieldStructure.mainRows.length,11,"the main stand must have eleven perspective-scaled spectator rows");
