@@ -119,7 +119,6 @@ try{
  await page.locator('[data-menu-toggle="daily"]').click();
  assert.equal(await page.locator("#daily-choices").isVisible(),true,"Daily labels must be measured in their visible state");
  const difficultyLabelMetrics=await page.locator("#daily-choices .mode-card strong").evaluateAll(els=>els.map(el=>{const text=el.getBoundingClientRect(),card=el.closest(".mode-card").getBoundingClientRect(),style=getComputedStyle(el);return {label:el.textContent,textWidth:text.width,cardWidth:card.width,fontSize:style.fontSize,transform:style.transform};}));
- console.log("[daily-label-metrics]",JSON.stringify(difficultyLabelMetrics));
  const difficultyLabelsFit=difficultyLabelMetrics.every(item=>item.textWidth<=item.cardWidth-14);
  assert.equal(difficultyLabelsFit,true,"Daily tier labels must stay on one line without clipping on phone screens");
  await page.locator('[data-menu-toggle="daily"]').click();
