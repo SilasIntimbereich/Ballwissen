@@ -39,14 +39,20 @@ try{
  await page.goto(origin,{waitUntil:"domcontentloaded"});
  await page.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
  await page.evaluate(()=>document.fonts.ready);
+ await page.screenshot({path:"artifacts/home-mobile.png",fullPage:true});
  // Check the three animated crowd layers and the two minimal utility shortcuts.
  assert.equal(await page.locator(".corner-flag").count(),2,"the far end of the pitch must have two corner flags");
  assert.ok(await page.locator(".corner-flag").first().evaluate(el=>getComputedStyle(el,":after").clipPath.includes("polygon")),"corner flags must keep their pixel-triangle shape");
  assert.equal(await page.locator(".crowd-wave-art").count(),3,"the far stand and both side stands must each render the crowd wave");
- assert.equal(await page.locator(".field-markings path").count(),10,"the pitch must use a single coherent set of perspective field markings");
- assert.equal(await page.locator(".pitch-line").count(),0,"the obsolete floating field line must be removed");
- const fieldGeometry=await page.locator(".field-markings").boundingBox();
- assert.ok(fieldGeometry.width>0&&fieldGeometry.height>0,"field markings must render over the complete trapezoid pitch");
+ const fieldSvg=await page.evaluate(async()=>await (await fetch("./images/stadium-scene-phone.svg")).text());
+ const fieldDoc=new DOMParser().parseFromString(fieldSvg,"image/svg+xml");
+ const fieldMarkings=fieldDoc.querySelectorAll("#field-markings path");
+ assert.equal(fieldMarkings.length,5,"the phone stadium artwork must contain exactly five deliberate pitch-marking paths");
+ assert.deepEqual([...fieldMarkings].map(path=>path.id),["far-goal-line","penalty-area","six-yard-box","near-halfway-circle","pitch-touchlines"],"field markings must be explicit and consistently named");
+ assert.equal(fieldDoc.querySelectorAll("#field-markings path#penalty-area").length,1);
+ assert.equal(fieldDoc.querySelector("#penalty-area").getAttribute("d").endsWith("Z"),true,"the penalty area must be a closed shape");
+ assert.equal(fieldDoc.querySelector("#six-yard-box").getAttribute("d").endsWith("Z"),true,"the six-yard box must be a closed shape");
+ assert.equal(fieldDoc.querySelector("#pitch-touchlines").getAttribute("d").includes("V1600"),false,"touchlines must be two straight perspective edges, not a centre line");
  const sideGeometry=await page.locator(".side-stand-left").boundingBox();
  assert.ok(sideGeometry.width>=page.viewportSize().width*.35,"left side stand must occupy the pitch-side stadium space");
  assert.ok(await page.locator(".stands picture>.crowd-wave-far").evaluate(el=>el.getAttribute("src").includes("stadium-crowd-wave.svg")),"the far stand must use its dedicated spectator rows");
@@ -96,7 +102,6 @@ try{
  const difficultyLabelSize=await page.locator("#daily-choices .mode-card strong").first().evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
  assert.ok(difficultyLabelSize>=13,"Daily and Practice difficulty labels must remain readable on mobile");
  assert.ok(utilityShape.includes("polygon"),"statistics and settings buttons must use stepped pixel corners");
- await page.screenshot({path:"artifacts/home-mobile.png",fullPage:true});
  assert.equal(await page.locator(".data-sources").evaluate(el=>el.open),false,"source credits must start collapsed to keep the menu compact");
  assert.ok(await page.evaluate(()=>document.documentElement.scrollHeight<=window.innerHeight+1),"the home menu must fit on one 390x844 mobile viewport without vertical scrolling");
  await page.locator(".data-sources summary").click();
