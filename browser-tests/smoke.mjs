@@ -51,11 +51,13 @@ try{
   const sideRows=[...doc.querySelectorAll("#side-stand-crowd .side-crowd-row")].map(row=>Number(row.getAttribute("data-scale")));
   const flags=[...doc.querySelectorAll("#winner-flags .winner-flag")].map(flag=>({name:flag.getAttribute("data-country"),x:Number((flag.getAttribute("transform").match(/translate\(([0-9.]+)/)||[])[1]),scale:Number((flag.getAttribute("transform").match(/scale\(([0-9.]+)/)||[])[1])}));
   const viewBox=doc.documentElement.getAttribute("viewBox").split(/\s+/).map(Number);
-  return {parseErrors:doc.querySelectorAll("parsererror").length,viewBox,markings,fanCount:doc.querySelectorAll(".stand-fan").length,flagCount:flags.length,flags,mainRows,sideRows,clips:["mainStandClip","leftStandClip","rightStandClip"].every(id=>doc.querySelector("#"+id)),rightCrowd:!!doc.querySelector("#right-side-stand-crowd[clip-path=\"url(#rightStandClip)\"]")};
+  const intrinsicSize=[Number(doc.documentElement.getAttribute("width")),Number(doc.documentElement.getAttribute("height"))];
+  return {parseErrors:doc.querySelectorAll("parsererror").length,viewBox,intrinsicSize,markings,fanCount:doc.querySelectorAll(".stand-fan").length,flagCount:flags.length,flags,mainRows,sideRows,clips:["mainStandClip","leftStandClip","rightStandClip"].every(id=>doc.querySelector("#"+id)),rightCrowd:!!doc.querySelector("#right-side-stand-crowd[clip-path=\"url(#rightStandClip)\"]")};
  },fieldSvg);
  const fieldMarkings=fieldStructure.markings;
  assert.equal(fieldStructure.parseErrors,0,"the phone stadium SVG must be valid XML");
  assert.deepEqual(fieldStructure.viewBox,[0,0,738,1600],"the phone artwork must use a portrait-safe composition that does not crop the outer stands or flags");
+ assert.deepEqual(fieldStructure.intrinsicSize,[738,1600],"the SVG intrinsic dimensions must match its portrait viewBox to prevent object-fit cropping");
  assert.equal(fieldStructure.rightCrowd,true,"the right-side spectators must be clipped to the right stand");
  assert.equal(fieldMarkings.length,5,"the phone stadium artwork must contain exactly five deliberate pitch-marking paths");
  assert.deepEqual(fieldMarkings.map(path=>path.id),["far-goal-line","penalty-area","six-yard-box","near-halfway-circle","pitch-touchlines"],"field markings must be explicit and consistently named");
