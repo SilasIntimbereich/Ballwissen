@@ -50,10 +50,13 @@ try{
   const mainRows=[...doc.querySelectorAll("#main-stand-crowd .main-crowd-row")].map(row=>Number(row.getAttribute("data-scale")));
   const sideRows=[...doc.querySelectorAll("#side-stand-crowd .side-crowd-row")].map(row=>Number(row.getAttribute("data-scale")));
   const flags=[...doc.querySelectorAll("#winner-flags .winner-flag")].map(flag=>({name:flag.getAttribute("data-country"),x:Number((flag.getAttribute("transform").match(/translate\(([0-9.]+)/)||[])[1]),scale:Number((flag.getAttribute("transform").match(/scale\(([0-9.]+)/)||[])[1])}));
-  return {parseErrors:doc.querySelectorAll("parsererror").length,markings,fanCount:doc.querySelectorAll(".stand-fan").length,flagCount:flags.length,flags,mainRows,sideRows,clips:["mainStandClip","leftStandClip","rightStandClip"].every(id=>doc.querySelector("#"+id))};
+  const viewBox=doc.documentElement.getAttribute("viewBox").split(/\s+/).map(Number);
+  return {parseErrors:doc.querySelectorAll("parsererror").length,viewBox,markings,fanCount:doc.querySelectorAll(".stand-fan").length,flagCount:flags.length,flags,mainRows,sideRows,clips:["mainStandClip","leftStandClip","rightStandClip"].every(id=>doc.querySelector("#"+id)),rightCrowd:!!doc.querySelector("#right-side-stand-crowd[clip-path=\"url(#rightStandClip)\"]")};
  },fieldSvg);
  const fieldMarkings=fieldStructure.markings;
  assert.equal(fieldStructure.parseErrors,0,"the phone stadium SVG must be valid XML");
+ assert.deepEqual(fieldStructure.viewBox,[0,0,738,1600],"the phone artwork must use a portrait-safe composition that does not crop the outer stands or flags");
+ assert.equal(fieldStructure.rightCrowd,true,"the right-side spectators must be clipped to the right stand");
  assert.equal(fieldMarkings.length,5,"the phone stadium artwork must contain exactly five deliberate pitch-marking paths");
  assert.deepEqual(fieldMarkings.map(path=>path.id),["far-goal-line","penalty-area","six-yard-box","near-halfway-circle","pitch-touchlines"],"field markings must be explicit and consistently named");
  assert.equal(fieldMarkings.find(path=>path.id==="penalty-area").d.endsWith("Z"),true,"the penalty area must be a closed shape");
@@ -65,6 +68,7 @@ try{
  assert.ok(fieldStructure.flags.every((flag,index)=>index===0||flag.x>fieldStructure.flags[index-1].x),"champion flags must be evenly ordered across the full roofline");
  assert.ok(fieldStructure.flags[0].x>=95&&fieldStructure.flags[7].x<=805,"all eight champion flags must stay inside the horizontal phone crop");
  assert.ok(fieldStructure.flags.every(flag=>flag.scale>=1.14),"champion flags must be large enough to read at phone scale");
+ assert.ok(fieldStructure.flags.every(flag=>flag.x>=0&&flag.x+34*flag.scale<=fieldStructure.viewBox[2]),"all eight champion flags must remain fully inside the phone viewport");
  assert.equal(fieldStructure.mainRows.length,11,"the main stand must have eleven perspective-scaled spectator rows");
  assert.ok(fieldStructure.mainRows.every((scale,index)=>index===0||scale>fieldStructure.mainRows[index-1]),"main-stand spectators must grow toward the pitch");
  assert.equal(fieldStructure.sideRows.length,11,"the side stands must have eleven perspective-scaled spectator rows");
