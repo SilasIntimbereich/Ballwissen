@@ -25,7 +25,7 @@
  <g id="field-markings">
  <path id="far-goal-line" d="M382 825H518" stroke="#f6f1d8" stroke-width="5" fill="none"/>
  <path id="penalty-area" d="M382 825H518L650 1110H250Z" fill="none" stroke="#f6f1d8" stroke-width="5"/>
- <path id="six-yard-box" d="M410 825H490L535 955H365Z" fill="none" stroke="#f6f1d8" stroke-width="4"/>
+ <path id="six-yard-box" d="M396 825H504L548 955H352Z" fill="none" stroke="#f6f1d8" stroke-width="4"/>
  <path id="near-halfway-circle" d="M115 1600Q450 1260 785 1600" fill="none" stroke="#f6f1d8" stroke-width="6"/>
  <path id="pitch-touchlines" d="M382 825L-140 1600M518 825L1040 1600" stroke="#f6f1d8" stroke-width="5" fill="none"/>
  </g>
