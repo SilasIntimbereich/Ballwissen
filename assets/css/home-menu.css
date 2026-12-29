@@ -170,3 +170,15 @@ body:has(#home.active) .corner-flag:after{content:""!important;position:absolute
  body:has(#home.active) .menu-main-button.future-main.icon-only{width:38px!important;height:38px!important}
  body:has(#home.active) .utility-grid{bottom:calc(env(safe-area-inset-bottom) + 10px)!important;gap:clamp(55px,18vw,82px)!important}
 }
+
+
+/* Phone-only composition: the SVG owns every stand, flag and spectator. */
+@media(max-width:600px) and (orientation:portrait){
+ body:has(#home.active) .stadium>.stadium-flags,
+ body:has(#home.active) .stadium>.side-stand,
+ body:has(#home.active) .stadium>.stands,
+ body:has(#home.active) .stadium>.pitch,
+ body:has(#home.active) .stadium>.lights{display:none!important}
+ body:has(#home.active) .stadium:after{z-index:7!important;top:29.5%!important;width:clamp(116px,31vw,142px)!important;height:29vh!important}
+ body:has(#home.active) .trophy-podium{z-index:6!important;top:57.5%!important;width:min(42vw,158px)!important;max-width:158px!important;height:22px!important}
+}
