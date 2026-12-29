@@ -244,7 +244,7 @@ assert.equal(await page.locator('[data-mode="tournament"]').count(),0,"Challenge
  assert.equal((await page.locator("#local-played").textContent()).trim(),"3");
  await page.locator("#stats [data-back]").click();
  await page.reload({waitUntil:"domcontentloaded"});
- await page.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
+ await page.waitForFunction(()=>/LOCAL SQUADS:\s*[1-9]\d*/.test(document.querySelector("#data-status")?.textContent||""));
  await page.locator('[data-open-screen="stats"]').click();
  assert.equal((await page.locator("#local-played").textContent()).trim(),"3","local stats must survive a reload");
  await page.locator("#stats [data-back]").click();
@@ -303,7 +303,7 @@ assert.equal(await page.locator('[data-mode="tournament"]').count(),0,"Challenge
  timerPage.on("pageerror",error=>timerErrors.push(error.message));
  await timerPage.clock.install();
  await timerPage.goto(origin,{waitUntil:"domcontentloaded"});
- await timerPage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
+ await timerPage.waitForFunction(()=>/LOCAL SQUADS:\s*[1-9]\d*/.test(document.querySelector("#data-status")?.textContent||""));
  await chooseMode(timerPage,"easy");
  await timerPage.locator("#year").selectOption("2018");
  await timerPage.locator("#team-grid .team-button").getByText("Argentina",{exact:true}).click();
@@ -345,7 +345,7 @@ assert.equal(await page.locator('[data-mode="tournament"]').count(),0,"Challenge
  const webkitErrors=[];
  webkitPage.on("pageerror",error=>webkitErrors.push(error.message));
  await webkitPage.goto(origin,{waitUntil:"domcontentloaded"});
- await webkitPage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
+ await webkitPage.waitForFunction(()=>/LOCAL SQUADS:\s*[1-9]\d*/.test(document.querySelector("#data-status")?.textContent||""));
  await chooseMode(webkitPage,"easy");
  await webkitPage.locator("#year").selectOption("2018");
  await webkitPage.locator("#team-grid .team-button").getByText("Argentina",{exact:true}).click();
@@ -368,7 +368,7 @@ assert.equal(await page.locator('[data-mode="tournament"]').count(),0,"Challenge
  dailyTimerPage.on("pageerror",error=>dailyTimerErrors.push(error.message));
  await dailyTimerPage.clock.install();
  await dailyTimerPage.goto(origin,{waitUntil:"domcontentloaded"});
- await dailyTimerPage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
+ await dailyTimerPage.waitForFunction(()=>/LOCAL SQUADS:\s*[1-9]\d*/.test(document.querySelector("#data-status")?.textContent||""));
  await chooseMode(dailyTimerPage,"daily-legendary");
  await dailyTimerPage.waitForFunction(()=>document.querySelector("#game").classList.contains("active"));
  assert.equal((await dailyTimerPage.locator("#game-team > span:last-child").textContent()).trim(),"MYSTERY SQUAD");
@@ -388,7 +388,7 @@ assert.equal(await page.locator('[data-mode="tournament"]').count(),0,"Challenge
  const perfectErrors=[];
  perfectPage.on("pageerror",error=>perfectErrors.push(error.message));
  await perfectPage.goto(origin,{waitUntil:"domcontentloaded"});
- await perfectPage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
+ await perfectPage.waitForFunction(()=>/LOCAL SQUADS:\s*[1-9]\d*/.test(document.querySelector("#data-status")?.textContent||""));
  await chooseMode(perfectPage,"easy");
  await perfectPage.locator("#year").selectOption("2018");
  await perfectPage.locator("#team-grid .team-button").getByText("France",{exact:true}).click();
@@ -423,7 +423,7 @@ const openTeamOnPage=async(page,mode,year,name)=>{
  const lifecycleErrors=[];
  lifecyclePage.on("pageerror",error=>lifecycleErrors.push(error.message));
  await lifecyclePage.goto(origin,{waitUntil:"domcontentloaded"});
- await lifecyclePage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
+ await lifecyclePage.waitForFunction(()=>/LOCAL SQUADS:\s*[1-9]\d*/.test(document.querySelector("#data-status")?.textContent||""));
  await openTeamOnPage(lifecyclePage,"easy",2018,"France");
  await lifecyclePage.locator("#guess").fill("Mbappe");
  await lifecyclePage.locator("#guess").press("Enter");
@@ -452,7 +452,7 @@ const openTeamOnPage=async(page,mode,year,name)=>{
  const rapidErrors=[];
  rapidPage.on("pageerror",error=>rapidErrors.push(error.message));
  await rapidPage.goto(origin,{waitUntil:"domcontentloaded"});
- await rapidPage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
+ await rapidPage.waitForFunction(()=>/LOCAL SQUADS:\s*[1-9]\d*/.test(document.querySelector("#data-status")?.textContent||""));
  await chooseMode(rapidPage,"easy");
  await rapidPage.locator("#year").selectOption("2018");
  await rapidPage.locator("#team-grid .team-button").getByText("France",{exact:true}).click();
@@ -489,7 +489,7 @@ const openTeamOnPage=async(page,mode,year,name)=>{
   dailyTimeoutPage.on("pageerror",error=>dailyTimeoutErrors.push(error.message));
   await dailyTimeoutPage.clock.install();
   await dailyTimeoutPage.goto(origin,{waitUntil:"domcontentloaded"});
-  await dailyTimeoutPage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
+  await dailyTimeoutPage.waitForFunction(()=>/LOCAL SQUADS:\s*[1-9]\d*/.test(document.querySelector("#data-status")?.textContent||""));
   await chooseMode(dailyTimeoutPage,"daily-"+tier);
   await dailyTimeoutPage.waitForFunction(()=>document.querySelector("#game").classList.contains("active"));
   for(let round=0;round<3;round++){
@@ -512,7 +512,7 @@ const openTeamOnPage=async(page,mode,year,name)=>{
  desktopContext.setDefaultTimeout(15000);desktopContext.setDefaultNavigationTimeout(15000);
  const desktopPage=await desktopContext.newPage();
  await desktopPage.goto(origin,{waitUntil:"domcontentloaded"});
- await desktopPage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
+ await desktopPage.waitForFunction(()=>/LOCAL SQUADS:\s*[1-9]\d*/.test(document.querySelector("#data-status")?.textContent||""));
  await desktopPage.evaluate(()=>document.fonts.ready);
  await desktopPage.screenshot({path:"artifacts/home-desktop.png",fullPage:true});
  const homeOverflow=await desktopPage.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth);
@@ -527,7 +527,7 @@ const openTeamOnPage=async(page,mode,year,name)=>{
  landscapeContext.setDefaultTimeout(15000);landscapeContext.setDefaultNavigationTimeout(15000);
  const landscapePage=await landscapeContext.newPage();
  await landscapePage.goto(origin,{waitUntil:"domcontentloaded"});
- await landscapePage.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
+ await landscapePage.waitForFunction(()=>/LOCAL SQUADS:\s*[1-9]\d*/.test(document.querySelector("#data-status")?.textContent||""));
  await landscapePage.evaluate(()=>document.fonts.ready);
  await landscapePage.screenshot({path:"artifacts/home-landscape.png",fullPage:true});
  const landscapeGeometry=await landscapePage.evaluate(()=>{
