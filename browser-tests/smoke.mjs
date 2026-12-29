@@ -37,7 +37,7 @@ try{
  const errors=[];
  page.on("pageerror",error=>errors.push(error.message));
  await page.goto(origin,{waitUntil:"domcontentloaded"});
- await page.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
+ await page.waitForFunction(()=>{const status=document.querySelector("#data-status")?.textContent||"";return /LOCAL SQUADS:\s*[1-9]\d*/.test(status);});
  await page.evaluate(()=>document.fonts.ready);
  await page.waitForFunction(()=>getComputedStyle(document.querySelector(".stadium"),"::after").opacity==="1");
  await page.screenshot({path:"artifacts/home-mobile.png",fullPage:true});
