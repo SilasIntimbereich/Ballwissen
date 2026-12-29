@@ -27,7 +27,11 @@
  <path d="M0 825L382 825H518L900 825V1600H0Z" fill="#08783e"/>
  <path d="M0 825L382 825L300 1600H0Z" fill="#138c49" opacity=".8"/>
  <path d="M900 825L518 825L600 1600H900Z" fill="#138c49" opacity=".8"/>
- <g id="field-markings">
+ <g id="side-stand-outer-rails" fill="none" stroke="#52677a" stroke-width="2.5" opacity=".85">
+ <path id="left-side-stand-outer-rail" d="M0 370L290 825"/>
+ <path id="right-side-stand-outer-rail" d="M900 370L610 825"/>
+</g>
+<g id="field-markings">
  <path id="far-goal-line" d="M382 825H518" stroke="#f6f1d8" stroke-width="5" fill="none"/>
  <path id="penalty-area" d="M382 825H518L650 1110H250Z" fill="none" stroke="#f6f1d8" stroke-width="5"/>
  <path id="six-yard-box" d="M396 825H504L548 955H352Z" fill="none" stroke="#f6f1d8" stroke-width="4"/>
