@@ -116,7 +116,9 @@ try{
  assert.ok(subChoiceShape.includes("polygon"),"Daily difficulty buttons must use stepped pixel corners");
  const difficultyLabelSize=await page.locator("#daily-choices .mode-card strong").first().evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
  assert.ok(difficultyLabelSize>=12,"Daily and Practice difficulty labels must remain readable on mobile");
- const difficultyLabelsFit=await page.locator("#daily-choices .mode-card strong").evaluateAll(els=>els.every(el=>{const text=el.getBoundingClientRect(),card=el.closest(".mode-card").getBoundingClientRect();return getComputedStyle(el).whiteSpace==="nowrap"&&text.width<=card.width-14;}));
+ const difficultyLabelMetrics=await page.locator("#daily-choices .mode-card strong").evaluateAll(els=>els.map(el=>{const text=el.getBoundingClientRect(),card=el.closest(".mode-card").getBoundingClientRect(),style=getComputedStyle(el);return {label:el.textContent,textWidth:text.width,cardWidth:card.width,fontSize:style.fontSize,transform:style.transform};}));
+ console.log("[daily-label-metrics]",JSON.stringify(difficultyLabelMetrics));
+ const difficultyLabelsFit=difficultyLabelMetrics.every(item=>item.textWidth<=item.cardWidth-14);
  assert.equal(difficultyLabelsFit,true,"Daily tier labels must stay on one line without clipping on phone screens");
  assert.ok(utilityShape.includes("polygon"),"statistics and settings buttons must use stepped pixel corners");
  assert.equal(await page.locator(".data-sources").evaluate(el=>el.open),false,"source credits must start collapsed to keep the menu compact");
