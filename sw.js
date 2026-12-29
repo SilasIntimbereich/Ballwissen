@@ -1,4 +1,4 @@
-const CACHE_NAME="football-arcade-v54-phone-stadium-champions";
+const CACHE_NAME="football-arcade-v55-phone-stadium-champions";
 const APP_SHELL=[
   "./",
   "./index.html",
