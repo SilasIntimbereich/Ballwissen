@@ -188,3 +188,10 @@ body:has(#home.active) .corner-flag:after{content:""!important;position:absolute
 body:has(#home.active) .mode-choice-panel .mode-card{
  clip-path:polygon(0 6px,6px 6px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 6px),0 calc(100% - 6px))!important;
 }
+
+/* Keep difficulty labels readable at narrow phone widths. */
+
+@media(max-width:600px) and (orientation:portrait){
+ body:has(#home.active) #daily-choices .mode-card strong,
+ body:has(#home.active) #practice-choices .mode-card strong{font-size:14px!important;line-height:1.15!important}
+}
