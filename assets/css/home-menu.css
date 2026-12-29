@@ -286,3 +286,15 @@ body:has(#home.active) #home .utility-card{
   height:12px!important;
  }
 }
+
+
+/* Keep all three Daily tiers on one readable line at phone width. */
+@media(max-width:600px) and (orientation:portrait){
+ body:has(#home.active) .mode-choice-panel .mode-card strong{
+  white-space:nowrap!important;
+  word-break:normal!important;
+  overflow-wrap:normal!important;
+  font-size:13px!important;
+  letter-spacing:.02em!important;
+ }
+}
