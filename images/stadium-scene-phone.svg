@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1600" viewBox="0 0 738 1600" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">
+<svg xmlns="http://www.w3.org/2000/svg" width="738" height="1600" viewBox="0 0 738 1600" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">
 <defs>
  <clipPath id="mainStandClip"><path d="M130 340Q450 305 770 340L610 825H290Z"/></clipPath>
  <clipPath id="leftStandClip"><path d="M0 370L130 340L290 825H0Z"/></clipPath>
