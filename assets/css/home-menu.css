@@ -195,7 +195,7 @@ body:has(#home.active) .mode-choice-panel .mode-card{
 
 @media(max-width:600px) and (orientation:portrait){
  body:has(#home.active) #daily-choices .mode-card strong,
- body:has(#home.active) #practice-choices .mode-card strong{font-size:12px!important;line-height:1.15!important;letter-spacing:0!important;display:block!important;white-space:nowrap!important;transform:scaleX(.92)!important;transform-origin:center!important}
+ body:has(#home.active) #practice-choices .mode-card strong{font-size:12px!important;line-height:1.15!important;letter-spacing:0!important;display:block!important;white-space:nowrap!important;transform:scaleX(.86)!important;transform-origin:center!important}
 }
 
 /* Icon-only shortcuts keep a crisp stepped hit shape without adding a tile. */
@@ -300,7 +300,7 @@ body:has(#home.active) #home .utility-card{
   font-size:12px!important;
   letter-spacing:0!important;
   display:block!important;
-  transform:scaleX(.92)!important;
+  transform:scaleX(.86)!important;
   transform-origin:center!important;
  }
 }
