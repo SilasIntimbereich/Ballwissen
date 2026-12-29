@@ -49,7 +49,7 @@ try{
   const markings=[...doc.querySelectorAll("#field-markings path")].map(path=>({id:path.id,d:path.getAttribute("d")}));
   const mainRows=[...doc.querySelectorAll("#main-stand-crowd .main-crowd-row")].map(row=>Number(row.getAttribute("data-scale")));
   const sideRows=[...doc.querySelectorAll("#side-stand-crowd .side-crowd-row")].map(row=>Number(row.getAttribute("data-scale")));
-  const flags=[...doc.querySelectorAll("#winner-flags .winner-flag")].map(flag=>({name:flag.getAttribute("data-country"),x:Number((flag.getAttribute("transform").match(/translate\\(([0-9.]+)/)||[])[1]),scale:Number((flag.getAttribute("transform").match(/scale\\(([0-9.]+)/)||[])[1])}));
+  const flags=[...doc.querySelectorAll("#winner-flags .winner-flag")].map(flag=>({name:flag.getAttribute("data-country"),x:Number((flag.getAttribute("transform").match(/translate\(([0-9.]+)/)||[])[1]),scale:Number((flag.getAttribute("transform").match(/scale\(([0-9.]+)/)||[])[1])}));
   return {parseErrors:doc.querySelectorAll("parsererror").length,markings,fanCount:doc.querySelectorAll(".stand-fan").length,flagCount:flags.length,flags,mainRows,sideRows,clips:["mainStandClip","leftStandClip","rightStandClip"].every(id=>doc.querySelector("#"+id))};
  },fieldSvg);
  const fieldMarkings=fieldStructure.markings;
