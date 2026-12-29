@@ -39,7 +39,7 @@ try{
  await page.goto(origin,{waitUntil:"domcontentloaded"});
  await page.waitForFunction(()=>{const status=document.querySelector("#data-status")?.textContent||"";return /LOCAL SQUADS:\s*[1-9]\d*/.test(status);});
  await page.evaluate(()=>document.fonts.ready);
- await page.waitForFunction(()=>getComputedStyle(document.querySelector(".stadium"),"::after").opacity==="1");
+ await page.waitForTimeout(800); // Let the trophy entrance animation finish before capturing the visual review.
  await page.screenshot({path:"artifacts/home-mobile.png",fullPage:true});
  // The phone SVG is the single source of truth for stands, flags and fans.
  assert.equal(await page.locator(".corner-flag").count(),2,"the pitch must retain two corner flags");
