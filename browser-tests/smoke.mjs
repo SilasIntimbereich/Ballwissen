@@ -40,65 +40,37 @@ try{
  await page.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
  await page.evaluate(()=>document.fonts.ready);
  await page.screenshot({path:"artifacts/home-mobile.png",fullPage:true});
- // Check the three animated crowd layers and the two minimal utility shortcuts.
- assert.equal(await page.locator(".corner-flag").count(),2,"the far end of the pitch must have two corner flags");
- assert.ok(await page.locator(".corner-flag").first().evaluate(el=>getComputedStyle(el,":after").clipPath.includes("polygon")),"corner flags must keep their pixel-triangle shape");
- assert.equal(await page.locator(".crowd-wave-art").count(),3,"the far stand and both side stands must each render the crowd wave");
+ // The phone SVG is the single source of truth for stands, flags and fans.
+ assert.equal(await page.locator(".corner-flag").count(),2,"the pitch must retain two corner flags");
  const fieldSvg=await page.evaluate(async()=>await (await fetch("./images/stadium-scene-phone.svg")).text());
  const fieldStructure=await page.evaluate(svg=>{
   const doc=new DOMParser().parseFromString(svg,"image/svg+xml");
   const markings=[...doc.querySelectorAll("#field-markings path")].map(path=>({id:path.id,d:path.getAttribute("d")}));
   const mainRows=[...doc.querySelectorAll("#main-stand-crowd .main-crowd-row")].map(row=>Number(row.getAttribute("data-scale")));
   const sideRows=[...doc.querySelectorAll("#side-stand-crowd .side-crowd-row")].map(row=>Number(row.getAttribute("data-scale")));
-  return {markings,fanCount:doc.querySelectorAll(".stand-fan").length,flagCount:doc.querySelectorAll("#winner-flags .winner-flag").length,mainRows,sideRows,clips:["mainStandClip","leftStandClip","rightStandClip"].every(id=>doc.querySelector("#"+id))};
+  return {parseErrors:doc.querySelectorAll("parsererror").length,markings,fanCount:doc.querySelectorAll(".stand-fan").length,flagCount:doc.querySelectorAll("#winner-flags .winner-flag").length,mainRows,sideRows,clips:["mainStandClip","leftStandClip","rightStandClip"].every(id=>doc.querySelector("#"+id))};
  },fieldSvg);
  const fieldMarkings=fieldStructure.markings;
+ assert.equal(fieldStructure.parseErrors,0,"the phone stadium SVG must be valid XML");
  assert.equal(fieldMarkings.length,5,"the phone stadium artwork must contain exactly five deliberate pitch-marking paths");
  assert.deepEqual(fieldMarkings.map(path=>path.id),["far-goal-line","penalty-area","six-yard-box","near-halfway-circle","pitch-touchlines"],"field markings must be explicit and consistently named");
- assert.equal(fieldMarkings.filter(path=>path.id==="penalty-area").length,1);
  assert.equal(fieldMarkings.find(path=>path.id==="penalty-area").d.endsWith("Z"),true,"the penalty area must be a closed shape");
  assert.equal(fieldMarkings.find(path=>path.id==="six-yard-box").d.endsWith("Z"),true,"the six-yard box must be a closed shape");
  assert.equal(fieldMarkings.find(path=>path.id==="pitch-touchlines").d.includes("V1600"),false,"touchlines must be two straight perspective edges, not a centre line");
  assert.ok(fieldStructure.fanCount>=400,"the far and side stands must contain a dense, individually drawn crowd");
  assert.equal(fieldStructure.flagCount,15,"winner flags must span the roofline as a single aligned row");
- const mainRows=fieldStructure.mainRows;
- assert.equal(mainRows.length,11,"the main stand must have eleven perspective-scaled spectator rows");
- assert.ok(mainRows.every((scale,index)=>index===0||scale>mainRows[index-1]),"main-stand spectators must grow toward the pitch");
- const sideRows=fieldStructure.sideRows;
- assert.equal(sideRows.length,11,"the side stand must have eleven perspective-scaled spectator rows");
- assert.ok(sideRows.every((scale,index)=>index===0||scale>sideRows[index-1]),"side-stand spectators must grow toward the camera");
+ assert.equal(fieldStructure.mainRows.length,11,"the main stand must have eleven perspective-scaled spectator rows");
+ assert.ok(fieldStructure.mainRows.every((scale,index)=>index===0||scale>fieldStructure.mainRows[index-1]),"main-stand spectators must grow toward the pitch");
+ assert.equal(fieldStructure.sideRows.length,11,"the side stands must have eleven perspective-scaled spectator rows");
+ assert.ok(fieldStructure.sideRows.every((scale,index)=>index===0||scale>fieldStructure.sideRows[index-1]),"side-stand spectators must grow toward the camera");
  assert.equal(fieldStructure.clips,true,"all three stand sections must have independent perspective boundaries");
-
- const sideGeometry=await page.locator(".side-stand-left").boundingBox();
- assert.ok(sideGeometry.width>=page.viewportSize().width*.35,"left side stand must occupy the pitch-side stadium space");
- assert.ok(await page.locator(".stands picture>.crowd-wave-far").evaluate(el=>el.getAttribute("src").includes("stadium-crowd-wave.svg")),"the far stand must use its dedicated spectator rows");
-
- await page.locator(".crowd-wave-art").evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
- assert.equal(await page.locator(".crowd-wave-art").evaluateAll(images=>images.every(image=>image.naturalWidth>0)),true,"all crowd-wave artwork must load");
- const waveMarkup=await page.evaluate(async()=>await (await fetch("./images/stadium-crowd-wave.svg")).text());
- assert.equal((waveMarkup.match(/<animateTransform/g)||[]).length,240,"the far stand must contain 240 independently timed pixel spectators");
- const sideWaveMarkup=await page.evaluate(async()=>await (await fetch("./images/stadium-side-crowd-wave.svg")).text());
- assert.equal((sideWaveMarkup.match(/<animateTransform/g)||[]).length,156,"each side stand must contain 96 independently timed pixel spectators");
- assert.equal((waveMarkup.match(/<animate attributeName="visibility"/g)||[]).length,480,"far-stand spectators must switch between seated and raised-arm poses");
- assert.equal((sideWaveMarkup.match(/<animate attributeName="visibility"/g)||[]).length,312,"side-stand spectators must switch between seated and raised-arm poses");
- const mainWavePhases=[...waveMarkup.matchAll(/begin="(-?[0-9.]+)s"/g)].map(match=>match[1]);
- const sideWavePhases=[...sideWaveMarkup.matchAll(/begin="(-?[0-9.]+)s"/g)].map(match=>match[1]);
- const mainJumpPhases=[...waveMarkup.matchAll(/<animateTransform[^>]*begin="(-?[0-9.]+)s"/g)].map(match=>Number(match[1]));
- const sideJumpPhases=[...sideWaveMarkup.matchAll(/<animateTransform[^>]*begin="(-?[0-9.]+)s"/g)].map(match=>Number(match[1]));
- assert.ok(Math.max(...mainJumpPhases)<2.4,"the full far-stand wave must complete its stagger within one animation loop");
- assert.ok(Math.max(...sideJumpPhases)<2.4,"the side-stand wave must complete its stagger within one animation loop");
- for(let row=0;row<10;row++){
-  const farRow=mainJumpPhases.slice(row*24,(row+1)*24);
-  assert.ok(farRow.every((phase,index)=>index===0||phase>farRow[index-1]),"far-stand wave timing must move from left to right");
- }
- for(let row=0;row<26;row++){
-  const sideRow=sideJumpPhases.slice(row*6,(row+1)*6);
-  assert.ok(sideRow.every((phase,index)=>index===0||phase>sideRow[index-1]),"side-stand wave timing must move from left to right");
- }
- assert.ok(new Set(mainWavePhases).size>=24,"the far-stand La Ola must have staggered timing across the row");
- assert.ok(new Set(sideWavePhases).size>=6,"the side-stand La Ola must have staggered timing across the row");
- const reducedMotionVisibility=await page.evaluate(()=>{document.body.classList.add("reduce-motion");const value=getComputedStyle(document.querySelector(".crowd-wave-art")).visibility;document.body.classList.remove("reduce-motion");return value;});
- assert.equal(reducedMotionVisibility,"hidden","the crowd animation must respect the in-game reduced-motion setting");
+ const legacyLayers=await page.locator(".stadium>.side-stand,.stadium>.stands,.stadium>.stadium-flags,.stadium>.pitch,.stadium>.lights").evaluateAll(els=>els.map(el=>getComputedStyle(el).display));
+ assert.ok(legacyLayers.length>=5&&legacyLayers.every(value=>value==="none"),"the phone must not layer obsolete crowd and pitch artwork over the integrated stadium SVG");
+ const trophyStyle=await page.locator(".stadium").evaluate(el=>({image:getComputedStyle(el,":after").backgroundImage,display:getComputedStyle(el,":after").display,z:getComputedStyle(el,":after").zIndex,podiumZ:getComputedStyle(document.querySelector(".trophy-podium")).zIndex}));
+ assert.ok(trophyStyle.image.includes("world-cup-trophy-pixel.svg"),"the World Cup trophy artwork must be loaded in the phone menu");
+ assert.equal(trophyStyle.display,"block","the trophy pseudo-element must be visible");
+ assert.ok(Number(trophyStyle.podiumZ)<Number(trophyStyle.z),"the podium must sit behind, not cover, the trophy base");
+  
  const utilityButtons=page.locator(".future-main");
  assert.equal(await utilityButtons.count(),2,"leaderboard and album must remain two icon-only shortcuts");
  for(let i=0;i<2;i++){
