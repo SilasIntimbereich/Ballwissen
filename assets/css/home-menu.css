@@ -294,7 +294,7 @@ body:has(#home.active) #home .utility-card{
   white-space:nowrap!important;
   word-break:normal!important;
   overflow-wrap:normal!important;
-  font-size:13px!important;
-  letter-spacing:.02em!important;
+  font-size:12px!important;
+  letter-spacing:0!important;
  }
 }
