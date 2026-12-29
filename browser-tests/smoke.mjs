@@ -63,6 +63,7 @@ try{
  assert.equal(fieldStructure.flagCount,8,"the roofline must show one flag for each World Cup-winning country");
  assert.deepEqual(fieldStructure.flags.map(flag=>flag.name),["Uruguay","Italy","Germany","Brazil","England","Argentina","France","Spain"],"all eight World Cup-winning countries must be represented exactly once");
  assert.ok(fieldStructure.flags.every((flag,index)=>index===0||flag.x>fieldStructure.flags[index-1].x),"champion flags must be evenly ordered across the full roofline");
+ assert.ok(fieldStructure.flags[0].x>=95&&fieldStructure.flags[7].x<=805,"all eight champion flags must stay inside the horizontal phone crop");
  assert.ok(fieldStructure.flags.every(flag=>flag.scale>=1.14),"champion flags must be large enough to read at phone scale");
  assert.equal(fieldStructure.mainRows.length,11,"the main stand must have eleven perspective-scaled spectator rows");
  assert.ok(fieldStructure.mainRows.every((scale,index)=>index===0||scale>fieldStructure.mainRows[index-1]),"main-stand spectators must grow toward the pitch");
