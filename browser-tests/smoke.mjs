@@ -39,6 +39,7 @@ try{
  await page.goto(origin,{waitUntil:"domcontentloaded"});
  await page.waitForFunction(()=>document.querySelector("#data-status")?.textContent.includes("176"));
  await page.evaluate(()=>document.fonts.ready);
+ await page.waitForFunction(()=>getComputedStyle(document.querySelector(".stadium"),"::after").opacity==="1");
  await page.screenshot({path:"artifacts/home-mobile.png",fullPage:true});
  // The phone SVG is the single source of truth for stands, flags and fans.
  assert.equal(await page.locator(".corner-flag").count(),2,"the pitch must retain two corner flags");
@@ -48,7 +49,8 @@ try{
   const markings=[...doc.querySelectorAll("#field-markings path")].map(path=>({id:path.id,d:path.getAttribute("d")}));
   const mainRows=[...doc.querySelectorAll("#main-stand-crowd .main-crowd-row")].map(row=>Number(row.getAttribute("data-scale")));
   const sideRows=[...doc.querySelectorAll("#side-stand-crowd .side-crowd-row")].map(row=>Number(row.getAttribute("data-scale")));
-  return {parseErrors:doc.querySelectorAll("parsererror").length,markings,fanCount:doc.querySelectorAll(".stand-fan").length,flagCount:doc.querySelectorAll("#winner-flags .winner-flag").length,mainRows,sideRows,clips:["mainStandClip","leftStandClip","rightStandClip"].every(id=>doc.querySelector("#"+id))};
+  const flags=[...doc.querySelectorAll("#winner-flags .winner-flag")].map(flag=>Number((flag.getAttribute("transform").match(/scale\(([0-9.]+)/)||[])[1]));
+  return {parseErrors:doc.querySelectorAll("parsererror").length,markings,fanCount:doc.querySelectorAll(".stand-fan").length,flagCount:flags.length,flagScales:flags,mainRows,sideRows,clips:["mainStandClip","leftStandClip","rightStandClip"].every(id=>doc.querySelector("#"+id))};
  },fieldSvg);
  const fieldMarkings=fieldStructure.markings;
  assert.equal(fieldStructure.parseErrors,0,"the phone stadium SVG must be valid XML");
@@ -59,6 +61,7 @@ try{
  assert.equal(fieldMarkings.find(path=>path.id==="pitch-touchlines").d.includes("V1600"),false,"touchlines must be two straight perspective edges, not a centre line");
  assert.ok(fieldStructure.fanCount>=400,"the far and side stands must contain a dense, individually drawn crowd");
  assert.equal(fieldStructure.flagCount,15,"winner flags must span the roofline as a single aligned row");
+ assert.ok(fieldStructure.flagScales[0]>0.9&&fieldStructure.flagScales[7]>=1.14&&fieldStructure.flagScales[14]>0.9,"roofline flags must remain clearly legible at phone scale and grow toward the centre");
  assert.equal(fieldStructure.mainRows.length,11,"the main stand must have eleven perspective-scaled spectator rows");
  assert.ok(fieldStructure.mainRows.every((scale,index)=>index===0||scale>fieldStructure.mainRows[index-1]),"main-stand spectators must grow toward the pitch");
  assert.equal(fieldStructure.sideRows.length,11,"the side stands must have eleven perspective-scaled spectator rows");
