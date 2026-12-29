@@ -546,7 +546,9 @@ const openTeamOnPage=async(page,mode,year,name)=>{
  await landscapePage.screenshot({path:"artifacts/home-landscape.png",fullPage:true});
  const landscapeGeometry=await landscapePage.evaluate(()=>{
   const style=getComputedStyle(document.querySelector(".stadium"),"::after");
-  const cupBottom=parseFloat(style.top)+parseFloat(style.height);
+  const topPx=style.top.endsWith("%")?parseFloat(style.top)/100*innerHeight:parseFloat(style.top);
+  const heightPx=style.height.endsWith("vh")?parseFloat(style.height)/100*innerHeight:parseFloat(style.height);
+  const cupBottom=topPx+heightPx;
   const menuTop=document.querySelector(".mode-groups").getBoundingClientRect().top;
   return {cupBottom,menuTop,scrollHeight:document.documentElement.scrollHeight,viewportHeight:innerHeight};
  });
