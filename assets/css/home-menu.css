@@ -304,3 +304,26 @@ body:has(#home.active) #home .utility-card{
   transform-origin:center!important;
  }
 }
+
+
+/* Desktop trophy: keep the original proportions and leave clear space above the fixed menu. */
+@media(min-width:951px){
+ body:has(#home.active) .stadium:after{
+  content:""!important;display:block!important;position:absolute!important;
+  z-index:7!important;left:50%!important;right:auto!important;
+  top:14%!important;bottom:auto!important;
+  width:clamp(140px,18.9vh,210px)!important;
+  height:clamp(340px,46vh,500px)!important;
+  max-width:none!important;max-height:none!important;border-radius:0!important;
+  transform:translateX(-50%)!important;
+  background-image:url("../../images/world-cup-trophy.png")!important;
+  background-position:center center!important;background-size:auto 100%!important;background-repeat:no-repeat!important;
+  opacity:1!important;filter:drop-shadow(0 5px 0 #3b2814) drop-shadow(0 12px 12px #001c13a8)!important;mix-blend-mode:normal!important;
+  animation:none!important;pointer-events:none!important;
+ }
+ body:has(#home.active) .trophy-podium{
+  position:absolute!important;z-index:6!important;left:50%!important;right:auto!important;
+  top:58%!important;bottom:auto!important;width:clamp(160px,14vw,220px)!important;
+  height:27px!important;transform:translateX(-50%)!important;
+ }
+}

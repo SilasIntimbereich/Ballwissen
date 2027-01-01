@@ -583,6 +583,17 @@ const openTeamOnPage=async(page,mode,year,name)=>{
  await desktopPage.goto(origin,{waitUntil:"domcontentloaded"});
  await desktopPage.waitForFunction(()=>/LOCAL SQUADS:\s*[1-9]\d*/.test(document.querySelector("#data-status")?.textContent||""));
  await desktopPage.evaluate(()=>document.fonts.ready);
+ const desktopTrophy=await desktopPage.locator(".stadium").evaluate(el=>{
+  const style=getComputedStyle(el,"::after");
+  const topPx=style.top.endsWith("%")?parseFloat(style.top)/100*innerHeight:parseFloat(style.top);
+  const heightPx=style.height.endsWith("vh")?parseFloat(style.height)/100*innerHeight:parseFloat(style.height);
+  const menuTop=document.querySelector(".mode-groups").getBoundingClientRect().top;
+  const podium=document.querySelector(".trophy-podium").getBoundingClientRect();
+  return {image:style.backgroundImage,cupBottom:topPx+heightPx,menuTop,podiumBottom:podium.bottom};
+ });
+ assert.ok(desktopTrophy.image.includes("world-cup-trophy.png"),"desktop must use the supplied trophy PNG");
+ assert.ok(desktopTrophy.cupBottom<=desktopTrophy.menuTop,"desktop trophy must not overlap the fixed menu");
+ assert.ok(desktopTrophy.podiumBottom<=desktopTrophy.menuTop,"desktop podium must stay clear of the fixed menu");
  await desktopPage.screenshot({path:"artifacts/home-desktop.png",fullPage:true});
  const homeOverflow=await desktopPage.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth);
  assert.equal(homeOverflow,false,"desktop home must not overflow horizontally");
