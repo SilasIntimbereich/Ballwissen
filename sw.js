@@ -1,4 +1,4 @@
-const CACHE_NAME="football-arcade-v56-png-world-cup-trophy";
+const CACHE_NAME="football-arcade-v57-original-world-cup-trophy";
 const APP_SHELL=[
   "./",
   "./index.html",

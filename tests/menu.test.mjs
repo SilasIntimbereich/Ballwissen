@@ -137,8 +137,11 @@ test("home menu uses the supplied World Cup trophy PNG", async () => {
   assert.match(serviceWorker, /world-cup-trophy\.png/);
   assert.match(serviceWorker, /v56-png-world-cup-trophy/);
   assert.equal(trophy.toString("ascii", 1, 4), "PNG");
-  assert.equal(trophy.readUInt32BE(16), 115);
-  assert.equal(trophy.readUInt32BE(20), 280);
-  assert.equal(trophy[25], 3, "trophy PNG must use indexed color with transparency");
-  assert.ok(trophy.includes(Buffer.from("tRNS")), "trophy PNG must include a transparency chunk");
+  assert.equal(trophy.readUInt32BE(16), 1024);
+  assert.equal(trophy.readUInt32BE(20), 1536);
+  assert.equal(trophy[24], 8, "trophy PNG must retain 8-bit channel depth");
+  assert.equal(trophy[25], 6, "trophy PNG must use RGBA color with per-pixel alpha transparency");
+  assert.match(homeMenu, /width:clamp\\(150px,38vw,190px\\)!important/);
+  assert.match(homeMenu, /background-size:auto 100%/);
+  assert.match(homeMenu, /width:clamp\\(220px,30vh,330px\\)!important/);
 });
