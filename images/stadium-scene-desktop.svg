@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">
 <defs>
- <pattern id="seats" width="22" height="18" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="7" height="8" fill="#e8c35c"/><rect x="11" y="3" width="7" height="8" fill="#df6658"/><rect x="2" y="12" width="7" height="5" fill="#4a9bca"/><rect x="11" y="12" width="7" height="5" fill="#e8e1c4"/></pattern>
- <pattern id="sideSeats" width="20" height="17" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="7" height="9" fill="#f1ca58"/><rect x="11" y="2" width="7" height="9" fill="#ed6a59"/><rect x="2" y="11" width="7" height="5" fill="#5ca5ce"/><rect x="11" y="11" width="7" height="5" fill="#e6e2c8"/></pattern>
+ <pattern id="seats" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#102b43"/><rect x="4" y="2" width="5" height="5" fill="#e7b78d"/><rect x="3" y="8" width="7" height="9" fill="#d94c4c"/><rect x="3" y="17" width="3" height="4" fill="#142c2b"/><rect x="7" y="17" width="3" height="4" fill="#142c2b"/><rect x="16" y="2" width="5" height="5" fill="#e7b78d"/><rect x="15" y="8" width="7" height="9" fill="#4a9bca"/><rect x="15" y="17" width="3" height="4" fill="#142c2b"/><rect x="19" y="17" width="3" height="4" fill="#142c2b"/></pattern>
+ <pattern id="sideSeats" width="22" height="23" patternUnits="userSpaceOnUse" patternTransform="skewX(-8)"><rect width="22" height="23" fill="#0d273e"/><rect x="3" y="2" width="5" height="5" fill="#e7b78d"/><rect x="2" y="8" width="7" height="9" fill="#e8c35c"/><rect x="14" y="2" width="5" height="5" fill="#e7b78d"/><rect x="13" y="8" width="7" height="9" fill="#49b77b"/></pattern>
  <clipPath id="mainClip"><path d="M130 210 Q800 195 1470 210 L1570 600 H30Z"/></clipPath>
  <clipPath id="leftClip"><path d="M0 240 L520 315 L570 600 H0Z"/></clipPath>
  <clipPath id="rightClip"><path d="M1600 240 L1080 315 L1030 600 H1600Z"/></clipPath>
@@ -11,14 +11,15 @@
  <path d="M0 190Q800 280 1600 190V235Q800 325 0 235Z" fill="#063c32"/>
  <path d="M0 230Q800 310 1600 230" fill="none" stroke="#d7bb5c" stroke-width="10"/>
  <path d="M0 190Q800 235 1600 190V230Q800 275 0 230Z" fill="#102c49" stroke="#d5b45c" stroke-width="8"/>
- <path d="M130 210Q800 185 1470 210L1570 600H30Z" fill="#193653" stroke="#071d34" stroke-width="12"/>
- <rect x="0" y="210" width="1600" height="390" fill="url(#seats)" clip-path="url(#mainClip)"/>
- <g clip-path="url(#mainClip)" opacity=".95"><path d="M0 245H1600" stroke="#54708a" stroke-width="9"/><path d="M0 293.57142857142856H1600" stroke="#e2c46b" stroke-width="9"/><path d="M0 342.1428571428571H1600" stroke="#54708a" stroke-width="9"/><path d="M0 390.7142857142857H1600" stroke="#e2c46b" stroke-width="9"/><path d="M0 439.2857142857143H1600" stroke="#54708a" stroke-width="9"/><path d="M0 487.85714285714283H1600" stroke="#e2c46b" stroke-width="9"/><path d="M0 536.4285714285714H1600" stroke="#54708a" stroke-width="9"/></g>
- <path d="M0 240L520 315L570 600H0Z" fill="#122d49" stroke="#071d34" stroke-width="10"/>
- <path d="M1600 240L1080 315L1030 600H1600Z" fill="#122d49" stroke="#071d34" stroke-width="10"/>
- <rect x="0" y="240" width="1600" height="360" fill="url(#sideSeats)" clip-path="url(#leftClip)"/>
- <rect x="0" y="240" width="1600" height="360" fill="url(#sideSeats)" clip-path="url(#rightClip)"/>
- <g stroke="#d9b75d" stroke-width="9" fill="none"><path d="M0 300Q800 365 1600 300"/><path d="M0 395Q800 460 1600 395"/></g>
+ <path d="M130 210Q800 175 1470 210L1570 600Q800 570 30 600Z" fill="#193653" stroke="#071d34" stroke-width="12"/>
+ <rect x="0" y="200" width="1600" height="410" fill="url(#seats)" clip-path="url(#mainClip)"/>
+ <g clip-path="url(#mainClip)" fill="none"><path d="M100 260Q800 230 1500 260M70 315Q800 285 1530 315M45 370Q800 340 1555 370M30 425Q800 395 1570 425M25 480Q800 450 1575 480M30 535Q800 505 1570 535" stroke="#8296a7" stroke-width="5" opacity=".58"/><path d="M100 274Q800 244 1500 274M70 329Q800 299 1530 329M45 384Q800 354 1555 384M30 439Q800 409 1570 439M25 494Q800 464 1575 494M30 549Q800 519 1570 549" stroke="#071d34" stroke-width="3" opacity=".72"/></g>
+ <path d="M0 240L520 315L570 600L0 570Z" fill="#122d49" stroke="#071d34" stroke-width="10"/>
+ <path d="M1600 240L1080 315L1030 600L1600 570Z" fill="#122d49" stroke="#071d34" stroke-width="10"/>
+ <rect x="0" y="235" width="1600" height="370" fill="url(#sideSeats)" clip-path="url(#leftClip)"/>
+ <rect x="0" y="235" width="1600" height="370" fill="url(#sideSeats)" clip-path="url(#rightClip)"/>
+ <g fill="none" stroke="#8296a7" stroke-width="4" opacity=".68"><path d="M0 300L548 375M0 380L563 455M0 460L578 535M1600 300L1052 375M1600 380L1037 455M1600 460L1022 535"/></g>
+ <g fill="none" stroke="#526d86" stroke-width="2.5" opacity=".72"><path d="M0 320L552 395M0 400L567 475M0 480L582 555M1600 320L1048 395M1600 400L1033 475M1600 480L1018 555"/></g>
  <path d="M0 570L540 600H1060L1600 570V1000H0Z" fill="#08783e"/>
  <path d="M0 570L540 600H800L720 1000H0Z" fill="#138c49" opacity=".8"/>
  <path d="M1600 570L1060 600H800L880 1000H1600Z" fill="#138c49" opacity=".8"/>
