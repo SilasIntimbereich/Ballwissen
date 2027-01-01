@@ -95,6 +95,20 @@ try{
  assert.ok(fieldStructure.goalFrame.netLines>=14,"the far goal must include a visible net mesh, not just a bare line");
  assert.ok(fieldStructure.shells.every(shell=>shell.fill==="#193653"&&shell.stroke===null),"the three stand sections must share one continuous shell without dark diagonal boundary strokes");
  assert.ok(fieldStructure.sideRails.every((rail,index)=>rail.d===(index===0?"M0 370L290 825":"M900 370L610 825")&&rail.stroke==="#70869a"&&rail.width<=2),"side-stand boundaries must be symmetrical, subtle and never use the old heavy dark strokes");
+ const desktopSvg=await page.evaluate(async()=>await (await fetch("./images/stadium-scene-desktop.svg")).text());
+ const desktopStructure=await page.evaluate(svg=>{
+  const doc=new DOMParser().parseFromString(svg,"image/svg+xml");
+  const mainRows=[...doc.querySelectorAll("g[clip-path='url(#mainClip)'] path")].map(path=>path.getAttribute("d"));
+  const sideRows=[...doc.querySelectorAll("g[stroke='#8296a7'] path")].map(path=>path.getAttribute("d"));
+  const mainPattern=doc.querySelector("#seats")?.outerHTML||"";
+  const sidePattern=doc.querySelector("#sideSeats")?.outerHTML||"";
+  return {parseErrors:doc.querySelectorAll("parsererror").length,mainRows,sideRows,mainPattern,sidePattern};
+ },desktopSvg);
+ assert.equal(desktopStructure.parseErrors,0,"the desktop stadium SVG must be valid XML");
+ assert.ok(desktopStructure.mainPattern.includes("e7b78d")&&desktopStructure.mainPattern.includes("d94c4c")&&desktopStructure.mainPattern.includes("4a9bca"),"desktop seating must read as individual spectators rather than flat colored seat tiles");
+ assert.ok(desktopStructure.mainRows.length>=2&&desktopStructure.mainRows.every(path=>path.includes("Q800")),"desktop main-stand tiers must follow a coherent curved perspective instead of flat horizontal stripes");
+ assert.ok(desktopStructure.sideRows.length>=6&&desktopStructure.sideRows.every(path=>path.includes("L")),"desktop side-stand tiers must angle toward the field and reinforce the shared vanishing geometry");
+ assert.ok(desktopStructure.sidePattern.includes("skewX"),"desktop side-stand seating must follow the angled side planes");
  const legacyLayers=await page.locator(".stadium>.side-stand,.stadium>.stands,.stadium>.stadium-flags,.stadium>.pitch,.stadium>.lights").evaluateAll(els=>els.map(el=>getComputedStyle(el).display));
  assert.ok(legacyLayers.length>=5&&legacyLayers.every(value=>value==="none"),"the phone must not layer obsolete crowd and pitch artwork over the integrated stadium SVG");
  const trophyStyle=await page.locator(".stadium").evaluate(el=>{const style=getComputedStyle(el,":after");return {image:style.backgroundImage,display:style.display,z:style.zIndex,podiumZ:getComputedStyle(document.querySelector(".trophy-podium")).zIndex,borderRadius:style.borderRadius,opacity:style.opacity};});
