@@ -3,7 +3,7 @@
  <pattern id="seats" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#102b43"/><rect x="4" y="2" width="5" height="5" fill="#e7b78d"/><rect x="3" y="8" width="7" height="9" fill="#d94c4c"/><rect x="3" y="17" width="3" height="4" fill="#142c2b"/><rect x="7" y="17" width="3" height="4" fill="#142c2b"/><rect x="16" y="2" width="5" height="5" fill="#e7b78d"/><rect x="15" y="8" width="7" height="9" fill="#4a9bca"/><rect x="15" y="17" width="3" height="4" fill="#142c2b"/><rect x="19" y="17" width="3" height="4" fill="#142c2b"/></pattern>
  <pattern id="sideSeats" width="22" height="23" patternUnits="userSpaceOnUse" patternTransform="skewX(-8)"><rect width="22" height="23" fill="#0d273e"/><rect x="3" y="2" width="5" height="5" fill="#e7b78d"/><rect x="2" y="8" width="7" height="9" fill="#e8c35c"/><rect x="14" y="2" width="5" height="5" fill="#e7b78d"/><rect x="13" y="8" width="7" height="9" fill="#49b77b"/></pattern>
   <pattern id="sideSeatsRight" width="22" height="23" patternUnits="userSpaceOnUse" patternTransform="skewX(8)"><rect width="22" height="23" fill="#0d273e"/><rect x="3" y="2" width="5" height="5" fill="#e7b78d"/><rect x="2" y="8" width="7" height="9" fill="#e8c35c"/><rect x="14" y="2" width="5" height="5" fill="#e7b78d"/><rect x="13" y="8" width="7" height="9" fill="#49b77b"/></pattern>
- <clipPath id="mainClip"><path d="M130 210 Q800 195 1470 210 L1570 600 H30Z"/></clipPath>
+ <clipPath id="mainClip"><path d="M130 210Q800 175 1470 210L1570 600Q800 570 30 600Z"/></clipPath>
  <clipPath id="leftClip"><path d="M0 240 L520 315 L570 600 H0Z"/></clipPath>
  <clipPath id="rightClip"><path d="M1600 240 L1080 315 L1030 600 H1600Z"/></clipPath>
  </defs>
