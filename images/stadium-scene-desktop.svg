@@ -19,7 +19,7 @@
  <path id="right-stand-shell" d="M1600 240L1340 210L1450 520L1600 570Z" fill="#122d49" stroke="#071d34" stroke-width="10"/>
  <rect x="0" y="235" width="1600" height="370" fill="url(#sideSeats)" clip-path="url(#leftClip)"/>
  <rect x="0" y="235" width="1600" height="370" fill="url(#sideSeatsRight)" clip-path="url(#rightClip)"/>
- <g fill="none" stroke="#8296a7" stroke-width="4" opacity=".68"><path d="M0 300L228 300M0 380L200 380M0 460L171 460M1600 300L1372 300M1600 380L1400 380M1600 460L1429 460"/></g>
+ <g id="side-stand-tier-rails" fill="none" stroke="#8296a7" stroke-width="4" opacity=".68"><path d="M0 300L228 300M0 380L200 380M0 460L171 460M1600 300L1372 300M1600 380L1400 380M1600 460L1429 460"/></g>
  <g fill="none" stroke="#526d86" stroke-width="2.5" opacity=".72"><path d="M0 320L221 320M0 400L193 400M0 480L164 480M1600 320L1379 320M1600 400L1407 400M1600 480L1436 480"/></g>
  <path d="M0 570L540 600H1060L1600 570V1000H0Z" fill="#08783e"/>
  <path d="M0 570L540 600H800L720 1000H0Z" fill="#138c49" opacity=".8"/>
