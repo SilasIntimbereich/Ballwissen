@@ -99,7 +99,7 @@ try{
  const desktopStructure=await page.evaluate(svg=>{
   const doc=new DOMParser().parseFromString(svg,"image/svg+xml");
   const mainRows=[...doc.querySelectorAll("g[clip-path='url(#mainClip)'] path")].map(path=>path.getAttribute("d"));
-  const sideRows=[...doc.querySelectorAll("g")].filter(group=>group.getAttribute("stroke")==="#8296a7").flatMap(group=>[...group.querySelectorAll("path")].map(path=>path.getAttribute("d")||""));
+  const sideRows=[...doc.querySelectorAll("#side-stand-tier-rails path")].map(path=>path.getAttribute("d")||"");
   const mainPattern=doc.querySelector("#seats")?.outerHTML||"";
   const mainClip=doc.querySelector("#mainClip path")?.getAttribute("d")||"";
   const mainShell=doc.querySelector("#main-stand-shell")?.getAttribute("d")||"";
