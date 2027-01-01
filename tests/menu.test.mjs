@@ -135,13 +135,13 @@ test("home menu uses the supplied World Cup trophy PNG", async () => {
   assert.doesNotMatch(baseStyles, /world-cup-trophy-pixel\.svg/);
   assert.match(homeMenu, /mix-blend-mode:normal/);
   assert.match(serviceWorker, /world-cup-trophy\.png/);
-  assert.match(serviceWorker, /v56-png-world-cup-trophy/);
+  assert.match(serviceWorker, /v57-original-world-cup-trophy/);
   assert.equal(trophy.toString("ascii", 1, 4), "PNG");
   assert.equal(trophy.readUInt32BE(16), 1024);
   assert.equal(trophy.readUInt32BE(20), 1536);
   assert.equal(trophy[24], 8, "trophy PNG must retain 8-bit channel depth");
   assert.equal(trophy[25], 6, "trophy PNG must use RGBA color with per-pixel alpha transparency");
-  assert.match(homeMenu, /width:clamp\\(150px,38vw,190px\\)!important/);
+  assert.ok(homeMenu.includes("width:clamp(150px,38vw,190px)!important"));
   assert.match(homeMenu, /background-size:auto 100%/);
-  assert.match(homeMenu, /width:clamp\\(220px,30vh,330px\\)!important/);
+  assert.ok(homeMenu.includes("width:clamp(220px,30vh,330px)!important"));
 });
