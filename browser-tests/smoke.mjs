@@ -53,7 +53,9 @@ try{
   const viewBox=doc.documentElement.getAttribute("viewBox").split(/\s+/).map(Number);
   const intrinsicSize=[Number(doc.documentElement.getAttribute("width")),Number(doc.documentElement.getAttribute("height"))];
   const compositionScale=Number((doc.querySelector("#phone-composition").getAttribute("transform").match(/scale\(([0-9.]+)/)||[])[1]);
-  const shells=["main-stand-shell","left-stand-shell","right-stand-shell"].map(id=>{const el=doc.querySelector("#"+id);return {id,fill:el?.getAttribute("fill"),stroke:el?.getAttribute("stroke"),d:el?.getAttribute("d")};});\n  const mainClip=doc.querySelector("#mainStandClip path")?.getAttribute("d");\n  const mainCrowdRows=[...doc.querySelectorAll("#main-stand-crowd .main-crowd-row")].map(row=>({guide:row.querySelector("path")?.getAttribute("d"),xScale:Number(row.getAttribute("data-perspective-scale-x")),transform:row.getAttribute("transform")}));
+  const shells=["main-stand-shell","left-stand-shell","right-stand-shell"].map(id=>{const el=doc.querySelector("#"+id);return {id,fill:el?.getAttribute("fill"),stroke:el?.getAttribute("stroke"),d:el?.getAttribute("d")};});
+  const mainClip=doc.querySelector("#mainStandClip path")?.getAttribute("d");
+  const mainCrowdRows=[...doc.querySelectorAll("#main-stand-crowd .main-crowd-row")].map(row=>({guide:row.querySelector("path")?.getAttribute("d"),xScale:Number(row.getAttribute("data-perspective-scale-x")),transform:row.getAttribute("transform")}));
   const mainRails=[...doc.querySelectorAll("#main-stand-rails path")].map(path=>Number(path.getAttribute("stroke-width")));
   const seatContrast=[...doc.querySelectorAll("#mainSeats rect,#mainSeats path,#sideSeats rect,#sideSeats path")].map(el=>el.getAttribute("fill")).filter(Boolean);
   const fanDetails=[...doc.querySelectorAll(".stand-fan")].map(fan=>({transform:fan.getAttribute("transform"),color:fan.getAttribute("color")}));
@@ -86,7 +88,12 @@ try{
  assert.ok(Math.abs(fieldStructure.compositionScale-fieldStructure.viewBox[2]/900)<0.002,"the phone composition must be scaled to the portrait viewBox width");
  assert.ok(fieldStructure.flags.every(flag=>flag.x*fieldStructure.compositionScale>=0&&(flag.x+34*flag.scale)*fieldStructure.compositionScale<=fieldStructure.viewBox[2]),"all eight champion flags must remain fully inside the phone viewport");
  assert.equal(fieldStructure.mainRows.length,11,"the main stand must have eleven perspective-scaled spectator rows");
- assert.ok(fieldStructure.mainRows.every((row,index)=>index===0||row.scale>fieldStructure.mainRows[index-1].scale),"main-stand spectators must grow toward the pitch");\n assert.deepEqual(fieldStructure.mainClip,fieldStructure.shells.find(shell=>shell.id==="main-stand-shell").d,"the main-stand crowd clip must match the visible stand shell exactly");\n assert.match(fieldStructure.mainClip,/M290 340.*L770 825H130Z/,"the main stand must narrow at the far roofline and widen toward the pitch");\n assert.equal(fieldStructure.mainCrowdRows.length,11,"every main-stand spectator row must be independently perspective-adjusted");\n assert.ok(fieldStructure.mainCrowdRows.every((row,index)=>row.xScale>0&&(index===0||row.xScale>fieldStructure.mainCrowdRows[index-1].xScale)),"main-stand crowd rows must widen progressively toward the camera");\n assert.ok(fieldStructure.mainCrowdRows.every(row=>row.transform?.includes("translate(450 0) scale(")),"crowd width corrections must be centred on the stadium axis");
+ assert.ok(fieldStructure.mainRows.every((row,index)=>index===0||row.scale>fieldStructure.mainRows[index-1].scale),"main-stand spectators must grow toward the pitch");
+ assert.deepEqual(fieldStructure.mainClip,fieldStructure.shells.find(shell=>shell.id==="main-stand-shell").d,"the main-stand crowd clip must match the visible stand shell exactly");
+ assert.match(fieldStructure.mainClip,/M290 340.*L770 825H130Z/,"the main stand must narrow at the far roofline and widen toward the pitch");
+ assert.equal(fieldStructure.mainCrowdRows.length,11,"every main-stand spectator row must be independently perspective-adjusted");
+ assert.ok(fieldStructure.mainCrowdRows.every((row,index)=>row.xScale>0&&(index===0||row.xScale>fieldStructure.mainCrowdRows[index-1].xScale)),"main-stand crowd rows must widen progressively toward the camera");
+ assert.ok(fieldStructure.mainCrowdRows.every(row=>row.transform?.includes("translate(450 0) scale(")),"crowd width corrections must be centred on the stadium axis");
  assert.equal(fieldStructure.sideRows.length,11,"the side stands must have eleven perspective-scaled spectator rows");
  assert.ok(fieldStructure.sideRows.every((scale,index)=>index===0||scale>fieldStructure.sideRows[index-1]),"side-stand spectators must grow toward the camera");
  assert.equal(fieldStructure.clips,true,"all three stand sections must have independent perspective boundaries");
