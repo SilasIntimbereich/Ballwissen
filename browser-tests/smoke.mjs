@@ -99,14 +99,17 @@ try{
  const desktopStructure=await page.evaluate(svg=>{
   const doc=new DOMParser().parseFromString(svg,"image/svg+xml");
   const mainRows=[...doc.querySelectorAll("g[clip-path='url(#mainClip)'] path")].map(path=>path.getAttribute("d"));
-  const sideRows=[...doc.querySelectorAll("g[stroke='#8296a7'] path")].map(path=>path.getAttribute("d"));
+  const sideRows=[...doc.querySelectorAll("g")].filter(group=>group.getAttribute("stroke")==="#8296a7").flatMap(group=>[...group.querySelectorAll("path")].map(path=>path.getAttribute("d")||""));
   const mainPattern=doc.querySelector("#seats")?.outerHTML||"";
+  const mainClip=doc.querySelector("#mainClip path")?.getAttribute("d")||"";
+  const mainShell=[...doc.querySelectorAll("path")].find(path=>path.getAttribute("fill")==="#193653")?.getAttribute("d")||"";
   const sidePattern=doc.querySelector("#sideSeats")?.outerHTML||"";
   const rightPattern=doc.querySelector("#sideSeatsRight")?.outerHTML||"";
   const rightUsesMirroredPattern=doc.querySelector("rect[clip-path='url(#rightClip)']")?.getAttribute("fill")==="url(#sideSeatsRight)";
-  return {parseErrors:doc.querySelectorAll("parsererror").length,mainRows,sideRows,mainPattern,sidePattern,rightPattern,rightUsesMirroredPattern};
+  return {parseErrors:doc.querySelectorAll("parsererror").length,mainRows,sideRows,mainPattern,sidePattern,rightPattern,rightUsesMirroredPattern,mainClip,mainShell};
  },desktopSvg);
  assert.equal(desktopStructure.parseErrors,0,"the desktop stadium SVG must be valid XML");
+ assert.equal(desktopStructure.mainClip,desktopStructure.mainShell,"the main-stand crowd clip must match the actual shell geometry exactly");
  assert.ok(desktopStructure.mainPattern.includes("e7b78d")&&desktopStructure.mainPattern.includes("d94c4c")&&desktopStructure.mainPattern.includes("4a9bca"),"desktop seating must read as individual spectators rather than flat colored seat tiles");
  assert.ok(desktopStructure.mainRows.length>=2&&desktopStructure.mainRows.every(path=>path.includes("Q800")),"desktop main-stand tiers must follow a coherent curved perspective instead of flat horizontal stripes");
  assert.ok(desktopStructure.sideRows.length>=6&&desktopStructure.sideRows.every(path=>path.includes("L")),"desktop side-stand tiers must angle toward the field and reinforce the shared vanishing geometry");
