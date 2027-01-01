@@ -5,7 +5,6 @@ const APP_SHELL=[
   "./manifest.webmanifest",
   "./assets/css/styles.css",
   "./assets/css/home-menu.css",
-  "./images/world-cup-trophy-pixel.svg",
   "./images/world-cup-trophy.png",
   "./images/stadium-flags-pixel.svg",
   "./images/stadium-crowd-wave.svg",

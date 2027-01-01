@@ -126,10 +126,13 @@ test("local stats update from completed results and settings persist locally", a
 
 test("home menu uses the supplied World Cup trophy PNG", async () => {
   const homeMenu = await read("dist/assets/css/home-menu.css");
+  const baseStyles = await read("dist/assets/css/styles.css");
   const serviceWorker = await read("dist/sw.js");
   const trophy = await readFile("dist/images/world-cup-trophy.png");
   assert.match(homeMenu, /world-cup-trophy\.png/);
   assert.doesNotMatch(homeMenu, /world-cup-trophy-pixel\.svg/);
+  assert.match(baseStyles, /world-cup-trophy\.png/);
+  assert.doesNotMatch(baseStyles, /world-cup-trophy-pixel\.svg/);
   assert.match(homeMenu, /mix-blend-mode:normal/);
   assert.match(serviceWorker, /world-cup-trophy\.png/);
   assert.match(serviceWorker, /v56-png-world-cup-trophy/);
