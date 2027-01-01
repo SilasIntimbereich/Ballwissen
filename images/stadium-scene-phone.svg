@@ -6,7 +6,7 @@
  <pattern id="mainSeats" width="24" height="18" patternUnits="userSpaceOnUse"><rect width="24" height="18" fill="#102b43"/><path d="M2 3h7v7H2zM13 3h8v7h-8zM2 12h7v4H2zM13 12h8v4h-8z" fill="#304b62"/></pattern>
  <pattern id="sideSeats" width="20" height="18" patternUnits="userSpaceOnUse"><rect width="20" height="18" fill="#0d273e"/><path d="M2 3h6v7H2zM11 3h7v7h-7zM2 12h6v4H2zM11 12h7v4h-7z" fill="#2b465d"/></pattern>
 <symbol id="spectator-up" viewBox="-1 -1 12 16"><rect x="3" y="0" width="3" height="3" fill="#e7b78d"/><rect x="1" y="4" width="7" height="7" fill="currentColor"/><path d="M1 5L-1 0L0 -1L3 5M8 5L10 0L9 -1L6 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/><path d="M2 11H4V14H2ZM6 11H8V14H6Z" fill="#142c2b"/></symbol><symbol id="spectator-down" viewBox="-1 -1 12 16"><rect x="3" y="0" width="3" height="3" fill="#e7b78d"/><rect x="1" y="4" width="7" height="7" fill="currentColor"/><path d="M1 5L-1 8L0 10L3 7M8 5L10 8L9 10L6 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/><path d="M2 11H4V14H2ZM6 11H8V14H6Z" fill="#142c2b"/></symbol></defs>
-<g id="phone-composition" transform="scale(0.82 1)">
+<g id="phone-composition" transform="translate(450 0) scale(1.20 1) translate(-450 0) scale(0.82 1)">
 <rect width="900" height="1600" fill="#1688d8"/>
 <path d="M0 235H900V300H0Z" fill="#0874c9" opacity=".62"/>
 <path d="M0 320Q450 280 900 320V355Q450 315 0 355Z" fill="#102c49" stroke="#d5b45c" stroke-width="8"/>
