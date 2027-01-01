@@ -131,11 +131,11 @@ try{
  const legacyLayers=await page.locator(".stadium>.side-stand,.stadium>.stands,.stadium>.stadium-flags,.stadium>.pitch,.stadium>.lights").evaluateAll(els=>els.map(el=>getComputedStyle(el).display));
  assert.ok(legacyLayers.length>=5&&legacyLayers.every(value=>value==="none"),"the phone must not layer obsolete crowd and pitch artwork over the integrated stadium SVG");
  const trophyStyle=await page.locator(".stadium").evaluate(el=>{const style=getComputedStyle(el,":after");return {image:style.backgroundImage,display:style.display,z:style.zIndex,podiumZ:getComputedStyle(document.querySelector(".trophy-podium")).zIndex,borderRadius:style.borderRadius,opacity:style.opacity};});
- assert.ok(trophyStyle.image.includes("world-cup-trophy-pixel.svg"),"the World Cup trophy artwork must be loaded in the phone menu");
+ assert.ok(trophyStyle.image.includes("world-cup-trophy.png"),"the World Cup trophy artwork must be loaded in the phone menu");
  assert.equal(trophyStyle.display,"block","the trophy pseudo-element must be visible");
  assert.equal(trophyStyle.borderRadius,"0px","the trophy must not inherit the old decorative circular mask");
  assert.equal(trophyStyle.opacity,"1","the trophy must render at full opacity");
- assert.equal(await page.evaluate(async()=>{const response=await fetch("./images/world-cup-trophy-pixel.svg");return response.status;}),200,"the pixel trophy artwork must load successfully");
+ assert.equal(await page.evaluate(async()=>{const response=await fetch("./images/world-cup-trophy.png");return response.status;}),200,"the transparent PNG trophy artwork must load successfully");
  assert.ok(Number(trophyStyle.podiumZ)<Number(trophyStyle.z),"the podium must sit behind, not cover, the trophy base");
   
  const utilityButtons=page.locator(".future-main");
