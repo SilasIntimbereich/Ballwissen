@@ -102,13 +102,15 @@ try{
   const sideRows=[...doc.querySelectorAll("g[stroke='#8296a7'] path")].map(path=>path.getAttribute("d"));
   const mainPattern=doc.querySelector("#seats")?.outerHTML||"";
   const sidePattern=doc.querySelector("#sideSeats")?.outerHTML||"";
-  return {parseErrors:doc.querySelectorAll("parsererror").length,mainRows,sideRows,mainPattern,sidePattern};
+  const rightPattern=doc.querySelector("#sideSeatsRight")?.outerHTML||"";
+  const rightUsesMirroredPattern=doc.querySelector("rect[clip-path='url(#rightClip)']")?.getAttribute("fill")==="url(#sideSeatsRight)";
+  return {parseErrors:doc.querySelectorAll("parsererror").length,mainRows,sideRows,mainPattern,sidePattern,rightPattern,rightUsesMirroredPattern};
  },desktopSvg);
  assert.equal(desktopStructure.parseErrors,0,"the desktop stadium SVG must be valid XML");
  assert.ok(desktopStructure.mainPattern.includes("e7b78d")&&desktopStructure.mainPattern.includes("d94c4c")&&desktopStructure.mainPattern.includes("4a9bca"),"desktop seating must read as individual spectators rather than flat colored seat tiles");
  assert.ok(desktopStructure.mainRows.length>=2&&desktopStructure.mainRows.every(path=>path.includes("Q800")),"desktop main-stand tiers must follow a coherent curved perspective instead of flat horizontal stripes");
  assert.ok(desktopStructure.sideRows.length>=6&&desktopStructure.sideRows.every(path=>path.includes("L")),"desktop side-stand tiers must angle toward the field and reinforce the shared vanishing geometry");
- assert.ok(desktopStructure.sidePattern.includes("skewX"),"desktop side-stand seating must follow the angled side planes");
+ assert.ok(desktopStructure.sidePattern.includes("skewX(-8)")&&desktopStructure.rightPattern.includes("skewX(8)")&&desktopStructure.rightUsesMirroredPattern,"both side stands must use mirrored seating angles rather than sharing one perspective");
  const legacyLayers=await page.locator(".stadium>.side-stand,.stadium>.stands,.stadium>.stadium-flags,.stadium>.pitch,.stadium>.lights").evaluateAll(els=>els.map(el=>getComputedStyle(el).display));
  assert.ok(legacyLayers.length>=5&&legacyLayers.every(value=>value==="none"),"the phone must not layer obsolete crowd and pitch artwork over the integrated stadium SVG");
  const trophyStyle=await page.locator(".stadium").evaluate(el=>{const style=getComputedStyle(el,":after");return {image:style.backgroundImage,display:style.display,z:style.zIndex,podiumZ:getComputedStyle(document.querySelector(".trophy-podium")).zIndex,borderRadius:style.borderRadius,opacity:style.opacity};});
