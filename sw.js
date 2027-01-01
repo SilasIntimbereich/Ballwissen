@@ -1,4 +1,4 @@
-const CACHE_NAME="football-arcade-v55-phone-stadium-champions-crowd-depth";
+const CACHE_NAME="football-arcade-v56-png-world-cup-trophy";
 const APP_SHELL=[
   "./",
   "./index.html",
@@ -6,6 +6,7 @@ const APP_SHELL=[
   "./assets/css/styles.css",
   "./assets/css/home-menu.css",
   "./images/world-cup-trophy-pixel.svg",
+  "./images/world-cup-trophy.png",
   "./images/stadium-flags-pixel.svg",
   "./images/stadium-crowd-wave.svg",
   "./images/stadium-side-crowd-wave.svg",
