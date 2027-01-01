@@ -1,10 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" shape-rendering="crispEdges">
-<rect width="512" height="512" fill="#101a32"/>
-<rect x="32" y="32" width="448" height="448" fill="#1769b2" stroke="#fff8e8" stroke-width="16"/>
-<path d="M64 80h384v48H64zM64 384h384v48H64z" fill="#f04b3e"/>
-<path d="M96 144h320v224H96z" fill="#ffd52a" stroke="#101a32" stroke-width="16"/>
-<path d="M208 176h96v32h32v32h32v64h-32v32h-32v32h-96v-32h-32v-32h-32v-64h32v-32h32z" fill="#fff8e8" stroke="#101a32" stroke-width="12"/>
-<path d="M208 208h96v32h-32v32h-32v-32h-32zM176 256h32v64h-32zM304 256h32v64h-32zM208 320h96v32h-96z" fill="#101a32"/>
-<path d="M64 64h64v32H64zM384 64h64v32h-64zM64 416h64v32H64zM384 416h64v32h-64z" fill="#38c8ee"/>
-<text x="256" y="116" text-anchor="middle" font-family="Arial,sans-serif" font-size="36" font-weight="900" fill="#fff8e8">FA</text>
+<title>World Cup Ball Knowledge app icon</title>
+<rect width="512" height="512" fill="#075333"/>
+<path d="M0 350h512v162H0z" fill="#08713d"/>
+<path d="M0 386h512v28H0zM0 452h512v24H0z" fill="#15964e"/>
+<path d="M24 24h464v16H24zM24 472h464v16H24zM24 40h16v432H24zM472 40h16v432h-16z" fill="#fff4d8"/>
+<path d="M208 68h96v16h16v16h16v48h-16v16h-16v16h-16v16h-64v-16h-16v-16h-16v-16h-16v-48h16V84h16z" fill="#e4b83f" stroke="#754719" stroke-width="8"/>
+<path d="M224 100h24v-16h16v16h24v16h-16v16h-16v16h-16v-16h-16v-16h-16v-16z" fill="#fff0a0"/>
+<path d="M176 170h160v24h-16v24h-16v24h-16v32h16v24h16v24H208v-24h16v-24h16v-32h-16v-24h-16v-24h-16z" fill="#d89a2c" stroke="#754719" stroke-width="8"/>
+<path d="M232 190h48v24h-48zM224 238h64v24h-64zM240 262h32v56h-32z" fill="#fff0a0"/>
+<path d="M184 318h144v32H184z" fill="#9b671f" stroke="#4b3419" stroke-width="8"/>
+<path d="M160 350h192v92H160z" fill="#0b4935" stroke="#042c20" stroke-width="12"/>
+<path d="M184 374h144v12H184zM184 410h144v12H184z" fill="#62a77b"/>
+<path d="M0 0h512v16H0zM0 496h512v16H0z" fill="#031e17"/>
 </svg>

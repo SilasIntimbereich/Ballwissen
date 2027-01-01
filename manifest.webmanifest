@@ -1,13 +1,13 @@
 {
   "id": "./",
-  "name": "FOOTBALL ARCADE",
-  "short_name": "FOOTBALL ARCADE",
-  "description": "A colourful World Cup squad challenge.",
+  "name": "WORLD CUP BALL KNOWLEDGE",
+  "short_name": "WORLD CUP BALL",
+  "description": "A World Cup squad guessing game.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#101a32",
-  "theme_color": "#101a32",
+  "background_color": "#075333",
+  "theme_color": "#075333",
   "orientation": "portrait",
   "icons": [
     {

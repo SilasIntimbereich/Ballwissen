@@ -1,217 +1,377 @@
-/* Dark, minimal Retro Bowl-inspired home menu. Scoped to the home screen. */
-:root{
-  --menu-bg:#0b3023;
-  --menu-bg-deep:#08271d;
-  --menu-card:#123e2d;
-  --menu-card-hover:#194b36;
-  --menu-cream:#e9e5c9;
-  --menu-muted:#c4cfb9;
-  --menu-gold:#d6bd70;
-  --menu-line:#66816c;
+/* WORLD CUP BALL KNOWLEDGE — rebuilt stadium composition */
+:root{--arcade-cream:#fff3d2;--arcade-ink:#082b20;--arcade-shadow:#031b14;--arcade-gold:#f6c94e}
+body:has(#home.active){min-height:100svh!important;margin:0!important;overflow:hidden!important;background:#075333!important;color:var(--arcade-cream)!important}
+body:has(#home.active) .stadium{position:fixed!important;inset:0!important;z-index:0!important;overflow:hidden!important;pointer-events:none!important;background:#08783e!important}
+body:has(#home.active) .stadium-scene{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;object-fit:fill!important;image-rendering:pixelated!important}
+body:has(#home.active) .stadium>.lights,body:has(#home.active) .stadium>.stadium-flags,body:has(#home.active) .stadium>.stands,body:has(#home.active) .stadium>.side-stand,body:has(#home.active) .stadium>.pitch,body:has(#home.active) .stadium>.scanlines{display:none!important}
+body:has(#home.active) .stadium:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,#061b301a 0 23%,transparent 42%),linear-gradient(0deg,#032a1b55,transparent 28%)}
+body:has(#home.active) .stadium:after{content:""!important;display:block!important;position:absolute!important;z-index:7!important;border-radius:0!important;max-width:none!important;max-height:none!important;opacity:1!important;left:50%;top:30%;width:clamp(170px,20vw,250px);height:clamp(260px,34vh,365px);transform:translateX(-50%);background:url("../../images/world-cup-trophy.png") center center/auto 100% no-repeat;mix-blend-mode:normal;filter:drop-shadow(0 5px 0 #3b2814) drop-shadow(0 12px 12px #001c13a8);opacity:1;animation:cup-arrive .7s steps(5,end) both}
+body:has(#home.active) .trophy-podium{position:absolute!important;z-index:6!important;left:50%!important;top:58%!important;width:clamp(125px,14vw,205px)!important;height:27px!important;transform:translateX(-50%)!important;background:linear-gradient(180deg,#e7bd53 0 13%,#986321 13% 21%,#174b3a 21% 100%)!important;clip-path:polygon(8% 0,92% 0,100% 100%,0 100%)!important;filter:drop-shadow(0 8px 0 #05281d)!important}
+body:has(#home.active) .shell{position:relative!important;z-index:10!important;display:block!important;width:100%!important;max-width:none!important;height:100svh!important;min-height:100svh!important;margin:0!important;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)!important;overflow:hidden!important;box-sizing:border-box!important}
+body:has(#home.active) .topbar,body:has(#home.active) .brand{display:none!important}
+body:has(#home.active) #home.active{position:static!important;display:block!important;width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important;animation:none!important}
+body:has(#home.active) #home .hero{position:absolute!important;z-index:11!important;top:calc(env(safe-area-inset-top) + 10px)!important;left:0!important;right:0!important;padding:0 14px!important;text-align:center!important}
+body:has(#home.active) #home .hero:before,body:has(#home.active) #home .hero:after,body:has(#home.active) #home .hero .eyebrow,body:has(#home.active) #home .hero-copy{display:none!important}
+body:has(#home.active) #home .hero h1{margin:0!important;color:#fff9e6!important;font:clamp(16px,2vw,24px)/1.4 "Barlow Condensed",sans-serif!important;font-weight:800!important;letter-spacing:.12em!important;text-shadow:3px 3px 0 #063b28,5px 5px 0 #032719!important}
+body:has(#home.active) #home .hero h1 span{color:#ffe27a!important;background:none!important;-webkit-text-fill-color:#ffe27a!important;text-shadow:3px 3px 0 #67420f,5px 5px 0 #032719!important}
+body:has(#home.active) .mode-groups{position:fixed!important;z-index:13!important;left:50%!important;right:auto!important;bottom:calc(env(safe-area-inset-bottom) + 100px)!important;translate:-50% 0!important;transform:none!important;width:min(540px,calc(100vw - 28px))!important;margin:0!important;padding:0!important;display:block!important}
+body:has(#home.active) .main-menu-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,clamp(62px,8vh,78px))!important;gap:12px!important;width:100%!important}
+body:has(#home.active) .menu-main-button{position:relative!important;isolation:isolate!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:12px!important;min-width:0!important;min-height:0!important;height:100%!important;padding:9px 12px!important;color:#fff!important;border:4px solid #fff4d8!important;border-radius:0!important;outline:0!important;clip-path:polygon(0 7px,7px 7px,7px 0,calc(100% - 7px) 0,calc(100% - 7px) 7px,100% 7px,100% calc(100% - 7px),calc(100% - 7px) calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,7px calc(100% - 7px),0 calc(100% - 7px))!important;box-shadow:0 7px 0 #042819,0 11px 0 #031b14,inset 0 3px 0 #ffffff75,inset 0 -5px 0 #00000030!important;font:800 clamp(14px,2vw,19px)/1.1 "Barlow Condensed",sans-serif!important;letter-spacing:.09em!important;text-align:center!important;text-shadow:0 2px 0 #16251b,2px 3px 0 #16251b!important;image-rendering:pixelated!important}
+body:has(#home.active) .daily-main{background:#e2ad24!important}body:has(#home.active) .practice-main{background:#15964e!important}body:has(#home.active) .future-main{background:#286caa!important}
+body:has(#home.active) .menu-main-button:disabled{opacity:1!important;cursor:default!important}
+body:has(#home.active) .menu-main-button.future-main.icon-only svg{display:block!important;flex:0 0 28px!important;width:28px!important;height:28px!important;fill:#fff4c9!important;stroke:#fff4c9!important;stroke-width:1.2!important;shape-rendering:crispEdges!important}
+body:has(#home.active) .mode-choice-panel[hidden]{display:none!important}
+body:has(#home.active) .mode-choice-panel{position:absolute!important;left:0!important;right:0!important;bottom:calc(100% + 15px)!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;padding:12px!important;background:#073b2c!important;border:4px solid #fff4d8!important;box-shadow:0 7px 0 #031b14,0 16px 30px #001b14a8!important}
+body:has(#home.active) #practice-choices{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+body:has(#home.active) .mode-choice-panel .mode-card{display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;min-height:58px!important;margin:0!important;padding:7px 5px!important;color:#fff!important;border:3px solid #fff4d8!important;border-radius:0!important;box-shadow:0 5px 0 #021c15,inset 0 2px 0 #ffffff55!important;font:800 clamp(12px,1.8vw,16px)/1.1 "Barlow Condensed",sans-serif!important;letter-spacing:.08em!important}
+body:has(#home.active) #daily-choices .mode-card:nth-child(1){background:#d6a91f!important}body:has(#home.active) #daily-choices .mode-card:nth-child(2){background:#e87524!important}body:has(#home.active) #daily-choices .mode-card:nth-child(3){background:#c93c39!important}
+body:has(#home.active) #practice-choices .practice-easy{background:#168a49!important}body:has(#home.active) #practice-choices .practice-hard{background:#c43b36!important}
+body:has(#home.active) .utility-grid{position:fixed!important;z-index:14!important;left:50%!important;bottom:calc(env(safe-area-inset-bottom) + 5px)!important;translate:-50% 0!important;width:min(540px,calc(100vw - 28px))!important;min-height:43px!important;margin:0!important;padding:0!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;background:transparent!important}
+body:has(#home.active) #home .utility-card{display:flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;min-width:0!important;min-height:43px!important;padding:5px 8px!important;color:#fff!important;border:3px solid #fff4d8!important;border-radius:0!important;background:linear-gradient(180deg,#245e49,#103d2e)!important;box-shadow:0 4px 0 #031b14,inset 0 2px 0 #ffffff55!important}
+body:has(#home.active) #home .utility-icon{display:block!important;flex:0 0 21px!important;width:21px!important;height:21px!important;color:#fff2c4!important}
+body:has(#home.active) #home .utility-icon svg{display:block!important;width:100%!important;height:100%!important;fill:none!important;stroke:currentColor!important;stroke-width:2.5!important;stroke-linecap:square!important;stroke-linejoin:miter!important}
+body:has(#home.active) #home .utility-card strong{display:block!important;color:#fff9dd!important;font:800 10px/1.2 "Barlow Condensed",sans-serif!important;letter-spacing:.08em!important}
+body:has(#home.active) #home .utility-card small,body:has(#home.active) #home .utility-card b{display:none!important}
+body:has(#home.active) .local-play-panel,body:has(#home.active) .home-footer,body:has(#home.active) .site-footer{display:none!important}
+body:has(#home.active) .home-sources{position:fixed!important;z-index:16!important;top:calc(env(safe-area-inset-top) + 8px)!important;right:10px!important;display:block!important;color:#fff!important;font:7px/1.4 "Press Start 2P",monospace!important}
+body:has(#home.active) .home-sources>summary{display:block!important;padding:7px 8px!important;list-style:none!important;cursor:pointer!important;color:#fff4c9!important;border:2px solid #fff4d8!important;background:#073d2c!important;box-shadow:0 3px 0 #032817!important}
+body:has(#home.active) .home-sources>summary::-webkit-details-marker{display:none!important}
+body:has(#home.active) .home-sources[open]:before{content:"";position:fixed;z-index:-1;inset:0;background:#00170ddd;backdrop-filter:blur(3px)}
+body:has(#home.active) .home-sources[open] .data-attribution{position:fixed;z-index:17;left:50%;top:50%;width:min(520px,calc(100vw - 36px));max-height:65svh;overflow:auto;box-sizing:border-box;padding:22px;transform:translate(-50%,-50%);color:#fff;border:4px solid #fff;background:#073d2c;box-shadow:6px 7px 0 #00170d;font:600 14px/1.55 "Barlow Condensed",sans-serif}
+body:has(#home.active) .home-sources[open]>summary{position:fixed;z-index:18;top:calc(env(safe-area-inset-top) + 8px);right:10px}
+body:has(#home.active) .home-sources a{color:#ffe27a!important;text-decoration:underline!important}
+@keyframes cup-arrive{from{opacity:0;transform:translate(-50%,10px) scale(.97)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@media(min-width:900px) and (min-height:650px){
+ body:has(#home.active) .stadium-scene{content:url("../../images/stadium-scene-desktop.svg")}
+ body:has(#home.active) .stadium:after{top:29%;width:clamp(135px,12vw,205px);height:34vh}
+ body:has(#home.active) .trophy-podium{top:59%}
+ body:has(#home.active) .mode-groups,body:has(#home.active) .utility-grid{width:min(560px,calc(100vw - 48px))}
+ body:has(#home.active) .main-menu-grid{grid-template-rows:repeat(2,72px);gap:13px}
 }
-body{background:var(--menu-bg)!important;color:var(--menu-cream)}
-body:has(#home.active) .stadium{background:var(--menu-bg)!important;background-image:linear-gradient(180deg,#0d3527 0%,#0a2e22 100%)!important}
-body:has(#home.active) .stadium:before,body:has(#home.active) .stadium:after{animation:none!important}
-body:has(#home.active) .stadium:before,body:has(#home.active) .lights:before,body:has(#home.active) .stands,body:has(#home.active) .crowd,body:has(#home.active) .pitch,body:has(#home.active) .scanlines{display:none!important}
-body:has(#home.active) .lights{opacity:0!important;background:none!important}
-body:has(#home.active) .stadium:after{
- display:block!important;content:""!important;position:fixed!important;
- left:50%!important;top:51%!important;right:auto!important;bottom:auto!important;
- width:clamp(220px,34vw,420px)!important;height:clamp(270px,54vh,470px)!important;
- transform:translate(-50%,-50%)!important;border:0!important;border-radius:0!important;
- background:url("../images/world-cup-trophy-pixel.svg") center/contain no-repeat!important;
- opacity:.24!important;filter:drop-shadow(0 8px 0 #041b13)!important;
- pointer-events:none!important;animation:none!important;
+@media(max-width:600px) and (orientation:portrait){
+ body:has(#home.active) .stadium-scene{content:url("../../images/stadium-scene-phone.svg")}
+ body:has(#home.active) .stadium:after{top:30%;width:clamp(108px,30vw,150px);height:29vh}
+ body:has(#home.active) .trophy-podium{top:58%;width:min(42vw,170px);height:24px}
+ body:has(#home.active) .mode-groups{bottom:calc(env(safe-area-inset-bottom) + 100px);width:calc(100vw - 26px)}
+ body:has(#home.active) .main-menu-grid{grid-template-rows:repeat(2,clamp(58px,7vh,68px));gap:9px}
+ body:has(#home.active) .menu-main-button{font-size:clamp(14px,4vw,17px);gap:7px;padding:7px}
+ body:has(#home.active) .utility-grid{width:calc(100vw - 26px);gap:8px}
+ body:has(#home.active) #home .utility-card{min-height:40px;padding:4px 5px;gap:6px}
+ body:has(#home.active) #home .utility-card strong{font-size:9px}
 }
-.shell{max-width:1180px!important;padding:14px clamp(14px,3vw,34px) 14px!important}
-.topbar{border-bottom:1px solid #718a72!important;padding:4px 0 10px!important}
-.brand{color:var(--menu-cream)!important;text-shadow:none!important}
-.brand-mark{background:#c9b36b!important;color:#102c20!important;border:2px solid #e8dfb9!important;outline:0!important;box-shadow:2px 2px 0 #041b13!important;border-radius:7px 2px 7px 2px!important}
-.top-tag{background:transparent!important;border:0!important;color:var(--menu-gold)!important;text-shadow:none!important}
-#home.active{display:flex!important;flex-direction:column;justify-content:space-between;gap:12px;min-height:calc(100svh - 28px);padding:10px 0 4px!important}
-#home .hero{padding:9px 0 12px!important;min-height:0!important;text-align:center}
-#home .hero:before,#home .hero:after{display:none!important}
-#home .hero>*{position:relative;z-index:1}
-#home .hero .eyebrow{font-size:8px!important;color:var(--menu-gold)!important;text-shadow:none!important;letter-spacing:.04em;margin-bottom:8px!important}
-#home .hero h1{font-size:clamp(14px,2.2vw,22px)!important;line-height:1.45!important;color:var(--menu-cream)!important;text-shadow:2px 2px 0 #061e16!important;letter-spacing:-.03em!important}
-#home .hero h1 span{color:#d8c47e!important;-webkit-text-fill-color:#d8c47e!important;text-shadow:2px 2px 0 #5c4924!important}
-#home .hero-copy{font-size:clamp(13px,1.3vw,16px)!important;color:var(--menu-muted)!important;text-shadow:none!important;font-weight:600!important;margin:6px auto 0!important}
-.mode-groups{display:flex!important;flex-direction:column;gap:16px!important;width:100%!important;max-width:none!important;position:relative;z-index:1}
-.mode-section{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;min-width:0}
-.mode-section-head{display:flex!important;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px!important;padding:0 2px 6px!important;border-bottom:1px solid #587762!important;color:var(--menu-gold)!important;font-size:9px!important;text-shadow:none!important}
-.mode-section-head small{font-size:10px!important;color:var(--menu-muted)!important}
-.daily-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(8px,2vw,18px)!important;max-width:none!important}
-.normal-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(8px,2vw,18px)!important;max-width:none!important}
-.mode-card,.mode-card:nth-child(n){
- grid-column:auto!important;min-height:102px!important;padding:12px 14px!important;
- display:flex!important;flex-direction:column!important;align-items:flex-start!important;
- background:rgba(15,57,40,.88)!important;color:var(--menu-cream)!important;
- border:1px solid #78917a!important;outline:0!important;
- border-radius:9px 3px 9px 3px!important;
- box-shadow:2px 3px 0 #061e16!important;
- backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
- transition:background .12s ease,border-color .12s ease,transform .12s steps(2,end)!important;
+@media(max-width:950px) and (max-height:500px) and (orientation:landscape){
+ body:has(#home.active) .stadium-scene{content:url("../../images/stadium-scene-desktop.svg")}
+ body:has(#home.active) .stadium:after{top:19%;width:clamp(90px,13vw,145px);height:29vh}
+ body:has(#home.active) .trophy-podium{top:49%;width:135px;height:20px}
+ body:has(#home.active) .mode-groups{bottom:65px}
+ body:has(#home.active) .main-menu-grid{grid-template-rows:repeat(2,46px);gap:7px}
+ body:has(#home.active) .utility-grid{bottom:5px}
 }
-.daily-grid .mode-card:nth-child(1),.daily-grid .mode-card:nth-child(2),.daily-grid .mode-card:nth-child(3),
-.normal-grid .mode-card:nth-child(1),.normal-grid .mode-card:nth-child(2){background:rgba(15,57,40,.9)!important;border-top:1px solid #78917a!important}
-.mode-card:before,.mode-card:after{display:none!important}
-.mode-card strong{font-size:clamp(9px,1vw,11px)!important;line-height:1.65!important;color:var(--menu-cream)!important;text-shadow:none!important;margin:8px 0 4px!important;font-weight:800!important}
-.mode-card small{font-size:clamp(12px,1.2vw,15px)!important;line-height:1.15!important;color:var(--menu-muted)!important;text-shadow:none!important;font-weight:600!important}
-.mode-card b{font-size:8px!important;padding-top:8px!important;color:var(--menu-gold)!important;text-shadow:none!important;font-weight:800!important}
-.mode-kicker{font-size:8px!important;color:#c7c29f!important;text-shadow:none!important}
-.mode-card:hover,.mode-card:focus-visible{transform:translateY(-2px)!important;background:var(--menu-card-hover)!important;border-color:var(--menu-gold)!important;filter:none!important;box-shadow:3px 4px 0 #061e16!important;outline:none!important}
-.mode-card:active{transform:translateY(1px)!important}
-.utility-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(8px,2vw,18px)!important;margin:0!important;max-width:none!important;position:relative;z-index:1}
-.utility-card,.utility-card.practice,.utility-card.tournament,.utility-card.stats-link,.utility-card.settings-link{
- padding:10px 13px!important;background:rgba(9,43,30,.9)!important;
- border:1px solid #617c68!important;outline:0!important;border-radius:8px 3px 8px 3px!important;
- box-shadow:2px 3px 0 #061e16!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
-}
-.utility-card strong{font-size:9px!important;color:var(--menu-cream)!important;font-weight:800!important}
-.utility-card small{font-size:12px!important;color:var(--menu-muted)!important;font-weight:600!important}
-.utility-card b,.utility-card .utility-icon{font-size:8px!important;color:var(--menu-gold)!important}
-.local-play-panel{background:transparent!important;border:0!important;box-shadow:none!important;border-top:1px solid #587762!important;border-radius:0!important;padding:7px 2px!important;margin:0!important}
-.local-play-panel .eyebrow{font-size:8px!important;color:var(--menu-gold)!important;text-shadow:none!important;margin-bottom:2px!important}
-.leaderboard-copy{font-size:12px!important;color:var(--menu-muted)!important}
-.local-play-stamp{font-size:8px!important;color:var(--menu-muted)!important}
-.home-footer,.site-footer{font-size:8px!important;color:#aebda9!important;text-shadow:none!important;margin-top:0!important;padding-top:5px!important}
-.site-footer span{color:var(--menu-gold)!important}
-.data-sources summary{background:transparent!important;border:1px solid #718a72!important;color:var(--menu-gold)!important}
-.data-attribution{color:var(--menu-muted)!important}
-.data-attribution a{color:var(--menu-gold)!important}
-.back,.team-button,.selector-row select{background:#123e2d!important;color:var(--menu-cream)!important;border:1px solid #78917a!important;border-radius:8px 3px 8px 3px!important;box-shadow:2px 3px 0 #061e16!important}
-@media(max-width:760px){
- .shell{padding:10px 12px!important}
- #home.active{min-height:calc(100svh - 20px);gap:10px}
- #home .hero{padding:5px 0 7px!important}
- .mode-groups{gap:12px!important}
- .mode-section-head{font-size:8px!important}
- .mode-section-head small{font-size:9px!important}
- .daily-grid,.normal-grid{gap:7px!important}
- .mode-card,.mode-card:nth-child(n){min-height:88px!important;padding:9px 8px!important}
- .mode-card strong{font-size:clamp(9px,2.4vw,11px)!important;margin:6px 0 3px!important}
- .mode-card small{font-size:clamp(10px,2.8vw,13px)!important}
- .mode-card b{font-size:8px!important;padding-top:6px!important}
- .mode-kicker{font-size:8px!important}
- .utility-grid{gap:7px!important}
- .utility-card,.utility-card.practice,.utility-card.tournament,.utility-card.stats-link,.utility-card.settings-link{padding:8px 9px!important}
- .utility-card strong{font-size:8px!important}
- .utility-card small{font-size:10px!important}
- .utility-card b{font-size:8px!important}
- .local-play-panel{display:block!important}
- body:has(#home.active) .stadium:after{width:230px!important;height:290px!important;opacity:.2!important;top:54%!important}
-}
-@media(max-width:420px){
- #home.active{gap:8px}
- .daily-grid{gap:6px!important}
- .mode-card,.mode-card:nth-child(n){min-height:82px!important;padding:8px 6px!important}
- .mode-card strong{font-size:9px!important}
- .mode-card small{font-size:9px!important}
- .mode-card b{font-size:8px!important}
- .utility-card small{font-size:9px!important}
- body:has(#home.active) .stadium:after{width:210px!important;height:260px!important;opacity:.17!important}
-}
-@media(max-height:740px) and (min-width:600px){
- #home.active{gap:7px}
- #home .hero{padding:3px 0 5px!important}
- .mode-groups{gap:9px!important}
- .mode-card,.mode-card:nth-child(n){min-height:76px!important;padding:8px 10px!important}
- .utility-card{padding:7px 10px!important}
- .local-play-panel{padding:4px 2px!important}
-}
-@media(prefers-reduced-motion:reduce){.mode-card,.utility-card{transition:none!important}}
+@media(prefers-reduced-motion:reduce){body:has(#home.active) .stadium:after{animation:none}}
 
-/* Country flags: compact pixel-framed badges in selection and game header. */
-.pixel-flag{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:1.55em;height:1.15em;margin-right:.55em;font-family:system-ui,sans-serif;font-size:1.12em;line-height:1;border:1px solid #c8c4a0;border-radius:3px 1px 3px 1px;background:#0a2118;box-shadow:1px 1px 0 #04160f;image-rendering:pixelated;vertical-align:-.08em}
-.team-button-name{display:flex;align-items:center;gap:0}
-.game-meta #game-team{display:flex;align-items:center;justify-content:center;gap:0}
-.game-meta #game-team .pixel-flag{font-size:1.35em}
-.team-button{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
-.team-button small{margin-left:0}
-/* Keep reveal animations and the stadium motion visible outside the home screen. */
-#game.active .rarity-alert{position:relative;z-index:2;display:flex}
-#game.active .rarity-alert.hidden{display:none!important}
-#game.active .rarity-alert.is-active{animation:player-alert-in .48s steps(4,end) both}
-#game.active .roster{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;align-content:start}
-#game.active .player-card{min-height:42px;padding:6px 7px;gap:6px;border-radius:6px 2px 6px 2px;box-shadow:1px 2px 0 #061e16}
-#game.active .player-number{font-size:8px;flex:0 0 auto}
-#game.active .player-name{font-size:clamp(11px,1.15vw,14px);line-height:1.12;overflow-wrap:anywhere}
-#game.active .player-hint{font-size:clamp(9px,.9vw,11px);line-height:1.1;margin-top:2px}
-#game.active .player-rarity{font-size:7px;margin-top:2px}
-#game.active .game-title{margin:12px 0 8px}
-#game.active .rarity-legend{gap:4px;margin:0 0 8px}
-#game.active .rarity-legend span{font-size:8px;padding:3px 4px}
-#game.active .guess-form input{padding:9px 11px;font-size:16px}
-#game.active .guess-form button{min-height:38px}
-#game.active .game-actions{min-height:32px;font-size:13px}
-@media(max-width:700px){
- #game.active .roster{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
- #game.active .player-card{min-height:40px;padding:5px 6px;gap:5px}
- #game.active .player-name{font-size:clamp(10px,2.7vw,12px)}
- #game.active .player-hint{font-size:9px}
- #game.active .game-title{margin:10px 0 7px}
- #game.active .rarity-legend{margin-bottom:6px}
- #game.active .game-head{flex-wrap:nowrap;gap:7px}
- #game.active .game-meta{order:initial;width:auto;flex:1;min-width:0;flex-direction:column;gap:3px}
- #game.active .game-meta span{white-space:nowrap}
- #game.active .back{padding:8px 9px;font-size:9px}
- #game.active .timer{font-size:12px;padding:8px}
+
+/* Reference pass: only Daily and Practice carry labels. All secondary actions are icon-only. */
+body:has(#home.active) .main-menu-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-template-rows:clamp(58px,7.5vh,76px) clamp(42px,5vh,52px)!important;
+  align-items:center!important;
+  gap:clamp(9px,1.3vw,15px)!important;
+  max-width:min(520px,calc(100vw - 30px))!important;
+  margin-inline:auto!important;
 }
-@media(max-width:390px){
- #game.active .roster{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
- #game.active .player-card{min-height:36px;padding:4px 5px}
- #game.active .player-name{font-size:10px}
- #game.active .player-hint{font-size:8px}
+body:has(#home.active) .menu-main-button.daily-main,
+body:has(#home.active) .menu-main-button.practice-main{
+  min-height:0!important;
+  height:100%!important;
+  padding:8px 14px!important;
+  border:4px solid #fff4d8!important;
+  border-radius:0!important;
+  clip-path:polygon(0 7px,7px 7px,7px 0,calc(100% - 7px) 0,calc(100% - 7px) 7px,100% 7px,100% calc(100% - 7px),calc(100% - 7px) calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,7px calc(100% - 7px),0 calc(100% - 7px))!important;
+  box-shadow:0 6px 0 #09291c,0 9px 0 #031b14,inset 0 3px 0 #fff8d080,inset 0 -5px 0 #68420e55!important;
+  font-size:clamp(15px,2vw,20px)!important;
+  letter-spacing:.12em!important;
+  text-shadow:2px 2px 0 #3c2b13!important;
+}
+body:has(#home.active) .daily-main{background:linear-gradient(180deg,#f6cf42 0%,#e9ad20 100%)!important}
+body:has(#home.active) .practice-main{background:linear-gradient(180deg,#31b66b 0%,#138348 100%)!important}
+body:has(#home.active) .daily-main .main-button-icon,
+body:has(#home.active) .practice-main .main-button-icon{
+  width:clamp(23px,3vw,30px)!important;height:clamp(23px,3vw,30px)!important;flex:0 0 auto!important;
+  shape-rendering:crispEdges!important;filter:drop-shadow(1px 2px 0 #173321)!important;
+}
+body:has(#home.active) .menu-main-button.future-main.icon-only{
+  justify-self:center!important;align-self:center!important;
+  width:clamp(40px,5vh,52px)!important;height:clamp(40px,5vh,52px)!important;
+  min-height:0!important;min-width:0!important;padding:5px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  border:0!important;outline:0!important;border-radius:0!important;
+  clip-path:none!important;background:transparent!important;
+  box-shadow:none!important;text-shadow:none!important;
+}
+body:has(#home.active) .menu-main-button.future-main.icon-only:disabled{opacity:1!important}
+body:has(#home.active) .menu-main-button.future-main.icon-only span{display:none!important}
+body:has(#home.active) .menu-main-button.future-main.icon-only svg{
+  display:block!important;width:100%!important;height:100%!important;
+  fill:#fff1b8!important;stroke:#092d20!important;stroke-width:1.6!important;
+  filter:drop-shadow(2px 3px 0 #03271b)!important;shape-rendering:crispEdges!important;
+}
+body:has(#home.active) .utility-grid{
+  position:fixed!important;z-index:14!important;left:50%!important;
+  bottom:calc(env(safe-area-inset-bottom) + 10px)!important;
+  translate:-50% 0!important;width:min(520px,calc(100vw - 30px))!important;
+  min-height:42px!important;display:flex!important;align-items:center!important;
+  justify-content:space-evenly!important;gap:clamp(35px,10vw,90px)!important;
+  margin:0!important;padding:0!important;background:transparent!important;
+}
+body:has(#home.active) #home .utility-card{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;
+  padding:3px!important;margin:0!important;border:0!important;border-radius:0!important;
+  color:#fff1b8!important;background:transparent!important;box-shadow:none!important;
+}
+body:has(#home.active) #home .utility-icon{
+  display:block!important;width:34px!important;height:34px!important;flex:0 0 34px!important;
+  color:#fff1b8!important;filter:drop-shadow(2px 3px 0 #03271b)!important;
+}
+body:has(#home.active) #home .utility-icon svg{
+  width:100%!important;height:100%!important;fill:none!important;stroke:currentColor!important;
+  stroke-width:2.6!important;stroke-linecap:square!important;stroke-linejoin:miter!important;
+  shape-rendering:crispEdges!important;
+}
+body:has(#home.active) #home .utility-card strong,
+body:has(#home.active) #home .utility-card small,
+body:has(#home.active) #home .utility-card b{display:none!important}
+@media(max-width:600px) and (orientation:portrait){
+ body:has(#home.active) .main-menu-grid{grid-template-rows:60px 42px!important;gap:9px!important;max-width:calc(100vw - 34px)!important}
+ body:has(#home.active) .menu-main-button.daily-main,body:has(#home.active) .menu-main-button.practice-main{font-size:15px!important;padding:7px 9px!important;gap:8px!important}
+ body:has(#home.active) .menu-main-button.future-main.icon-only{width:39px!important;height:39px!important}
+ body:has(#home.active) .utility-grid{bottom:calc(env(safe-area-inset-bottom) + 9px)!important;gap:clamp(48px,16vw,86px)!important}
+ body:has(#home.active) #home .utility-card{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important}
+ body:has(#home.active) #home .utility-icon{width:31px!important;height:31px!important;flex-basis:31px!important}
 }
 
-/* Mobile viewport fit: keep the complete home dashboard inside one phone screen. */
-@media(max-width:650px){
-  .shell{min-height:100svh;padding:7px 12px 7px!important}
-  .topbar{padding:0 0 6px!important;min-height:40px}
-  .brand{gap:7px;font-size:9px!important;line-height:1.45!important}
-  .brand-mark{width:32px!important;height:32px!important;font-size:11px!important}
-  .top-tag{font-size:8px!important;line-height:1.4!important}
-  #home.active{
-    min-height:0!important;flex:1 1 auto;justify-content:space-evenly;
-    gap:5px!important;padding:5px 0 0!important;
-  }
-  #home .hero{padding:2px 0 3px!important}
-  #home .hero .eyebrow{font-size:8px!important;line-height:1.4!important;margin-bottom:3px!important}
-  #home .hero h1{font-size:clamp(12px,3.3vw,16px)!important;line-height:1.3!important}
-  #home .hero-copy{font-size:12px!important;line-height:1.2!important;margin:3px auto 0!important}
-  .mode-groups{gap:6px!important}
-  .mode-section-head{font-size:8px!important;line-height:1.35!important;margin:0 0 4px!important;padding:0 1px 3px!important}
-  .mode-section-head small{font-size:8px!important}
-  .daily-grid,.normal-grid{gap:5px!important}
-  .mode-card,.mode-card:nth-child(n){
-    min-height:68px!important;padding:6px 7px!important;
-    box-shadow:2px 2px 0 #061e16!important;
-  }
-  .mode-card strong{font-size:clamp(9px,2.4vw,11px)!important;line-height:1.3!important;margin:4px 0 2px!important}
-  .mode-card small{font-size:clamp(9px,2.4vw,11px)!important;line-height:1.05!important}
-  .mode-card b{font-size:8px!important;padding-top:4px!important;line-height:1.2!important}
-  .mode-kicker{font-size:8px!important;line-height:1.2!important}
-  .utility-grid{gap:5px!important}
-  .utility-card,.utility-card.practice,.utility-card.tournament,.utility-card.stats-link,.utility-card.settings-link{
-    padding:5px 7px!important;box-shadow:2px 2px 0 #061e16!important;
-  }
-  .utility-card strong{font-size:8px!important;line-height:1.25!important}
-  .utility-card small{font-size:9px!important;line-height:1.1!important}
-  .utility-card b,.utility-card .utility-icon{font-size:8px!important}
-  .local-play-panel{padding:4px 1px!important}
-  .local-play-panel .eyebrow{font-size:8px!important;line-height:1.2!important;margin-bottom:1px!important}
-  .leaderboard-copy{font-size:10px!important;line-height:1.15!important}
-  .local-play-stamp{font-size:8px!important;line-height:1.2!important}
-  .home-footer{font-size:8px!important;line-height:1.2!important;padding-top:2px!important;gap:4px!important}
-}
-@media(max-width:420px) and (max-height:900px){
-  #home.active{gap:4px!important}
-  .mode-card,.mode-card:nth-child(n){min-height:64px!important;padding:5px 6px!important}
-  .mode-card strong{font-size:9px!important}
-  .mode-card small{font-size:9px!important}
-  .utility-card small{font-size:10px!important}
-  .local-play-panel{padding:3px 1px!important}
+
+/* Mobile visual QA: restore pixel-triangle corner flags and keep the scene proportional. */
+body:has(#home.active) .stadium-scene{object-fit:cover!important;object-position:center center!important;image-rendering:pixelated!important}
+body:has(#home.active) .corner-flag{position:absolute!important;z-index:5!important;top:51.1%!important;width:clamp(18px,5vw,25px)!important;height:clamp(18px,5vw,25px)!important;background:transparent!important;border:0!important;transform:none!important}
+body:has(#home.active) .corner-flag-left{left:5.5%!important}
+body:has(#home.active) .corner-flag-right{right:5.5%!important}
+body:has(#home.active) .corner-flag:after{content:""!important;position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;background:#f6d05a!important;clip-path:polygon(0 0,100% 28%,0 58%,28% 100%,0 100%)!important;border:0!important;box-shadow:2px 2px 0 #09291c!important}
+@media(max-width:600px) and (orientation:portrait){
+ body:has(#home.active) .stadium-scene{object-fit:cover!important;object-position:center center!important}
+ body:has(#home.active) .corner-flag{top:51.1%!important;width:18px!important;height:18px!important}
+ body:has(#home.active) .corner-flag-left{left:5%!important}
+ body:has(#home.active) .corner-flag-right{right:5%!important}
+ body:has(#home.active) .stadium:after{top:30%!important;width:clamp(108px,29vw,132px)!important;height:27vh!important}
+ body:has(#home.active) .trophy-podium{top:56.5%!important;width:40vw!important;max-width:155px!important;height:22px!important}
+ body:has(#home.active) .mode-groups{bottom:calc(env(safe-area-inset-bottom) + 82px)!important;width:calc(100vw - 30px)!important}
+ body:has(#home.active) .main-menu-grid{grid-template-rows:58px 40px!important;gap:8px!important;max-width:100%!important}
+ body:has(#home.active) .menu-main-button.daily-main,body:has(#home.active) .menu-main-button.practice-main{border-width:4px!important;box-shadow:0 5px 0 #09291c,0 8px 0 #031b14,inset 0 3px 0 #fff8d080,inset 0 -4px 0 #68420e55!important}
+ body:has(#home.active) .menu-main-button.future-main.icon-only{width:38px!important;height:38px!important}
+ body:has(#home.active) .utility-grid{bottom:calc(env(safe-area-inset-bottom) + 10px)!important;gap:clamp(55px,18vw,82px)!important}
 }
 
-/* Preserve accessible country names; use visual casing only. */
-.team-button-name > span:last-child,#game-team > span:last-child{text-transform:uppercase}
+
+/* Phone-only composition: the SVG owns every stand, flag and spectator. */
+@media(max-width:600px) and (orientation:portrait){
+ body:has(#home.active) .stadium>.stadium-flags,
+ body:has(#home.active) .stadium>.side-stand,
+ body:has(#home.active) .stadium>.stands,
+ body:has(#home.active) .stadium>.pitch,
+ body:has(#home.active) .stadium>.lights{display:none!important}
+ body:has(#home.active) .stadium:after{z-index:7!important;top:29.5%!important;width:clamp(116px,31vw,142px)!important;height:29vh!important}
+ body:has(#home.active) .trophy-podium{z-index:6!important;top:57.5%!important;width:min(42vw,158px)!important;max-width:158px!important;height:22px!important}
+}
+
+/* Difficulty choices use the same stepped pixel geometry as the primary controls. */
+
+body:has(#home.active) .mode-choice-panel .mode-card{
+ grid-column:auto!important;
+ width:100%!important;
+ clip-path:polygon(0 6px,6px 6px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 6px),0 calc(100% - 6px))!important;
+}
+
+/* Keep difficulty labels readable at narrow phone widths. */
+
+@media(max-width:600px) and (orientation:portrait){
+ body:has(#home.active) #daily-choices .mode-card strong,
+ body:has(#home.active) #practice-choices .mode-card strong{font-size:12px!important;line-height:1.15!important;letter-spacing:0!important;display:block!important;white-space:nowrap!important;transform:scaleX(.86)!important;transform-origin:center!important}
+}
+
+/* Icon-only shortcuts keep a crisp stepped hit shape without adding a tile. */
+
+body:has(#home.active) #home .utility-card{
+ clip-path:polygon(0 6px,6px 6px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 6px),0 calc(100% - 6px))!important;
+}
+
+
+/* Final phone override: the base stylesheet deliberately dims its generic stadium pseudo-element.
+   The home trophy is a foreground object and must be fully opaque above the stand artwork. */
+@media(max-width:600px) and (orientation:portrait){
+ body:has(#home.active) .stadium:after{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  z-index:7!important;
+  left:50%!important;
+  right:auto!important;
+  top:29.5%!important;
+  bottom:auto!important;
+  width:clamp(150px,38vw,190px)!important;
+  height:27vh!important;
+  max-width:none!important;
+  max-height:none!important;
+  border-radius:0!important;
+  transform:translateX(-50%)!important;
+  background-image:url("../../images/world-cup-trophy.png")!important;
+  background-position:center center!important;
+  background-size:auto 100%!important;
+  background-repeat:no-repeat!important;
+  opacity:1!important;
+  filter:drop-shadow(0 5px 0 #3b2814) drop-shadow(0 12px 12px #001c13a8)!important;mix-blend-mode:normal!important;
+  animation:none!important;
+  pointer-events:none!important;
+ }
+ body:has(#home.active) .trophy-podium{
+  position:absolute!important;
+  z-index:6!important;
+  left:50%!important;
+  right:auto!important;
+  top:57.5%!important;
+  bottom:auto!important;
+  width:min(42vw,158px)!important;
+  max-width:158px!important;
+  height:22px!important;
+  transform:translateX(-50%)!important;
+ }
+ body:has(#home.active) #home .utility-card{
+  clip-path:polygon(0 5px,5px 5px,5px 0,calc(100% - 5px) 0,calc(100% - 5px) 5px,100% 5px,100% calc(100% - 5px),calc(100% - 5px) calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,5px calc(100% - 5px),0 calc(100% - 5px))!important;
+ }
+}
+
+
+/* Short phone landscape: keep the trophy between the title and fixed controls. */
+@media(max-width:950px) and (max-height:500px) and (orientation:landscape){
+ body:has(#home.active) .stadium:after{
+  content:""!important;display:block!important;position:absolute!important;
+  z-index:7!important;left:50%!important;right:auto!important;
+  top:13%!important;bottom:auto!important;
+  width:clamp(100px,16vw,135px)!important;height:34vh!important;
+  max-width:none!important;max-height:none!important;border-radius:0!important;
+  transform:translateX(-50%)!important;
+  background-image:url("../../images/world-cup-trophy.png")!important;
+  background-position:center center!important;background-size:auto 100%!important;background-repeat:no-repeat!important;
+  opacity:1!important;filter:drop-shadow(0 5px 0 #3b2814) drop-shadow(0 12px 12px #001c13a8)!important;mix-blend-mode:normal!important;
+  animation:none!important;pointer-events:none!important;
+ }
+ body:has(#home.active) .trophy-podium{
+  position:absolute!important;z-index:6!important;left:50%!important;right:auto!important;
+  top:48%!important;bottom:auto!important;width:clamp(110px,18vw,150px)!important;
+  height:20px!important;transform:translateX(-50%)!important;
+ }
+}
+
+
+/* Compact landscape phones: keep the trophy above the menu rather than behind its controls. */
+@media(max-width:950px) and (max-height:500px) and (orientation:landscape){
+ body:has(#home.active) .stadium:after{
+  top:12%!important;
+  width:clamp(100px,15vw,140px)!important;
+  height:30vh!important;
+  border-radius:0!important;
+  opacity:1!important;
+  animation:none!important;
+ }
+ body:has(#home.active) .trophy-podium{
+  top:42%!important;
+  width:120px!important;
+  height:12px!important;
+ }
+}
+
+
+/* Keep all three Daily tiers on one readable line at phone width. */
+@media(max-width:600px) and (orientation:portrait){
+ body:has(#home.active) .mode-choice-panel{left:-8px!important;right:-8px!important;padding:10px!important}
+ body:has(#home.active) .mode-choice-panel .mode-card strong{
+  white-space:nowrap!important;
+  word-break:normal!important;
+  overflow-wrap:normal!important;
+  font-size:12px!important;
+  letter-spacing:0!important;
+  display:block!important;
+  transform:scaleX(.86)!important;
+  transform-origin:center!important;
+ }
+}
+
+
+/* Desktop trophy: keep the original proportions and leave clear space above the fixed menu. */
+@media(min-width:951px){
+ body:has(#home.active) .stadium:after{
+  content:""!important;display:block!important;position:absolute!important;
+  z-index:7!important;left:50%!important;right:auto!important;
+  top:14%!important;bottom:auto!important;
+  width:clamp(220px,30vh,330px)!important;
+  height:clamp(340px,46vh,500px)!important;
+  max-width:none!important;max-height:none!important;border-radius:0!important;
+  transform:translateX(-50%)!important;
+  background-image:url("../../images/world-cup-trophy.png")!important;
+  background-position:center center!important;background-size:auto 100%!important;background-repeat:no-repeat!important;
+  opacity:1!important;filter:drop-shadow(0 5px 0 #3b2814) drop-shadow(0 12px 12px #001c13a8)!important;mix-blend-mode:normal!important;
+  animation:none!important;pointer-events:none!important;
+ }
+ body:has(#home.active) .trophy-podium{
+  position:absolute!important;z-index:6!important;left:50%!important;right:auto!important;
+  top:58%!important;bottom:auto!important;width:clamp(160px,14vw,220px)!important;
+  height:27px!important;transform:translateX(-50%)!important;
+ }
+}
+
+
+/* Phone menu repair: all four primary destinations remain visible and tappable.
+   Daily and Practice keep their labels; leaderboard and album stay icon-only,
+   with a generous hit-area but no extra tile, frame or shadow. */
+@media(max-width:600px) and (orientation:portrait){
+ body:has(#home.active) .mode-groups{
+  left:50%!important;right:auto!important;bottom:calc(env(safe-area-inset-bottom) + 88px)!important;
+  translate:-50% 0!important;width:calc(100vw - 32px)!important;max-width:420px!important;
+ }
+ body:has(#home.active) .main-menu-grid{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-template-rows:58px 50px!important;align-items:center!important;
+  gap:10px 12px!important;width:100%!important;max-width:none!important;margin:0 auto!important;
+ }
+ body:has(#home.active) .menu-main-button.daily-main,
+ body:has(#home.active) .menu-main-button.practice-main{
+  width:100%!important;height:58px!important;min-height:58px!important;
+ }
+ body:has(#home.active) .menu-main-button.future-main.icon-only{
+  display:flex!important;visibility:visible!important;opacity:1!important;
+  position:relative!important;justify-self:center!important;align-self:center!important;
+  width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;
+  padding:7px!important;border:0!important;
+  clip-path:none!important;background:transparent!important;box-shadow:none!important;
+ }
+ body:has(#home.active) .menu-main-button.future-main.icon-only svg{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  width:100%!important;height:100%!important;fill:#ffe27a!important;
+  stroke:#fff4d8!important;stroke-width:1.8!important;filter:drop-shadow(1px 2px 0 #03271b)!important;
+ }
+ body:has(#home.active) .utility-grid{
+  left:50%!important;right:auto!important;bottom:calc(env(safe-area-inset-bottom) + 8px)!important;
+  translate:-50% 0!important;width:calc(100vw - 48px)!important;max-width:260px!important;
+  min-height:42px!important;display:flex!important;align-items:center!important;
+  justify-content:space-between!important;gap:40px!important;
+ }
+ body:has(#home.active) #home .utility-card{
+  display:flex!important;visibility:visible!important;opacity:1!important;
+  width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;
+  border:2px solid #fff4d8!important;background:#073b2c88!important;
+  box-shadow:0 3px 0 #031b14!important;
+ }
+ body:has(#home.active) #home .utility-icon{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  width:29px!important;height:29px!important;flex:0 0 29px!important;
+ }
+}

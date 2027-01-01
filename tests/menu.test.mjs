@@ -31,6 +31,12 @@ test("home menu exposes every offline mode and utility screen", async () => {
   assert.ok(css.includes(".normal-grid .mode-card:nth-child(2)"));
   assert.ok(css.includes(".daily-grid .mode-card,.normal-grid .mode-card{grid-column:span 1!important}"));
   assert.ok(css.includes("h1 span{background:none;color:#f0c64a"));
+  const manifest = JSON.parse(await read("dist/manifest.webmanifest"));
+  assert.equal(manifest.name, "WORLD CUP BALL KNOWLEDGE");
+  assert.equal(manifest.short_name, "WORLD CUP BALL");
+  const appIcon = await read("dist/assets/icons/football-arcade.svg");
+  assert.match(appIcon, /World Cup Ball Knowledge app icon/);
+  assert.doesNotMatch(appIcon, />FA</);
   const serviceWorker = await read("dist/sw.js");
   assert.match(serviceWorker, /\.\/assets\/js\/menu\.js/);
   assert.match(serviceWorker, /ATTRIBUTION\.txt/);
@@ -115,4 +121,27 @@ test("local stats update from completed results and settings persist locally", a
   assert.match(menu, /SETTINGS_KEY/);
   assert.match(menu, /compact-ui/);
   assert.match(menu, /reduce-motion/);
+});
+
+
+test("home menu uses the supplied World Cup trophy PNG", async () => {
+  const homeMenu = await read("dist/assets/css/home-menu.css");
+  const baseStyles = await read("dist/assets/css/styles.css");
+  const serviceWorker = await read("dist/sw.js");
+  const trophy = await readFile("dist/images/world-cup-trophy.png");
+  assert.match(homeMenu, /world-cup-trophy\.png/);
+  assert.doesNotMatch(homeMenu, /world-cup-trophy-pixel\.svg/);
+  assert.match(baseStyles, /world-cup-trophy\.png/);
+  assert.doesNotMatch(baseStyles, /world-cup-trophy-pixel\.svg/);
+  assert.match(homeMenu, /mix-blend-mode:normal/);
+  assert.match(serviceWorker, /world-cup-trophy\.png/);
+  assert.match(serviceWorker, /v57-original-world-cup-trophy/);
+  assert.equal(trophy.toString("ascii", 1, 4), "PNG");
+  assert.equal(trophy.readUInt32BE(16), 1024);
+  assert.equal(trophy.readUInt32BE(20), 1536);
+  assert.equal(trophy[24], 8, "trophy PNG must retain 8-bit channel depth");
+  assert.equal(trophy[25], 6, "trophy PNG must use RGBA color with per-pixel alpha transparency");
+  assert.ok(homeMenu.includes("width:clamp(150px,38vw,190px)!important"));
+  assert.match(homeMenu, /background-size:auto 100%/);
+  assert.ok(homeMenu.includes("width:clamp(220px,30vh,330px)!important"));
 });
