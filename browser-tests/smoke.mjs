@@ -93,7 +93,7 @@ try{
  assert.equal(fieldStructure.mainRows.length,11,"the main stand must have eleven perspective-scaled spectator rows");
  assert.ok(fieldStructure.mainRows.every((row,index)=>index===0||row.scale>fieldStructure.mainRows[index-1].scale),"main-stand spectators must grow toward the pitch");
  assert.deepEqual(fieldStructure.mainClip,fieldStructure.shells.find(shell=>shell.id==="main-stand-shell").d,"the main-stand crowd clip must match the visible stand shell exactly");
- assert.match(fieldStructure.mainClip,/^M250 270Q450 235 650 270L700 825H200Z$/,"the main stand must narrow at the far roofline and widen toward the pitch");
+ assert.match(fieldStructure.mainClip,/^M250 270Q450 235 650 270L740 825H160Z$/,"the main stand must narrow at the far roofline and widen toward the pitch");
  assert.equal(fieldStructure.leftClip,fieldStructure.shells.find(shell=>shell.id==="left-stand-shell").d,"the left side-stand crowd clip must match its visible shell exactly");
  assert.equal(fieldStructure.rightClip,fieldStructure.shells.find(shell=>shell.id==="right-stand-shell").d,"the right side-stand crowd clip must match its visible shell exactly");
  assert.equal(fieldStructure.pitch,"M300 825H600L865 1600H35Z","the pitch must widen symmetrically toward the camera");
@@ -108,7 +108,7 @@ try{
  assert.equal(fieldStructure.goalFrame.stroke,"#f8f1db","the goal frame must remain visible against the crowd and pitch");
  assert.ok(fieldStructure.goalFrame.netLines>=14,"the far goal must include a visible net mesh, not just a bare line");
  assert.ok(fieldStructure.shells.every(shell=>shell.fill==="#193653"&&shell.stroke===null),"the three stand sections must share one continuous shell without dark diagonal boundary strokes");
- assert.ok(fieldStructure.sideRails.every((rail,index)=>rail.d===(index===0?"M190 300L200 825L0 1600":"M710 300L700 825L900 1600")&&rail.stroke==="#70869a"&&rail.width<=3),"side-stand outer rails must follow the revised stand edges symmetrically without crossing the pitch");
+ assert.ok(fieldStructure.sideRails.every((rail,index)=>rail.d===(index===0?"M190 300L160 825L0 1600":"M710 300L740 825L900 1600")&&rail.stroke==="#70869a"&&rail.width<=3),"side-stand outer rails must follow the revised stand edges symmetrically without crossing the pitch");
  const desktopSvg=await page.evaluate(async()=>await (await fetch("./images/stadium-scene-desktop.svg")).text());
  const desktopStructure=await page.evaluate(svg=>{
   const doc=new DOMParser().parseFromString(svg,"image/svg+xml");
