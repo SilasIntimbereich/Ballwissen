@@ -128,10 +128,10 @@ test("home menu uses the supplied World Cup trophy PNG", async () => {
   const homeMenu = await read("dist/assets/css/home-menu.css");
   const serviceWorker = await read("dist/sw.js");
   const trophy = await readFile("dist/images/world-cup-trophy.png");
-  assert.match(homeMenu, /world-cup-trophy\\.png/);
-  assert.doesNotMatch(homeMenu, /world-cup-trophy-pixel\\.svg/);
+  assert.match(homeMenu, /world-cup-trophy\.png/);
+  assert.doesNotMatch(homeMenu, /world-cup-trophy-pixel\.svg/);
   assert.match(homeMenu, /mix-blend-mode:screen/);
-  assert.match(serviceWorker, /world-cup-trophy\\.png/);
+  assert.match(serviceWorker, /world-cup-trophy\.png/);
   assert.match(serviceWorker, /v56-png-world-cup-trophy/);
   assert.equal(trophy.toString("ascii", 1, 4), "PNG");
   assert.equal(trophy.readUInt32BE(16), 115);
