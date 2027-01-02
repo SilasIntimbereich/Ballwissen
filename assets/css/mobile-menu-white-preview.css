@@ -1,5 +1,5 @@
 /* Focused portrait menu preview. The green field is a placeholder, but the layout reserves the future stadium/trophy composition. */
-@media (max-width: 600px) and (orientation: portrait) {
+@media (min-width: 0px) {
   body:has(#home.active) {
     min-height: 100svh !important;
     overflow: hidden !important;
@@ -36,7 +36,7 @@
   /* Upper title zone. Keep the centre of the composition free for the later trophy. */
   body:has(#home.active) #home .hero {
     position: absolute !important;
-    top: calc(env(safe-area-inset-top) + 5.5vh) !important;
+    top: calc(env(safe-area-inset-top) + 5.5%) !important;
     left: 12px !important;
     right: 12px !important;
     z-index: 2 !important;
@@ -73,7 +73,7 @@
     right: auto !important;
     bottom: auto !important;
     translate: -50% 0 !important;
-    width: calc(100vw - 40px) !important;
+    width: calc(100% - 40px) !important;
     max-width: 420px !important;
     margin: 0 !important;
     padding: 0 !important;
@@ -323,4 +323,30 @@
 @media (prefers-reduced-motion: reduce) {
   body:has(#home.active) #home .hero h1,
   body:has(#home.active) #home .hero h1 span { animation: none !important; }
+}
+
+
+/* One invariant portrait canvas on every device. Wider screens only add black side bars. */
+@media (min-width: 601px) {
+  body:has(#home.active) {
+    display: grid !important;
+    place-items: center !important;
+    width: 100vw !important;
+    height: 100svh !important;
+    min-height: 100svh !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    background: #000 !important;
+  }
+  body:has(#home.active) .shell {
+    width: min(100vw, calc(100svh * 390 / 844)) !important;
+    height: min(100svh, calc(100vw * 844 / 390)) !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    aspect-ratio: 390 / 844 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #08783e !important;
+  }
 }
