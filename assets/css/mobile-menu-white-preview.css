@@ -447,13 +447,15 @@
   body:has(#home.active) #practice-choices .practice-hard { background: #c43b36 !important; }
 
   body:has(#home.active) .menu-main-button.future-main.icon-only {
-    grid-row: 3 !important;
+    grid-row: 2 !important;
     width: 52px !important;
     height: 52px !important;
     min-width: 52px !important;
     min-height: 52px !important;
     margin-top: 2px !important;
   }
+  body:has(#home.active) .mode-groups:has(#daily-choices:not([hidden])) .future-main,
+  body:has(#home.active) .mode-groups:has(#practice-choices:not([hidden])) .future-main { grid-row: 3 !important; }
   body:has(#home.active) .menu-main-button.future-main.icon-only:nth-of-type(3) { grid-column: 1 !important; }
   body:has(#home.active) .menu-main-button.future-main.icon-only:nth-of-type(4) { grid-column: 2 !important; }
   body:has(#home.active) .menu-main-button.future-main.icon-only svg { fill: none !important; stroke: none !important; }
