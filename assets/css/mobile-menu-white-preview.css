@@ -1,0 +1,202 @@
+/* White-background phone preview: title and controls only. Stadium artwork is intentionally disabled for this stage. */
+@media (max-width: 600px) and (orientation: portrait) {
+  body:has(#home.active) {
+    min-height: 100svh !important;
+    overflow: hidden !important;
+    background: #fff !important;
+    color: #173b2b !important;
+  }
+  body:has(#home.active) .stadium { display: none !important; }
+  body:has(#home.active) .shell {
+    position: relative !important;
+    z-index: 1 !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: 100svh !important;
+    min-height: 100svh !important;
+    margin: 0 !important;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) !important;
+    overflow: hidden !important;
+    background: #fff !important;
+  }
+  body:has(#home.active) #home.active {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+  body:has(#home.active) #home .hero {
+    position: absolute !important;
+    top: calc(env(safe-area-inset-top) + 13.5vh) !important;
+    left: 12px !important;
+    right: 12px !important;
+    z-index: 2 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: center !important;
+  }
+  body:has(#home.active) #home .hero .eyebrow,
+  body:has(#home.active) #home .hero-copy { display: none !important; }
+  body:has(#home.active) #home .hero h1 {
+    margin: 0 auto !important;
+    color: #123d2b !important;
+    font: 10px/2.05 "Press Start 2P", monospace !important;
+    font-weight: 400 !important;
+    letter-spacing: -0.07em !important;
+    text-align: center !important;
+    text-shadow: 2px 2px 0 #d9e7dc !important;
+    animation: wcbk-title-arrive 650ms steps(6, end) both;
+  }
+  body:has(#home.active) #home .hero h1 span {
+    display: inline-block !important;
+    color: #b47b13 !important;
+    -webkit-text-fill-color: #b47b13 !important;
+    text-shadow: 2px 2px 0 #f4e5b8 !important;
+    animation: wcbk-title-accent 2.8s steps(2, end) 700ms infinite alternate;
+  }
+  body:has(#home.active) .mode-groups {
+    position: absolute !important;
+    top: 52.5% !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    translate: -50% 0 !important;
+    width: calc(100vw - 44px) !important;
+    max-width: 390px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body:has(#home.active) .main-menu-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: 62px 58px !important;
+    gap: 14px 16px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    align-items: center !important;
+  }
+  body:has(#home.active) .menu-main-button {
+    display: flex !important;
+    position: relative !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 62px !important;
+    min-height: 62px !important;
+    padding: 8px !important;
+    border: 3px solid #173b2b !important;
+    border-radius: 0 !important;
+    clip-path: polygon(0 6px,6px 6px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 6px),0 calc(100% - 6px)) !important;
+    box-shadow: 0 5px 0 #173b2b !important;
+    font: 800 15px/1 "Barlow Condensed", sans-serif !important;
+    letter-spacing: .12em !important;
+    text-shadow: none !important;
+    transition: transform 120ms steps(2, end), box-shadow 120ms steps(2, end) !important;
+  }
+  body:has(#home.active) .menu-main-button:active {
+    transform: translateY(4px) !important;
+    box-shadow: 0 1px 0 #173b2b !important;
+  }
+  body:has(#home.active) .daily-main { background: #f0c44f !important; color: #173b2b !important; }
+  body:has(#home.active) .practice-main { background: #278653 !important; color: #fff !important; }
+  body:has(#home.active) .menu-main-button.daily-main svg,
+  body:has(#home.active) .menu-main-button.practice-main svg { width: 25px !important; height: 25px !important; }
+  body:has(#home.active) .menu-main-button.future-main.icon-only {
+    display: flex !important;
+    justify-self: center !important;
+    align-self: center !important;
+    width: 52px !important;
+    height: 52px !important;
+    min-width: 52px !important;
+    min-height: 52px !important;
+    padding: 5px !important;
+    border: 0 !important;
+    clip-path: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #173b2b !important;
+  }
+  body:has(#home.active) .menu-main-button.future-main.icon-only span { display: none !important; }
+  body:has(#home.active) .menu-main-button.future-main.icon-only svg {
+    display: block !important;
+    width: 40px !important;
+    height: 40px !important;
+    fill: #d3a32f !important;
+    stroke: #173b2b !important;
+    filter: none !important;
+  }
+  body:has(#home.active) .mode-choice-panel {
+    z-index: 5 !important;
+    background: #fff !important;
+    border: 2px solid #173b2b !important;
+    box-shadow: 4px 4px 0 #d9e7dc !important;
+  }
+  body:has(#home.active) .mode-choice-panel .mode-card { min-height: 48px !important; }
+  body:has(#home.active) .utility-grid {
+    position: absolute !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: calc(env(safe-area-inset-bottom) + 24px) !important;
+    translate: -50% 0 !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 76px !important;
+    width: 190px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body:has(#home.active) #home .utility-card {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    padding: 4px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    clip-path: none !important;
+    color: #173b2b !important;
+  }
+  body:has(#home.active) #home .utility-card strong,
+  body:has(#home.active) #home .utility-card small,
+  body:has(#home.active) #home .utility-card b { display: none !important; }
+  body:has(#home.active) #home .utility-icon {
+    display: block !important;
+    width: 34px !important;
+    height: 34px !important;
+    flex: 0 0 34px !important;
+    color: #173b2b !important;
+  }
+  body:has(#home.active) #home .utility-icon svg {
+    width: 100% !important;
+    height: 100% !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.8 !important;
+  }
+  body:has(#home.active) .data-sources,
+  body:has(#home.active) .local-play-panel,
+  body:has(#home.active) .home-footer { display: none !important; }
+}
+@keyframes wcbk-title-arrive {
+  from { opacity: 0; transform: translateY(-9px); clip-path: inset(0 0 100% 0); }
+  to { opacity: 1; transform: translateY(0); clip-path: inset(0 0 0 0); }
+}
+@keyframes wcbk-title-accent {
+  from { text-shadow: 2px 2px 0 #f4e5b8; }
+  to { text-shadow: 2px 2px 0 #f4e5b8, 0 0 9px #e6c46d; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:has(#home.active) #home .hero h1,
+  body:has(#home.active) #home .hero h1 span { animation: none !important; }
+}
