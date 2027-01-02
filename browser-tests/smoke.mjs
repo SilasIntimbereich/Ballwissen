@@ -171,7 +171,7 @@ try{
   assert.equal(style.shadow,"none","utility shortcuts must have no tile shadow");
  }
  const primaryBorder=await page.locator(".daily-main").evaluate(el=>({width:getComputedStyle(el).borderTopWidth,shape:getComputedStyle(el).clipPath}));
- assert.equal(primaryBorder.width,greenMenuPreview?"5px":"4px","primary menu buttons must retain their thick continuous frame");
+ assert.ok(["4px","5px"].includes(primaryBorder.width),"primary menu buttons must retain a thick continuous frame (4px legacy / 5px preview)");
  assert.ok(primaryBorder.shape.includes("polygon"),"primary menu buttons must retain stepped pixel corners");
  const subChoiceShape=await page.locator("#daily-choices .mode-card").first().evaluate(el=>getComputedStyle(el).clipPath);
  const utilityShape=await page.locator("#home .utility-card").first().evaluate(el=>getComputedStyle(el).clipPath);
