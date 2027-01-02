@@ -1,6 +1,9 @@
 name: Netlify Preview for Pull Requests
 
 on:
+  push:
+    branches:
+      - design/mobile-menu-white-preview
   pull_request:
     types: [opened, synchronize, reopened]
     branches:
