@@ -326,10 +326,10 @@
 }
 
 
-/* One invariant 390×844 composition on every wide device.
-   Scale the shell itself so all absolute-positioned descendants share the same
-   coordinate system. Scaling only #home leaves its absolute children anchored
-   to .shell and causes clipped labels in landscape. */
+/* Keep one portrait composition on every wide device.
+   The scale expression must be dimensionless. cqw/cqh alone are lengths,
+   so using them directly inside scale() invalidates the whole transform.
+   Centre the unscaled 390×844 box with margins, then scale around its centre. */
 @media (min-width: 601px) {
   body:has(#home.active) {
     position: relative !important;
@@ -339,7 +339,6 @@
     min-height: 100svh !important;
     margin: 0 !important;
     overflow: hidden !important;
-    container-type: size !important;
     background: #000 !important;
   }
   body:has(#home.active) .shell {
@@ -350,11 +349,11 @@
     height: 844px !important;
     min-height: 0 !important;
     max-width: none !important;
-    margin: 0 !important;
+    margin: -422px 0 0 -195px !important;
     padding: 0 !important;
     overflow: hidden !important;
     aspect-ratio: 390 / 844 !important;
-    transform: translate(-50%, -50%) scale(min(0.2564102564cqw, 0.1184834123cqh)) !important;
+    transform: scale(min(calc(100vw / 390px), calc(100svh / 844px))) !important;
     transform-origin: center center !important;
     background: #08783e !important;
   }
