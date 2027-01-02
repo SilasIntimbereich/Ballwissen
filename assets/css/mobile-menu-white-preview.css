@@ -217,6 +217,22 @@
 }
 
 @media (max-width: 600px) and (orientation: portrait) {
+  /* Keep all three Daily difficulty labels fully readable on narrow phones. */
+  body:has(#home.active) #daily-choices {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    padding: 8px !important;
+    box-sizing: border-box !important;
+  }
+  body:has(#home.active) #daily-choices .mode-card {
+    min-width: 0 !important;
+    padding: 6px 1px !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    font-size: clamp(10px, 3.1vw, 13px) !important;
+    letter-spacing: .02em !important;
+    white-space: nowrap !important;
+  }
   body:has(#home.active) #daily-choices .mode-card strong,
   body:has(#home.active) #practice-choices .mode-card strong {
     display: block !important;
