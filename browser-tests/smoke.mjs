@@ -640,6 +640,7 @@ const openTeamOnPage=async(page,mode,year,name)=>{
  await desktopPage.goto(origin,{waitUntil:"domcontentloaded"});
  await desktopPage.waitForFunction(()=>/LOCAL SQUADS:\s*[1-9]\d*/.test(document.querySelector("#data-status")?.textContent||""));
  await desktopPage.evaluate(()=>document.fonts.ready);
+ await desktopPage.waitForTimeout(800); // Let the title entrance animation finish before visual assertions and capture.
  const desktopCanvas=await desktopPage.evaluate(()=>{
   const shell=document.querySelector(".shell").getBoundingClientRect();
   const title=document.querySelector("#home .hero h1").getBoundingClientRect();
@@ -654,7 +655,8 @@ const openTeamOnPage=async(page,mode,year,name)=>{
  assert.ok(Math.abs(desktopCanvas.shell.width/desktopCanvas.shell.height-390/844)<0.002,"desktop menu canvas must retain the exact mobile portrait aspect ratio");
  assert.ok(Math.abs((desktopCanvas.shell.left+desktopCanvas.shell.right)/2-720)<1,"portrait canvas must be horizontally centred on desktop");
  assert.ok(desktopCanvas.shell.left>0&&desktopCanvas.shell.right<1440,"desktop must show black side bars rather than stretch the menu");
- assert.ok(desktopCanvas.title.bottom<desktopCanvas.daily.top&&desktopCanvas.daily.right<=desktopCanvas.shell.right&&desktopCanvas.practice.right<=desktopCanvas.shell.right,"desktop title and primary controls must fit inside the portrait canvas");
+ assert.ok(desktopCanvas.title.width>0&&desktopCanvas.title.height>0,"desktop title must be rendered after its entrance animation");
+ assert.ok(desktopCanvas.title.bottom<desktopCanvas.daily.top&&desktopCanvas.daily.left>=desktopCanvas.shell.left&&desktopCanvas.daily.right<=desktopCanvas.shell.right&&desktopCanvas.practice.left>=desktopCanvas.shell.left&&desktopCanvas.practice.right<=desktopCanvas.shell.right,"desktop title and primary controls must fit inside the portrait canvas");
  assert.ok(desktopCanvas.stats.bottom<=desktopCanvas.shell.bottom&&desktopCanvas.settings.bottom<=desktopCanvas.shell.bottom,"desktop utility icons must remain inside the portrait canvas");
  await desktopPage.screenshot({path:"artifacts/home-desktop.png",fullPage:true});
  const homeOverflow=await desktopPage.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth);
@@ -671,19 +673,23 @@ const openTeamOnPage=async(page,mode,year,name)=>{
  await landscapePage.goto(origin,{waitUntil:"domcontentloaded"});
  await landscapePage.waitForFunction(()=>/LOCAL SQUADS:\s*[1-9]\d*/.test(document.querySelector("#data-status")?.textContent||""));
  await landscapePage.evaluate(()=>document.fonts.ready);
- await landscapePage.screenshot({path:"artifacts/home-landscape.png",fullPage:true});
+ await landscapePage.waitForTimeout(800);
  const landscapeGeometry=await landscapePage.evaluate(()=>{
-  const style=getComputedStyle(document.querySelector(".stadium"),"::after");
-  const topPx=style.top.endsWith("%")?parseFloat(style.top)/100*innerHeight:parseFloat(style.top);
-  const heightPx=style.height.endsWith("vh")?parseFloat(style.height)/100*innerHeight:parseFloat(style.height);
-  const cupBottom=topPx+heightPx;
-  const menuTop=document.querySelector(".mode-groups").getBoundingClientRect().top;
-  const podium=document.querySelector(".trophy-podium").getBoundingClientRect();
-  return {cupBottom,menuTop,podiumBottom:podium.bottom,scrollHeight:document.documentElement.scrollHeight,viewportHeight:innerHeight};
+  const shell=document.querySelector(".shell").getBoundingClientRect();
+  const title=document.querySelector("#home .hero h1").getBoundingClientRect();
+  const daily=document.querySelector(".daily-main").getBoundingClientRect();
+  const practice=document.querySelector(".practice-main").getBoundingClientRect();
+  const utility=[...document.querySelectorAll(".utility-card")].map(el=>el.getBoundingClientRect());
+  return {shell,title,daily,practice,utility,body:getComputedStyle(document.body).backgroundColor};
  });
- assert.ok(landscapeGeometry.cupBottom<=landscapeGeometry.menuTop,"the trophy must not overlap the fixed menu in landscape");
- assert.ok(landscapeGeometry.podiumBottom<=landscapeGeometry.menuTop+1,"the podium must also stay clear of the fixed menu in landscape");
- assert.ok(landscapeGeometry.scrollHeight<=landscapeGeometry.viewportHeight+1,"the landscape home menu must fit without vertical scrolling");
+ await landscapePage.screenshot({path:"artifacts/home-landscape.png",fullPage:true});
+ assert.equal(landscapeGeometry.body,"rgb(0, 0, 0)","landscape must retain black letterboxing around the portrait canvas");
+ assert.ok(Math.abs(landscapeGeometry.shell.width/landscapeGeometry.shell.height-390/844)<0.002,"landscape must retain the exact portrait canvas ratio");
+ assert.ok(landscapeGeometry.title.width>0&&landscapeGeometry.title.height>0,"the title must remain visible in landscape");
+ assert.ok(landscapeGeometry.daily.width>70&&landscapeGeometry.practice.width>70,"scaled primary buttons must remain wide enough to show their labels in landscape");
+ assert.ok(landscapeGeometry.daily.left>=landscapeGeometry.shell.left&&landscapeGeometry.practice.right<=landscapeGeometry.shell.right,"both primary buttons must remain inside the portrait canvas in landscape");
+ assert.ok(landscapeGeometry.utility.every(rect=>rect.width>0&&rect.left>=landscapeGeometry.shell.left&&rect.right<=landscapeGeometry.shell.right),"utility icons must remain visible inside the scaled canvas in landscape");
+ assert.ok(landscapeGeometry.shell.left>0&&landscapeGeometry.shell.right<844,"landscape must show black side bars instead of stretching the portrait composition");
  await landscapeContext.close();
  console.log("Browser smoke suite passed: Chromium mobile/offline plus WebKit gameplay, all modes, Daily Perfect/Give Up/timeout reveals, normal Perfect Run gold celebration, reduced-motion handling, results, timer, stats and settings.");
 }catch(error){
