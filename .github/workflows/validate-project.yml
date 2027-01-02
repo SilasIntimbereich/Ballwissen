@@ -1,9 +1,9 @@
 name: Validate WORLD CUP BALL KNOWLEDGE
 on:
   push:
-    branches: [main, v4-arcade-menu-pass]
+    branches: [main, v4-arcade-menu-pass, design/mobile-menu-white-preview]
   pull_request:
-    branches: [main]
+    branches: [main, design/8bit-trophy-pixel-buttons]
   workflow_dispatch:
 permissions:
   contents: read
