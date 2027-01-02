@@ -90,21 +90,27 @@
     height: 62px !important;
     min-height: 62px !important;
     padding: 8px !important;
-    border: 3px solid #173b2b !important;
+    border: 5px solid #fff !important;
     border-radius: 0 !important;
-    clip-path: polygon(0 6px,6px 6px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 6px),0 calc(100% - 6px)) !important;
-    box-shadow: 0 5px 0 #173b2b !important;
+    clip-path: polygon(0 8px,8px 8px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 8px),0 calc(100% - 8px)) !important;
+    box-shadow: 0 7px 0 #173b2b, 0 10px 0 #0b241a !important;
     font: 800 15px/1 "Barlow Condensed", sans-serif !important;
     letter-spacing: .12em !important;
     text-shadow: none !important;
-    transition: transform 120ms steps(2, end), box-shadow 120ms steps(2, end) !important;
+    transition: transform 90ms steps(2, end), box-shadow 90ms steps(2, end) !important;
+    -webkit-tap-highlight-color: transparent !important;
+    touch-action: manipulation !important;
   }
   body:has(#home.active) .menu-main-button:active {
-    transform: translateY(4px) !important;
-    box-shadow: 0 1px 0 #173b2b !important;
+    transform: translateY(7px) !important;
+    box-shadow: 0 1px 0 #173b2b, 0 2px 0 #0b241a !important;
   }
-  body:has(#home.active) .daily-main { background: #f0c44f !important; color: #173b2b !important; }
-  body:has(#home.active) .practice-main { background: #278653 !important; color: #fff !important; }
+  body:has(#home.active) .menu-main-button:focus-visible {
+    outline: 3px dashed #173b2b !important;
+    outline-offset: 5px !important;
+  }
+  body:has(#home.active) .daily-main { background: #e8b83c !important; color: #173b2b !important; }
+  body:has(#home.active) .practice-main { background: #23834d !important; color: #fff !important; }
   body:has(#home.active) .menu-main-button.daily-main svg,
   body:has(#home.active) .menu-main-button.practice-main svg { width: 25px !important; height: 25px !important; }
   body:has(#home.active) .menu-main-button.future-main.icon-only {
