@@ -170,7 +170,7 @@ try{
   assert.equal(style.border,"0px","utility shortcuts must have no frame");
   assert.equal(style.shadow,"none","utility shortcuts must have no tile shadow");
  }
- const primaryBorder=await page.locator(".daily-main").evaluate(el=>({width:getComputedStyle(el).borderTopWidth,shape:getComputedStyle(el).clipPath,before:getComputedStyle(el,"::before").backgroundColor,icon:getComputedStyle(el.querySelector("svg")||el,"svg").display}));
+ const primaryBorder=await page.locator(".daily-main").evaluate(el=>({width:getComputedStyle(el).borderTopWidth,shape:getComputedStyle(el).clipPath,before:getComputedStyle(el,"::before").backgroundColor}));
  if(greenMenuPreview){
   assert.equal(primaryBorder.width,"0px","preview arcade frame must be drawn as one continuous stepped outer shape, not four separate CSS border strokes");
   assert.ok(primaryBorder.shape.includes("polygon"),"preview primary buttons must retain stepped pixel corners");
