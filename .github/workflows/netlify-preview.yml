@@ -50,7 +50,7 @@ jobs:
               process.exit(1);
             }
             console.log("Preview URL: " + url);
-            fs.appendFileSync(process.env.GITHUB_OUTPUT, "preview_url=" + url + "\\n");
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, "preview_url=" + url + "\n");
           '
       - name: Publish preview URL
         run: |
