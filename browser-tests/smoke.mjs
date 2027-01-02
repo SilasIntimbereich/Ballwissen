@@ -186,6 +186,36 @@ try{
  assert.equal(difficultyLabelsFit,true,"Daily tier labels must stay on one line without clipping on phone screens: "+JSON.stringify(difficultyLabelMetrics));
  await page.locator('[data-menu-toggle="daily"]').click();
  assert.equal(await page.locator("#daily-choices").isVisible(),false,"Daily submenu must be closed again before navigation checks");
+
+ // Portrait composition regression: preserve the future trophy/podium zone and keep expanded choices below the controls.
+ for(const viewport of [{width:320,height:568},{width:375,height:667},{width:430,height:932}]){
+  await page.setViewportSize(viewport);
+  const closed=await page.evaluate(()=>{
+   const rect=selector=>{const r=document.querySelector(selector).getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height};};
+   return {title:rect("#home .hero h1"),daily:rect(".daily-main"),practice:rect(".practice-main"),grid:rect(".main-menu-grid"),utility:rect(".utility-grid"),scrollWidth:document.documentElement.scrollWidth};
+  });
+  assert.ok(closed.title.bottom<closed.grid.top,"title must stay above the controls at "+viewport.width+"x"+viewport.height);
+  assert.ok(closed.daily.left>=0&&closed.practice.right<=viewport.width,"primary controls must fit horizontally at "+viewport.width+"x"+viewport.height);
+  assert.ok(closed.daily.bottom<closed.utility.top,"primary controls must stay clear of bottom utility icons at "+viewport.width+"x"+viewport.height);
+  assert.ok(closed.utility.bottom<=viewport.height+1,"utility hit areas must stay inside the safe viewport at "+viewport.width+"x"+viewport.height);
+  assert.ok(closed.scrollWidth<=viewport.width,"portrait menu must not create horizontal overflow at "+viewport.width+"x"+viewport.height);
+  const utilityStyle=await page.locator(".stats-link").evaluate(el=>({background:getComputedStyle(el).backgroundColor,border:getComputedStyle(el).borderTopWidth,before:getComputedStyle(el,"::before").display,after:getComputedStyle(el,"::after").display}));
+  assert.equal(utilityStyle.background,"rgba(0, 0, 0, 0)","statistics must not acquire a tile background at "+viewport.width+"x"+viewport.height);
+  assert.equal(utilityStyle.border,"0px","statistics must remain frameless at "+viewport.width+"x"+viewport.height);
+  assert.equal(utilityStyle.before,"none","statistics must not render a decorative pseudo-element");
+  assert.equal(utilityStyle.after,"none","statistics must not render a decorative pseudo-element");
+  await page.locator('[data-menu-toggle="daily"]').click();
+  const expanded=await page.evaluate(()=>{
+   const rect=selector=>{const r=document.querySelector(selector).getBoundingClientRect();return {top:r.top,bottom:r.bottom};};
+   return {panel:rect("#daily-choices"),utility:rect(".utility-grid")};
+  });
+  assert.ok(expanded.panel.top>=closed.grid.bottom,"Daily choices must open below the main controls, not over the future trophy zone");
+  assert.ok(expanded.panel.bottom<expanded.utility.top,"expanded Daily choices must not cover the bottom utility icons at "+viewport.width+"x"+viewport.height);
+  const labels=await page.locator("#daily-choices .mode-card strong").evaluateAll(els=>els.map(el=>({text:el.textContent,scroll:el.scrollWidth,client:el.clientWidth})));
+  assert.ok(labels.every(item=>item.scroll<=item.client+1),"Daily labels must fit at "+viewport.width+"x"+viewport.height+": "+JSON.stringify(labels));
+  await page.locator('[data-menu-toggle="daily"]').click();
+ }
+ await page.setViewportSize({width:390,height:844});
  if(!greenMenuPreview)assert.ok(utilityShape.includes("polygon"),"statistics and settings buttons must use stepped pixel corners");
  assert.equal(await page.locator(".data-sources").evaluate(el=>el.open),false,"source credits must start collapsed to keep the menu compact");
  assert.ok(await page.evaluate(()=>document.documentElement.scrollHeight<=window.innerHeight+1),"the home menu must fit on one 390x844 mobile viewport without vertical scrolling");
