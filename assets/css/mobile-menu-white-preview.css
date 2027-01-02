@@ -326,38 +326,36 @@
 }
 
 
-/* One invariant portrait canvas on every device. Wider screens only add black side bars. */
+/* One invariant 390×844 composition on every wide device.
+   Scale the shell itself so all absolute-positioned descendants share the same
+   coordinate system. Scaling only #home leaves its absolute children anchored
+   to .shell and causes clipped labels in landscape. */
 @media (min-width: 601px) {
   body:has(#home.active) {
-    display: grid !important;
-    place-items: center !important;
+    position: relative !important;
+    display: block !important;
     width: 100vw !important;
     height: 100svh !important;
     min-height: 100svh !important;
     margin: 0 !important;
     overflow: hidden !important;
+    container-type: size !important;
     background: #000 !important;
   }
   body:has(#home.active) .shell {
-    width: min(100vw, calc(100svh * 390 / 844)) !important;
-    height: min(100svh, calc(100vw * 844 / 390)) !important;
-    min-height: 0 !important;
-    max-width: none !important;
-    aspect-ratio: 390 / 844 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    overflow: hidden !important;
-    container-type: size !important;
-    background: #08783e !important;
-  }
-  /* Scale the complete 390×844 composition as one unit. This keeps text,
-     buttons, icons and spacing proportional even when the portrait canvas
-     is letterboxed inside a landscape viewport. */
-  body:has(#home.active) #home.active {
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
     width: 390px !important;
     height: 844px !important;
     min-height: 0 !important;
-    transform: scale(min(0.2564102564cqw, 0.1184834123cqh)) !important;
-    transform-origin: top left !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    aspect-ratio: 390 / 844 !important;
+    transform: translate(-50%, -50%) scale(min(0.2564102564cqw, 0.1184834123cqh)) !important;
+    transform-origin: center center !important;
+    background: #08783e !important;
   }
 }
