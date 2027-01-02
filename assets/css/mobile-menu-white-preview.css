@@ -46,17 +46,17 @@
   body:has(#home.active) #home .hero h1 {
     margin: 0 auto !important;
     color: #123d2b !important;
-    font: 10px/2.05 "Press Start 2P", monospace !important;
+    font: 11px/2 "Press Start 2P", monospace !important;
     font-weight: 400 !important;
-    letter-spacing: -0.07em !important;
+    letter-spacing: 0 !important;
     text-align: center !important;
     text-shadow: 2px 2px 0 #d9e7dc !important;
     animation: wcbk-title-arrive 650ms steps(6, end) both;
   }
   body:has(#home.active) #home .hero h1 span {
     display: inline-block !important;
-    color: #b47b13 !important;
-    -webkit-text-fill-color: #b47b13 !important;
+    color: #94630a !important;
+    -webkit-text-fill-color: #94630a !important;
     text-shadow: 2px 2px 0 #f4e5b8 !important;
     animation: wcbk-title-accent 2.8s steps(2, end) 700ms infinite alternate;
   }
@@ -93,17 +93,19 @@
     border: 5px solid #fff !important;
     border-radius: 0 !important;
     clip-path: polygon(0 8px,8px 8px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 8px),0 calc(100% - 8px)) !important;
-    box-shadow: 0 7px 0 #173b2b, 0 10px 0 #0b241a !important;
+    box-shadow: none !important;
+    filter: drop-shadow(0 7px 0 #173b2b) drop-shadow(0 10px 0 #0b241a) drop-shadow(0 0 1px #173b2b) !important;
     font: 800 15px/1 "Barlow Condensed", sans-serif !important;
     letter-spacing: .12em !important;
     text-shadow: none !important;
-    transition: transform 90ms steps(2, end), box-shadow 90ms steps(2, end) !important;
+    transition: transform 90ms steps(2, end), filter 90ms steps(2, end) !important;
     -webkit-tap-highlight-color: transparent !important;
     touch-action: manipulation !important;
   }
   body:has(#home.active) .menu-main-button:active {
     transform: translateY(7px) !important;
-    box-shadow: 0 1px 0 #173b2b, 0 2px 0 #0b241a !important;
+    box-shadow: none !important;
+    filter: drop-shadow(0 1px 0 #173b2b) drop-shadow(0 2px 0 #0b241a) drop-shadow(0 0 1px #173b2b) !important;
   }
   body:has(#home.active) .menu-main-button:focus-visible {
     outline: 3px dashed #173b2b !important;
@@ -203,7 +205,7 @@
 }
 @keyframes wcbk-title-accent {
   from { text-shadow: 2px 2px 0 #f4e5b8; }
-  to { text-shadow: 2px 2px 0 #f4e5b8, 0 0 9px #e6c46d; }
+  to { text-shadow: 2px 2px 0 #f4e5b8, 4px 4px 0 #173b2b; }
 }
 @media (prefers-reduced-motion: reduce) {
   body:has(#home.active) #home .hero h1,
