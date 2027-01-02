@@ -213,3 +213,18 @@
   body.reduce-motion:has(#home.active) #home .hero h1,
   body.reduce-motion:has(#home.active) #home .hero h1 span { animation: none !important; }
 }
+
+@media (max-width: 600px) and (orientation: portrait) {
+  body:has(#home.active) #daily-choices .mode-card strong,
+  body:has(#home.active) #practice-choices .mode-card strong {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    text-align: center !important;
+  }
+  body:has(#home.active) #home .utility-card::before,
+  body:has(#home.active) #home .utility-card::after {
+    display: none !important;
+    content: none !important;
+  }
+}
