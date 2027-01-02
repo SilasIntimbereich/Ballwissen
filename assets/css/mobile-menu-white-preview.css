@@ -202,9 +202,20 @@
     display: block !important;
     width: 100% !important;
     min-width: 0 !important;
+    font-family: "Barlow Condensed", sans-serif !important;
+    font-size: clamp(11px, 3.2vw, 14px) !important;
+    font-weight: 800 !important;
+    letter-spacing: 0 !important;
+    line-height: 1 !important;
     text-align: center !important;
     white-space: nowrap !important;
     transform: none !important;
+  }
+  @media (max-width: 340px) {
+    body:has(#home.active) #daily-choices .mode-card strong {
+      font-size: 11px !important;
+      letter-spacing: -.02em !important;
+    }
   }
   body:has(#home.active) #daily-choices .mode-card:nth-child(1) { background: #d6a91f !important; }
   body:has(#home.active) #daily-choices .mode-card:nth-child(2) { background: #e87524 !important; }
