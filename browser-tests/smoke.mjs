@@ -139,7 +139,7 @@ try{
  if(greenMenuPreview){
   const previewGeometry=await page.evaluate(()=>{
    const rect=selector=>{const r=document.querySelector(selector).getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height};};
-   return {title:rect("#home .hero h1"),daily:rect(".daily-main"),practice:rect(".practice-main"),stats:rect(".stats-link"),settings:rect(".settings-link"),titleText:document.querySelector("#home .hero h1").innerText.replace(/\\s+/g," ").trim(),titleColor:getComputedStyle(document.querySelector("#home .hero h1")).color,bodyColor:getComputedStyle(document.body).backgroundColor,scrollHeight:document.documentElement.scrollHeight};
+   return {title:rect("#home .hero h1"),daily:rect(".daily-main"),practice:rect(".practice-main"),stats:rect(".stats-link"),settings:rect(".settings-link"),titleText:document.querySelector("#home .hero h1").innerText.replace(/\s+/g," ").trim(),titleColor:getComputedStyle(document.querySelector("#home .hero h1")).color,bodyColor:getComputedStyle(document.body).backgroundColor,scrollHeight:document.documentElement.scrollHeight};
   });
   assert.equal(previewGeometry.bodyColor,"rgb(8, 120, 62)","the phone preview must use the requested solid green background");
   assert.equal(previewGeometry.titleText,"WORLD CUP BALL KNOWLEDGE","the phone preview must show the exact product title");
