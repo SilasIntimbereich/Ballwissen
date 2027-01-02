@@ -138,6 +138,8 @@
     box-shadow: 4px 4px 0 #d9e7dc !important;
   }
   body:has(#home.active) .mode-choice-panel .mode-card { min-height: 48px !important; }
+  body:has(#home.active) #daily-choices { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  body:has(#home.active) #practice-choices { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   body:has(#home.active) .utility-grid {
     position: absolute !important;
     left: 50% !important;
