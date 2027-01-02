@@ -121,11 +121,11 @@
     display: flex !important;
     justify-self: center !important;
     align-self: center !important;
-    width: 52px !important;
-    height: 52px !important;
-    min-width: 52px !important;
-    min-height: 52px !important;
-    padding: 5px !important;
+    width: 56px !important;
+    height: 56px !important;
+    min-width: 56px !important;
+    min-height: 56px !important;
+    padding: 4px !important;
     border: 0 !important;
     clip-path: none !important;
     background: transparent !important;
@@ -135,8 +135,8 @@
   body:has(#home.active) .menu-main-button.future-main.icon-only span { display: none !important; }
   body:has(#home.active) .menu-main-button.future-main.icon-only svg {
     display: block !important;
-    width: 40px !important;
-    height: 40px !important;
+    width: 44px !important;
+    height: 44px !important;
     fill: #ffe27a !important;
     stroke: #fff4d8 !important;
     filter: none !important;
@@ -159,8 +159,8 @@
     display: flex !important;
     justify-content: center !important;
     align-items: center !important;
-    gap: 76px !important;
-    width: 190px !important;
+    gap: 62px !important;
+    width: 168px !important;
     margin: 0 !important;
     padding: 0 !important;
   }
@@ -185,9 +185,9 @@
   body:has(#home.active) #home .utility-card b { display: none !important; }
   body:has(#home.active) #home .utility-icon {
     display: block !important;
-    width: 34px !important;
-    height: 34px !important;
-    flex: 0 0 34px !important;
+    width: 38px !important;
+    height: 38px !important;
+    flex: 0 0 38px !important;
     color: #fff4d8 !important;
   }
   body:has(#home.active) #home .utility-icon svg {
@@ -195,7 +195,7 @@
     height: 100% !important;
     fill: none !important;
     stroke: currentColor !important;
-    stroke-width: 1.8 !important;
+    stroke-width: 2.2 !important;
   }
   body:has(#home.active) .data-sources,
   body:has(#home.active) .local-play-panel,
