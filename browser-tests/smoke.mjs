@@ -640,17 +640,22 @@ const openTeamOnPage=async(page,mode,year,name)=>{
  await desktopPage.goto(origin,{waitUntil:"domcontentloaded"});
  await desktopPage.waitForFunction(()=>/LOCAL SQUADS:\s*[1-9]\d*/.test(document.querySelector("#data-status")?.textContent||""));
  await desktopPage.evaluate(()=>document.fonts.ready);
- const desktopTrophy=await desktopPage.locator(".stadium").evaluate(el=>{
-  const style=getComputedStyle(el,"::after");
-  const topPx=style.top.endsWith("%")?parseFloat(style.top)/100*innerHeight:parseFloat(style.top);
-  const heightPx=style.height.endsWith("vh")?parseFloat(style.height)/100*innerHeight:parseFloat(style.height);
-  const menuTop=document.querySelector(".mode-groups").getBoundingClientRect().top;
-  const podium=document.querySelector(".trophy-podium").getBoundingClientRect();
-  return {image:style.backgroundImage,cupBottom:topPx+heightPx,menuTop,podiumBottom:podium.bottom};
+ const desktopCanvas=await desktopPage.evaluate(()=>{
+  const shell=document.querySelector(".shell").getBoundingClientRect();
+  const title=document.querySelector("#home .hero h1").getBoundingClientRect();
+  const daily=document.querySelector(".daily-main").getBoundingClientRect();
+  const practice=document.querySelector(".practice-main").getBoundingClientRect();
+  const stats=document.querySelector(".stats-link").getBoundingClientRect();
+  const settings=document.querySelector(".settings-link").getBoundingClientRect();
+  return {shell:{left:shell.left,right:shell.right,top:shell.top,bottom:shell.bottom,width:shell.width,height:shell.height},body:getComputedStyle(document.body).backgroundColor,stadium:getComputedStyle(document.querySelector(".stadium")).display,title,daily,practice,stats,settings};
  });
- assert.ok(desktopTrophy.image.includes("world-cup-trophy.png"),"desktop must use the supplied trophy PNG");
- assert.ok(desktopTrophy.cupBottom<=desktopTrophy.menuTop,"desktop trophy must not overlap the fixed menu");
- assert.ok(desktopTrophy.podiumBottom<=desktopTrophy.menuTop,"desktop podium must stay clear of the fixed menu");
+ assert.equal(desktopCanvas.body,"rgb(0, 0, 0)","desktop must use black side bars around the portrait canvas");
+ assert.equal(desktopCanvas.stadium,"none","desktop home must use the same focused menu scene as mobile, not the legacy landscape stadium");
+ assert.ok(Math.abs(desktopCanvas.shell.width/desktopCanvas.shell.height-390/844)<0.002,"desktop menu canvas must retain the exact mobile portrait aspect ratio");
+ assert.ok(Math.abs((desktopCanvas.shell.left+desktopCanvas.shell.right)/2-720)<1,"portrait canvas must be horizontally centred on desktop");
+ assert.ok(desktopCanvas.shell.left>0&&desktopCanvas.shell.right<1440,"desktop must show black side bars rather than stretch the menu");
+ assert.ok(desktopCanvas.title.bottom<desktopCanvas.daily.top&&desktopCanvas.daily.right<=desktopCanvas.shell.right&&desktopCanvas.practice.right<=desktopCanvas.shell.right,"desktop title and primary controls must fit inside the portrait canvas");
+ assert.ok(desktopCanvas.stats.bottom<=desktopCanvas.shell.bottom&&desktopCanvas.settings.bottom<=desktopCanvas.shell.bottom,"desktop utility icons must remain inside the portrait canvas");
  await desktopPage.screenshot({path:"artifacts/home-desktop.png",fullPage:true});
  const homeOverflow=await desktopPage.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth);
  assert.equal(homeOverflow,false,"desktop home must not overflow horizontally");
