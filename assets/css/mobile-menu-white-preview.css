@@ -1,4 +1,4 @@
-/* Green-background phone preview: title and controls only. Stadium artwork is intentionally disabled for this stage. */
+/* Focused portrait menu preview. The green field is a placeholder, but the layout reserves the future stadium/trophy composition. */
 @media (max-width: 600px) and (orientation: portrait) {
   body:has(#home.active) {
     min-height: 100svh !important;
@@ -6,7 +6,7 @@
     background: #08783e !important;
     color: #fff4d8 !important;
   }
-  body:has(#home.active) .stadium { display: none !important; }
+  body:has(#home.active) .stadium,
   body:has(#home.active) .topbar { display: none !important; }
   body:has(#home.active) .shell {
     position: relative !important;
@@ -17,6 +17,7 @@
     min-height: 100svh !important;
     margin: 0 !important;
     padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) !important;
+    box-sizing: border-box !important;
     overflow: hidden !important;
     background: #08783e !important;
   }
@@ -31,9 +32,11 @@
     overflow: visible !important;
     background: #08783e !important;
   }
+
+  /* Upper title zone. Keep the centre of the composition free for the later trophy. */
   body:has(#home.active) #home .hero {
     position: absolute !important;
-    top: calc(env(safe-area-inset-top) + 10.5vh) !important;
+    top: calc(env(safe-area-inset-top) + 5.5vh) !important;
     left: 12px !important;
     right: 12px !important;
     z-index: 2 !important;
@@ -44,11 +47,10 @@
   body:has(#home.active) #home .hero .eyebrow,
   body:has(#home.active) #home .hero-copy { display: none !important; }
   body:has(#home.active) #home .hero h1 {
+    width: 100% !important;
     margin: 0 auto !important;
     color: #fff4d8 !important;
-    width: 100% !important;
-    font: clamp(13px, 4vw, 16px)/1.75 "Press Start 2P", monospace !important;
-    font-weight: 400 !important;
+    font: 400 clamp(13px, 3.8vw, 16px)/1.7 "Press Start 2P", monospace !important;
     letter-spacing: 0 !important;
     text-align: center !important;
     text-shadow: 2px 2px 0 #064b2d, 4px 4px 0 #032719 !important;
@@ -61,53 +63,57 @@
     text-shadow: 2px 2px 0 #67420f, 4px 4px 0 #032719 !important;
     animation: wcbk-title-accent 2.8s steps(2, end) 700ms infinite alternate;
   }
+
+  /* Lower-middle controls. 61% deliberately leaves the central 20-57% scene zone clear
+     for the future stadium, trophy and podium instead of filling the current green blank. */
   body:has(#home.active) .mode-groups {
     position: absolute !important;
-    top: 48.5% !important;
+    top: 61% !important;
     left: 50% !important;
     right: auto !important;
     bottom: auto !important;
     translate: -50% 0 !important;
-    width: calc(100vw - 44px) !important;
-    max-width: 390px !important;
+    width: calc(100vw - 40px) !important;
+    max-width: 420px !important;
     margin: 0 !important;
     padding: 0 !important;
   }
   body:has(#home.active) .main-menu-grid {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    grid-template-rows: 72px 58px !important;
-    gap: 13px 15px !important;
-    width: 100% !important;
-    margin: 0 auto !important;
+    grid-template-rows: 58px 48px !important;
+    gap: 10px 12px !important;
     align-items: center !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 auto !important;
   }
   body:has(#home.active) .menu-main-button {
     display: flex !important;
     position: relative !important;
     align-items: center !important;
     justify-content: center !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
     width: 100% !important;
-    height: 72px !important;
-    min-height: 72px !important;
-    padding: 8px 10px !important;
-    gap: 9px !important;
-    border: 6px solid #fff !important;
+    height: 100% !important;
+    padding: 7px 9px !important;
+    gap: 8px !important;
+    border: 5px solid #fff !important;
     border-radius: 0 !important;
-    clip-path: polygon(0 8px,8px 8px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 8px),0 calc(100% - 8px)) !important;
-    box-shadow: inset 0 4px 0 #ffffff55, inset 0 -5px 0 #0000002b !important;
-    filter: drop-shadow(0 7px 0 #173b2b) drop-shadow(0 10px 0 #0b241a) drop-shadow(0 0 1px #173b2b) !important;
-    font: 800 16px/1 "Barlow Condensed", sans-serif !important;
+    clip-path: polygon(0 7px,7px 7px,7px 0,calc(100% - 7px) 0,calc(100% - 7px) 7px,100% 7px,100% calc(100% - 7px),calc(100% - 7px) calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,7px calc(100% - 7px),0 calc(100% - 7px)) !important;
+    box-shadow: 0 6px 0 #09291c, 0 9px 0 #031b14, inset 0 3px 0 #ffffff75, inset 0 -4px 0 #00000030 !important;
+    filter: none !important;
+    font: 800 15px/1 "Barlow Condensed", sans-serif !important;
     letter-spacing: .10em !important;
     text-shadow: none !important;
-    transition: transform 90ms steps(2, end), filter 90ms steps(2, end) !important;
+    transition: transform 90ms steps(2, end), box-shadow 90ms steps(2, end) !important;
     -webkit-tap-highlight-color: transparent !important;
     touch-action: manipulation !important;
   }
   body:has(#home.active) .menu-main-button:active {
-    transform: translateY(7px) !important;
-    box-shadow: none !important;
-    filter: drop-shadow(0 1px 0 #173b2b) !important;
+    transform: translateY(5px) !important;
+    box-shadow: 0 1px 0 #031b14, inset 0 2px 0 #ffffff40 !important;
   }
   body:has(#home.active) .menu-main-button:focus-visible {
     outline: 3px dashed #173b2b !important;
@@ -116,53 +122,111 @@
   body:has(#home.active) .daily-main { background: #e8b83c !important; color: #173b2b !important; }
   body:has(#home.active) .practice-main { background: #23834d !important; color: #fff !important; }
   body:has(#home.active) .menu-main-button.daily-main svg,
-  body:has(#home.active) .menu-main-button.practice-main svg { width: 25px !important; height: 25px !important; }
+  body:has(#home.active) .menu-main-button.practice-main svg {
+    display: block !important;
+    width: 24px !important;
+    height: 24px !important;
+    flex: 0 0 24px !important;
+  }
+
+  /* Ranking and album are clear, larger icon-only actions with no tile. */
   body:has(#home.active) .menu-main-button.future-main.icon-only {
     display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
     justify-self: center !important;
     align-self: center !important;
-    width: 56px !important;
-    height: 56px !important;
-    min-width: 56px !important;
-    min-height: 56px !important;
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    min-height: 48px !important;
     padding: 4px !important;
     border: 0 !important;
+    outline: 0 !important;
     clip-path: none !important;
     background: transparent !important;
     box-shadow: none !important;
-    color: #fff4d8 !important;
+    filter: none !important;
+    color: #ffe27a !important;
   }
   body:has(#home.active) .menu-main-button.future-main.icon-only span { display: none !important; }
   body:has(#home.active) .menu-main-button.future-main.icon-only svg {
     display: block !important;
-    width: 44px !important;
-    height: 44px !important;
+    width: 42px !important;
+    height: 42px !important;
     fill: #ffe27a !important;
     stroke: #fff4d8 !important;
-    filter: none !important;
+    stroke-width: 1.8 !important;
+    filter: drop-shadow(1px 2px 0 #03271b) !important;
+    shape-rendering: crispEdges !important;
   }
+
+  /* Open difficulty choices below the main controls, not over the future trophy. */
+  body:has(#home.active) .mode-choice-panel[hidden] { display: none !important; }
   body:has(#home.active) .mode-choice-panel {
+    position: absolute !important;
+    top: calc(100% + 12px) !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: auto !important;
     z-index: 5 !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    padding: 8px !important;
+    box-sizing: border-box !important;
     background: #fff !important;
     border: 2px solid #173b2b !important;
     box-shadow: 4px 4px 0 #d9e7dc !important;
   }
-  body:has(#home.active) .mode-choice-panel .mode-card { min-height: 48px !important; }
-  body:has(#home.active) #daily-choices { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
   body:has(#home.active) #practice-choices { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  body:has(#home.active) .mode-choice-panel .mode-card {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    min-height: 48px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 6px 2px !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    border: 2px solid #173b2b !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    font: 800 clamp(10px, 3.1vw, 13px)/1.1 "Barlow Condensed", sans-serif !important;
+    letter-spacing: .02em !important;
+    white-space: nowrap !important;
+  }
+  body:has(#home.active) .mode-choice-panel .mode-card strong {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    transform: none !important;
+  }
+  body:has(#home.active) #daily-choices .mode-card:nth-child(1) { background: #d6a91f !important; }
+  body:has(#home.active) #daily-choices .mode-card:nth-child(2) { background: #e87524 !important; }
+  body:has(#home.active) #daily-choices .mode-card:nth-child(3) { background: #c93c39 !important; }
+  body:has(#home.active) #practice-choices .practice-easy { background: #168a49 !important; }
+  body:has(#home.active) #practice-choices .practice-hard { background: #c43b36 !important; }
+
+  /* Bottom utility actions remain frameless. Their 44px hit areas are larger than the artwork. */
   body:has(#home.active) .utility-grid {
     position: absolute !important;
     left: 50% !important;
     right: auto !important;
-    bottom: calc(env(safe-area-inset-bottom) + 24px) !important;
+    bottom: calc(env(safe-area-inset-bottom) + 14px) !important;
     translate: -50% 0 !important;
     display: flex !important;
-    justify-content: center !important;
     align-items: center !important;
-    gap: 62px !important;
-    width: 168px !important;
+    justify-content: center !important;
+    gap: clamp(54px, 18vw, 82px) !important;
+    width: max-content !important;
     margin: 0 !important;
     padding: 0 !important;
+    background: transparent !important;
   }
   body:has(#home.active) #home .utility-card {
     display: flex !important;
@@ -172,35 +236,71 @@
     height: 44px !important;
     min-width: 44px !important;
     min-height: 44px !important;
+    margin: 0 !important;
     padding: 4px !important;
     border: 0 !important;
     border-radius: 0 !important;
+    outline: 0 !important;
+    clip-path: none !important;
     background: transparent !important;
     box-shadow: none !important;
-    clip-path: none !important;
-    color: #173b2b !important;
+    filter: none !important;
+    color: #fff4d8 !important;
+  }
+  body:has(#home.active) #home .utility-card::before,
+  body:has(#home.active) #home .utility-card::after {
+    display: none !important;
+    content: none !important;
   }
   body:has(#home.active) #home .utility-card strong,
   body:has(#home.active) #home .utility-card small,
   body:has(#home.active) #home .utility-card b { display: none !important; }
   body:has(#home.active) #home .utility-icon {
     display: block !important;
-    width: 38px !important;
-    height: 38px !important;
-    flex: 0 0 38px !important;
+    width: 36px !important;
+    height: 36px !important;
+    flex: 0 0 36px !important;
     color: #fff4d8 !important;
+    filter: drop-shadow(1px 2px 0 #03271b) !important;
   }
   body:has(#home.active) #home .utility-icon svg {
+    display: block !important;
     width: 100% !important;
     height: 100% !important;
     fill: none !important;
     stroke: currentColor !important;
     stroke-width: 2.2 !important;
+    stroke-linecap: square !important;
+    stroke-linejoin: miter !important;
+    shape-rendering: crispEdges !important;
   }
+
   body:has(#home.active) .data-sources,
   body:has(#home.active) .local-play-panel,
   body:has(#home.active) .home-footer { display: none !important; }
 }
+
+/* Short portrait phones: compress controls without stealing the reserved trophy zone. */
+@media (max-width: 600px) and (max-height: 700px) and (orientation: portrait) {
+  body:has(#home.active) .mode-groups { top: 56% !important; }
+  body:has(#home.active) .main-menu-grid {
+    grid-template-rows: 54px 44px !important;
+    gap: 8px 10px !important;
+  }
+  body:has(#home.active) .menu-main-button.future-main.icon-only {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+  }
+  body:has(#home.active) .menu-main-button.future-main.icon-only svg {
+    width: 38px !important;
+    height: 38px !important;
+  }
+  body:has(#home.active) .utility-grid { bottom: calc(env(safe-area-inset-bottom) + 8px) !important; }
+}
+
+/* Keep animation respectful and the title stable for reduced-motion users. */
 @keyframes wcbk-title-arrive {
   from { opacity: 0; transform: translateY(-9px); clip-path: inset(0 0 100% 0); }
   to { opacity: 1; transform: translateY(0); clip-path: inset(0 0 0 0); }
@@ -211,38 +311,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   body:has(#home.active) #home .hero h1,
-  body:has(#home.active) #home .hero h1 span,
-  body.reduce-motion:has(#home.active) #home .hero h1,
-  body.reduce-motion:has(#home.active) #home .hero h1 span { animation: none !important; }
-}
-
-@media (max-width: 600px) and (orientation: portrait) {
-  /* Keep all three Daily difficulty labels fully readable on narrow phones. */
-  body:has(#home.active) #daily-choices {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 6px !important;
-    padding: 8px !important;
-    box-sizing: border-box !important;
-  }
-  body:has(#home.active) #daily-choices .mode-card {
-    min-width: 0 !important;
-    padding: 6px 1px !important;
-    box-sizing: border-box !important;
-    overflow: visible !important;
-    font-size: clamp(10px, 3.1vw, 13px) !important;
-    letter-spacing: .02em !important;
-    white-space: nowrap !important;
-  }
-  body:has(#home.active) #daily-choices .mode-card strong,
-  body:has(#home.active) #practice-choices .mode-card strong {
-    display: block !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    text-align: center !important;
-  }
-  body:has(#home.active) #home .utility-card::before,
-  body:has(#home.active) #home .utility-card::after {
-    display: none !important;
-    content: none !important;
-  }
+  body:has(#home.active) #home .hero h1 span { animation: none !important; }
 }
