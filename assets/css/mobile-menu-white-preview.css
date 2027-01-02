@@ -358,3 +358,123 @@
     background: #08783e !important;
   }
 }
+
+
+/* --- Corrected menu hierarchy: mode buttons first, choices directly beneath them,
+   secondary icons on their own row. Main mode buttons contain text only. --- */
+@media (min-width: 0px) {
+  body:has(#home.active) .mode-groups {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-rows: auto !important;
+    align-items: start !important;
+    column-gap: 12px !important;
+    row-gap: 12px !important;
+    top: 59% !important;
+    width: calc(100% - 40px) !important;
+    max-width: 420px !important;
+  }
+  body:has(#home.active) .main-menu-grid { display: contents !important; }
+  body:has(#home.active) .daily-main {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    height: 58px !important;
+  }
+  body:has(#home.active) .practice-main {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    height: 58px !important;
+  }
+  body:has(#home.active) .menu-main-button.daily-main svg,
+  body:has(#home.active) .menu-main-button.practice-main svg { display: none !important; }
+  body:has(#home.active) .menu-main-button {
+    background: #fff !important;
+    border: 0 !important;
+    clip-path: polygon(0 7px,7px 7px,7px 0,calc(100% - 7px) 0,calc(100% - 7px) 7px,100% 7px,100% calc(100% - 7px),calc(100% - 7px) calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,7px calc(100% - 7px),0 calc(100% - 7px)) !important;
+    position: relative !important;
+    isolation: isolate !important;
+  }
+  body:has(#home.active) .menu-main-button::before {
+    content: "" !important;
+    position: absolute !important;
+    z-index: -1 !important;
+    inset: 5px !important;
+    clip-path: polygon(0 5px,5px 5px,5px 0,calc(100% - 5px) 0,calc(100% - 5px) 5px,100% 5px,100% calc(100% - 5px),calc(100% - 5px) calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,5px calc(100% - 5px),0 calc(100% - 5px)) !important;
+  }
+  body:has(#home.active) .daily-main::before { background: #e8b83c !important; }
+  body:has(#home.active) .practice-main::before { background: #23834d !important; }
+  body:has(#home.active) .menu-main-button > span {
+    position: relative !important;
+    z-index: 1 !important;
+    font-size: 16px !important;
+    letter-spacing: .12em !important;
+  }
+
+  body:has(#home.active) #daily-choices,
+  body:has(#home.active) #practice-choices {
+    position: static !important;
+    inset: auto !important;
+    z-index: 5 !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-rows: 42px !important;
+    align-content: start !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  body:has(#home.active) #daily-choices[hidden],
+  body:has(#home.active) #practice-choices[hidden] { display: none !important; }
+  body:has(#home.active) #daily-choices { grid-column: 1 !important; grid-row: 2 !important; }
+  body:has(#home.active) #practice-choices { grid-column: 2 !important; grid-row: 2 !important; }
+  body:has(#home.active) .mode-choice-panel .mode-card {
+    min-height: 42px !important;
+    height: 42px !important;
+    border: 0 !important;
+    background: #fff !important;
+    clip-path: polygon(0 5px,5px 5px,5px 0,calc(100% - 5px) 0,calc(100% - 5px) 5px,100% 5px,100% calc(100% - 5px),calc(100% - 5px) calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,5px calc(100% - 5px),0 calc(100% - 5px)) !important;
+    box-shadow: inset 0 0 0 3px #173b2b !important;
+  }
+  body:has(#home.active) #daily-choices .mode-card:nth-child(1) { background: #d6a91f !important; }
+  body:has(#home.active) #daily-choices .mode-card:nth-child(2) { background: #e87524 !important; }
+  body:has(#home.active) #daily-choices .mode-card:nth-child(3) { background: #c93c39 !important; }
+  body:has(#home.active) #practice-choices .practice-easy { background: #168a49 !important; }
+  body:has(#home.active) #practice-choices .practice-hard { background: #c43b36 !important; }
+
+  body:has(#home.active) .menu-main-button.future-main.icon-only {
+    grid-row: 3 !important;
+    width: 52px !important;
+    height: 52px !important;
+    min-width: 52px !important;
+    min-height: 52px !important;
+    margin-top: 2px !important;
+  }
+  body:has(#home.active) .menu-main-button.future-main.icon-only:nth-of-type(3) { grid-column: 1 !important; }
+  body:has(#home.active) .menu-main-button.future-main.icon-only:nth-of-type(4) { grid-column: 2 !important; }
+  body:has(#home.active) .menu-main-button.future-main.icon-only svg { fill: none !important; stroke: none !important; }
+  body:has(#home.active) .menu-main-button.future-main.icon-only:first-of-type svg path:first-child {
+    fill: #f4b735 !important; stroke: #5a3712 !important; stroke-width: 1.5 !important;
+  }
+  body:has(#home.active) .menu-main-button.future-main.icon-only:nth-of-type(4) svg path:first-child {
+    fill: #70b9e8 !important; stroke: #fff0c4 !important; stroke-width: 1.5 !important;
+  }
+  body:has(#home.active) .menu-main-button.future-main.icon-only:nth-of-type(4) svg path:nth-child(2) { fill: #e9bd50 !important; }
+  body:has(#home.active) .menu-main-button.future-main.icon-only:nth-of-type(4) svg path:nth-child(3) { fill: #244d39 !important; }
+
+  body:has(#home.active) .utility-grid { gap: clamp(54px, 18vw, 82px) !important; }
+  body:has(#home.active) .stats-link .utility-icon { color: #70d4a0 !important; }
+  body:has(#home.active) .settings-link .utility-icon { color: #f1bd4c !important; }
+}
+@media (max-width: 600px) and (max-height: 700px) and (orientation: portrait) {
+  body:has(#home.active) .mode-groups { top: 54% !important; row-gap: 8px !important; }
+  body:has(#home.active) .daily-main,
+  body:has(#home.active) .practice-main { height: 52px !important; }
+  body:has(#home.active) #daily-choices,
+  body:has(#home.active) #practice-choices { grid-auto-rows: 38px !important; gap: 6px !important; }
+  body:has(#home.active) .mode-choice-panel .mode-card { height: 38px !important; min-height: 38px !important; }
+}
