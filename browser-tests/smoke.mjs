@@ -650,6 +650,8 @@ const openTeamOnPage=async(page,mode,year,name)=>{
   const settings=document.querySelector(".settings-link").getBoundingClientRect();
   return {shell:{left:shell.left,right:shell.right,top:shell.top,bottom:shell.bottom,width:shell.width,height:shell.height},body:getComputedStyle(document.body).backgroundColor,stadium:getComputedStyle(document.querySelector(".stadium")).display,title,daily,practice,stats,settings};
  });
+ console.log("[menu-geometry] desktop",JSON.stringify(desktopCanvas));
+ await desktopPage.screenshot({path:"artifacts/home-desktop.png",fullPage:true});
  assert.equal(desktopCanvas.body,"rgb(0, 0, 0)","desktop must use black side bars around the portrait canvas");
  assert.equal(desktopCanvas.stadium,"none","desktop home must use the same focused menu scene as mobile, not the legacy landscape stadium");
  assert.ok(Math.abs(desktopCanvas.shell.width/desktopCanvas.shell.height-390/844)<0.002,"desktop menu canvas must retain the exact mobile portrait aspect ratio");
@@ -658,7 +660,6 @@ const openTeamOnPage=async(page,mode,year,name)=>{
  assert.ok(desktopCanvas.title.width>0&&desktopCanvas.title.height>0,"desktop title must be rendered after its entrance animation");
  assert.ok(desktopCanvas.title.bottom<desktopCanvas.daily.top&&desktopCanvas.daily.left>=desktopCanvas.shell.left&&desktopCanvas.daily.right<=desktopCanvas.shell.right&&desktopCanvas.practice.left>=desktopCanvas.shell.left&&desktopCanvas.practice.right<=desktopCanvas.shell.right,"desktop title and primary controls must fit inside the portrait canvas");
  assert.ok(desktopCanvas.stats.bottom<=desktopCanvas.shell.bottom&&desktopCanvas.settings.bottom<=desktopCanvas.shell.bottom,"desktop utility icons must remain inside the portrait canvas");
- await desktopPage.screenshot({path:"artifacts/home-desktop.png",fullPage:true});
  const homeOverflow=await desktopPage.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth);
  assert.equal(homeOverflow,false,"desktop home must not overflow horizontally");
  await chooseMode(desktopPage,"hard");
