@@ -7,6 +7,7 @@
     color: #173b2b !important;
   }
   body:has(#home.active) .stadium { display: none !important; }
+  body:has(#home.active) .topbar { display: none !important; }
   body:has(#home.active) .shell {
     position: relative !important;
     z-index: 1 !important;
@@ -198,5 +199,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   body:has(#home.active) #home .hero h1,
-  body:has(#home.active) #home .hero h1 span { animation: none !important; }
+  body:has(#home.active) #home .hero h1 span,
+  body.reduce-motion:has(#home.active) #home .hero h1,
+  body.reduce-motion:has(#home.active) #home .hero h1 span { animation: none !important; }
 }
