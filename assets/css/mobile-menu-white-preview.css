@@ -457,7 +457,7 @@
   body:has(#home.active) .menu-main-button.future-main.icon-only:nth-of-type(3) { grid-column: 1 !important; }
   body:has(#home.active) .menu-main-button.future-main.icon-only:nth-of-type(4) { grid-column: 2 !important; }
   body:has(#home.active) .menu-main-button.future-main.icon-only svg { fill: none !important; stroke: none !important; }
-  body:has(#home.active) .menu-main-button.future-main.icon-only:first-of-type svg path:first-child {
+  body:has(#home.active) .menu-main-button.future-main.icon-only:nth-of-type(3) svg path:first-child {
     fill: #f4b735 !important; stroke: #5a3712 !important; stroke-width: 1.5 !important;
   }
   body:has(#home.active) .menu-main-button.future-main.icon-only:nth-of-type(4) svg path:first-child {
