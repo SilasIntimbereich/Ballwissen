@@ -18,7 +18,7 @@
     margin: 0 !important;
     padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) !important;
     overflow: hidden !important;
-    background: #fff !important;
+    background: #08783e !important;
   }
   body:has(#home.active) #home.active {
     display: block !important;
@@ -29,7 +29,7 @@
     margin: 0 !important;
     padding: 0 !important;
     overflow: visible !important;
-    background: #fff !important;
+    background: #08783e !important;
   }
   body:has(#home.active) #home .hero {
     position: absolute !important;
@@ -128,7 +128,7 @@
     clip-path: none !important;
     background: transparent !important;
     box-shadow: none !important;
-    color: #173b2b !important;
+    color: #fff4d8 !important;
   }
   body:has(#home.active) .menu-main-button.future-main.icon-only span { display: none !important; }
   body:has(#home.active) .menu-main-button.future-main.icon-only svg {
@@ -186,7 +186,7 @@
     width: 34px !important;
     height: 34px !important;
     flex: 0 0 34px !important;
-    color: #173b2b !important;
+    color: #fff4d8 !important;
   }
   body:has(#home.active) #home .utility-icon svg {
     width: 100% !important;
