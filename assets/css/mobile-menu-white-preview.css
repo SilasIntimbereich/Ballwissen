@@ -33,7 +33,7 @@
   }
   body:has(#home.active) #home .hero {
     position: absolute !important;
-    top: calc(env(safe-area-inset-top) + 12.5vh) !important;
+    top: calc(env(safe-area-inset-top) + 10.5vh) !important;
     left: 12px !important;
     right: 12px !important;
     z-index: 2 !important;
@@ -47,7 +47,7 @@
     margin: 0 auto !important;
     color: #fff4d8 !important;
     width: 100% !important;
-    font: clamp(10px, 3.05vw, 12px)/1.9 "Press Start 2P", monospace !important;
+    font: clamp(13px, 4vw, 16px)/1.75 "Press Start 2P", monospace !important;
     font-weight: 400 !important;
     letter-spacing: 0 !important;
     text-align: center !important;
