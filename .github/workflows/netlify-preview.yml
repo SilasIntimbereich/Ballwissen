@@ -1,0 +1,59 @@
+name: Netlify Preview for Pull Requests
+
+on:
+  push:
+    branches:
+      - design/mobile-menu-white-preview
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches:
+      - design/8bit-trophy-pixel-buttons
+
+permissions:
+  contents: read
+
+concurrency:
+  group: netlify-preview-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Verify project
+        run: npm test
+      - name: Build public site
+        run: npm run build:public
+      - name: Deploy non-production Netlify preview
+        id: deploy
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          if [ -z "$NETLIFY_AUTH_TOKEN" ] || [ -z "$NETLIFY_SITE_ID" ]; then
+            echo "Missing NETLIFY_AUTH_TOKEN or NETLIFY_SITE_ID repository secret."
+            exit 1
+          fi
+          npx --yes netlify-cli deploy --dir=dist --json > netlify-deploy.json
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const result = JSON.parse(fs.readFileSync("netlify-deploy.json", "utf8"));
+            const url = result.deploy_url || result.url;
+            if (!url) {
+              console.error(JSON.stringify(result, null, 2));
+              process.exit(1);
+            }
+            console.log("Preview URL: " + url);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, "preview_url=" + url + "\n");
+          '
+      - name: Publish preview URL
+        run: |
+          echo "Netlify preview: ${{ steps.deploy.outputs.preview_url }}" >> "$GITHUB_STEP_SUMMARY"

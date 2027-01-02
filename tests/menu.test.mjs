@@ -135,7 +135,7 @@ test("home menu uses the supplied World Cup trophy PNG", async () => {
   assert.doesNotMatch(baseStyles, /world-cup-trophy-pixel\.svg/);
   assert.match(homeMenu, /mix-blend-mode:normal/);
   assert.match(serviceWorker, /world-cup-trophy\.png/);
-  assert.match(serviceWorker, /v57-original-world-cup-trophy/);
+  assert.match(serviceWorker, /football-arcade-v[0-9]+-[a-z0-9-]+/);
   assert.equal(trophy.toString("ascii", 1, 4), "PNG");
   assert.equal(trophy.readUInt32BE(16), 1024);
   assert.equal(trophy.readUInt32BE(20), 1536);

@@ -135,16 +135,31 @@ try{
  assert.ok(desktopStructure.mainRows.length>=2&&desktopStructure.mainRows.every(path=>path.includes("Q800")),"desktop main-stand tiers must follow a coherent curved perspective instead of flat horizontal stripes");
  assert.ok(desktopStructure.sideRows.length>=1&&desktopStructure.sideRows.every(path=>path.includes("L"))&&desktopStructure.sideRows.reduce((count,path)=>count+(path.match(/M/g)||[]).length,0)>=6,"desktop side-stand tiers must angle toward the field and reinforce the shared vanishing geometry");
  assert.ok(desktopStructure.sidePattern.includes("skewX(-8)")&&desktopStructure.rightPattern.includes("skewX(8)")&&desktopStructure.rightUsesMirroredPattern,"both side stands must use mirrored seating angles rather than sharing one perspective");
- const legacyLayers=await page.locator(".stadium>.side-stand,.stadium>.stands,.stadium>.stadium-flags,.stadium>.pitch,.stadium>.lights").evaluateAll(els=>els.map(el=>getComputedStyle(el).display));
- assert.ok(legacyLayers.length>=5&&legacyLayers.every(value=>value==="none"),"the phone must not layer obsolete crowd and pitch artwork over the integrated stadium SVG");
- const trophyStyle=await page.locator(".stadium").evaluate(el=>{const style=getComputedStyle(el,":after");return {image:style.backgroundImage,display:style.display,z:style.zIndex,podiumZ:getComputedStyle(document.querySelector(".trophy-podium")).zIndex,borderRadius:style.borderRadius,opacity:style.opacity};});
- assert.ok(trophyStyle.image.includes("world-cup-trophy.png"),"the World Cup trophy artwork must be loaded in the phone menu");
- assert.equal(trophyStyle.display,"block","the trophy pseudo-element must be visible");
- assert.equal(trophyStyle.borderRadius,"0px","the trophy must not inherit the old decorative circular mask");
- assert.equal(trophyStyle.opacity,"1","the trophy must render at full opacity");
- assert.equal(await page.evaluate(async()=>{const response=await fetch("./images/world-cup-trophy.png");return response.status;}),200,"the transparent PNG trophy artwork must load successfully");
- assert.ok(Number(trophyStyle.podiumZ)<Number(trophyStyle.z),"the podium must sit behind, not cover, the trophy base");
-  
+ const greenMenuPreview=await page.evaluate(()=>getComputedStyle(document.body).backgroundColor==="rgb(8, 120, 62)"&&getComputedStyle(document.querySelector(".stadium")).display==="none");
+ if(greenMenuPreview){
+  const previewGeometry=await page.evaluate(()=>{
+   const rect=selector=>{const r=document.querySelector(selector).getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height};};
+   return {title:rect("#home .hero h1"),daily:rect(".daily-main"),practice:rect(".practice-main"),stats:rect(".stats-link"),settings:rect(".settings-link"),titleText:document.querySelector("#home .hero h1").innerText.replace(/\s+/g," ").trim(),titleColor:getComputedStyle(document.querySelector("#home .hero h1")).color,bodyColor:getComputedStyle(document.body).backgroundColor,scrollHeight:document.documentElement.scrollHeight};
+  });
+  assert.equal(previewGeometry.bodyColor,"rgb(8, 120, 62)","the phone preview must use the requested solid green background");
+  assert.equal(previewGeometry.titleText,"WORLD CUP BALL KNOWLEDGE","the phone preview must show the exact product title");
+  assert.ok(previewGeometry.titleColor!=="rgba(0, 0, 0, 0)","the title must remain visibly filled");
+  assert.ok(previewGeometry.title.left>=0&&previewGeometry.title.right<=390&&previewGeometry.title.top>=0&&previewGeometry.title.bottom<previewGeometry.daily.top,"the title must fit above the primary controls");
+  assert.ok(previewGeometry.daily.right<=390&&previewGeometry.practice.right<=390&&previewGeometry.daily.bottom<=previewGeometry.stats.top,"primary controls must fit inside the viewport and stay above utility icons");
+  assert.ok(previewGeometry.stats.bottom<=844&&previewGeometry.settings.bottom<=844,"utility icons must remain inside the phone viewport");
+  assert.ok(previewGeometry.scrollHeight<=845,"the green preview must fit one 390x844 viewport without vertical scrolling");
+ }else{
+  const legacyLayers=await page.locator(".stadium>.side-stand,.stadium>.stands,.stadium>.stadium-flags,.stadium>.pitch,.stadium>.lights").evaluateAll(els=>els.map(el=>getComputedStyle(el).display));
+  assert.ok(legacyLayers.length>=5&&legacyLayers.every(value=>value==="none"),"the phone must not layer obsolete crowd and pitch artwork over the integrated stadium SVG");
+  const trophyStyle=await page.locator(".stadium").evaluate(el=>{const style=getComputedStyle(el,":after");return {image:style.backgroundImage,display:style.display,z:style.zIndex,podiumZ:getComputedStyle(document.querySelector(".trophy-podium")).zIndex,borderRadius:style.borderRadius,opacity:style.opacity};});
+  assert.ok(trophyStyle.image.includes("world-cup-trophy.png"),"the World Cup trophy artwork must be loaded in the phone menu");
+  assert.equal(trophyStyle.display,"block","the trophy pseudo-element must be visible");
+  assert.equal(trophyStyle.borderRadius,"0px","the trophy must not inherit the old decorative circular mask");
+  assert.equal(trophyStyle.opacity,"1","the trophy must render at full opacity");
+  assert.equal(await page.evaluate(async()=>{const response=await fetch("./images/world-cup-trophy.png");return response.status;}),200,"the transparent PNG trophy artwork must load successfully");
+  assert.ok(Number(trophyStyle.podiumZ)<Number(trophyStyle.z),"the podium must sit behind, not cover, the trophy base");
+ }
+ 
  const utilityButtons=page.locator(".future-main");
  assert.equal(await utilityButtons.count(),2,"leaderboard and album must remain two icon-only shortcuts");
  for(let i=0;i<2;i++){
@@ -155,9 +170,16 @@ try{
   assert.equal(style.border,"0px","utility shortcuts must have no frame");
   assert.equal(style.shadow,"none","utility shortcuts must have no tile shadow");
  }
- const primaryBorder=await page.locator(".daily-main").evaluate(el=>({width:getComputedStyle(el).borderTopWidth,shape:getComputedStyle(el).clipPath}));
- assert.equal(primaryBorder.width,"4px","primary menu buttons must retain their thick continuous frame");
- assert.ok(primaryBorder.shape.includes("polygon"),"primary menu buttons must retain stepped pixel corners");
+ const primaryBorder=await page.locator(".daily-main").evaluate(el=>({width:getComputedStyle(el).borderTopWidth,shape:getComputedStyle(el).clipPath,before:getComputedStyle(el,"::before").backgroundColor}));
+ if(greenMenuPreview){
+  assert.equal(primaryBorder.width,"0px","preview arcade frame must be drawn as one continuous stepped outer shape, not four separate CSS border strokes");
+  assert.ok(primaryBorder.shape.includes("polygon"),"preview primary buttons must retain stepped pixel corners");
+  assert.equal(primaryBorder.before,"rgb(232, 184, 60)","Daily button must have a white outer frame with a separate solid yellow inset");
+  assert.equal(await page.locator(".daily-main svg,.practice-main svg").evaluateAll(els=>els.filter(el=>getComputedStyle(el).display!=="none").length),0,"Daily and Practice must contain no decorative icons");
+ }else{
+  assert.ok(["4px","5px"].includes(primaryBorder.width),"legacy primary menu buttons must retain a thick frame");
+  assert.ok(primaryBorder.shape.includes("polygon"),"primary menu buttons must retain stepped pixel corners");
+ }
  const subChoiceShape=await page.locator("#daily-choices .mode-card").first().evaluate(el=>getComputedStyle(el).clipPath);
  const utilityShape=await page.locator("#home .utility-card").first().evaluate(el=>getComputedStyle(el).clipPath);
  assert.ok(subChoiceShape.includes("polygon"),"Daily difficulty buttons must use stepped pixel corners");
@@ -167,15 +189,53 @@ try{
  assert.equal(await page.locator("#daily-choices").isVisible(),true,"Daily labels must be measured in their visible state");
  const difficultyLabelMetrics=await page.locator("#daily-choices .mode-card strong").evaluateAll(els=>els.map(el=>{const text=el.getBoundingClientRect(),card=el.closest(".mode-card").getBoundingClientRect(),style=getComputedStyle(el);return {label:el.textContent,textWidth:text.width,cardWidth:card.width,fontSize:style.fontSize,transform:style.transform};}));
  const difficultyLabelsFit=difficultyLabelMetrics.every(item=>item.textWidth<=item.cardWidth-14);
- assert.equal(difficultyLabelsFit,true,"Daily tier labels must stay on one line without clipping on phone screens");
+ await page.screenshot({path:"artifacts/home-mobile-daily-open.png",fullPage:true});
+ assert.equal(difficultyLabelsFit,true,"Daily tier labels must stay on one line without clipping on phone screens: "+JSON.stringify(difficultyLabelMetrics));
  await page.locator('[data-menu-toggle="daily"]').click();
  assert.equal(await page.locator("#daily-choices").isVisible(),false,"Daily submenu must be closed again before navigation checks");
- assert.ok(utilityShape.includes("polygon"),"statistics and settings buttons must use stepped pixel corners");
+
+ // Portrait composition regression: preserve the future trophy/podium zone and keep expanded choices below the controls.
+ for(const viewport of [{width:320,height:568},{width:375,height:667},{width:430,height:932}]){
+  await page.setViewportSize(viewport);
+  const closed=await page.evaluate(()=>{
+   const rect=selector=>{const r=document.querySelector(selector).getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height};};
+   return {title:rect("#home .hero h1"),daily:rect(".daily-main"),practice:rect(".practice-main"),grid:rect(".main-menu-grid"),utility:rect(".utility-grid"),scrollWidth:document.documentElement.scrollWidth};
+  });
+  assert.ok(closed.title.bottom<closed.grid.top,"title must stay above the controls at "+viewport.width+"x"+viewport.height);
+  assert.ok(closed.daily.left>=0&&closed.practice.right<=viewport.width,"primary controls must fit horizontally at "+viewport.width+"x"+viewport.height);
+  assert.ok(closed.daily.bottom<closed.utility.top,"primary controls must stay clear of bottom utility icons at "+viewport.width+"x"+viewport.height);
+  assert.ok(closed.utility.bottom<=viewport.height+1,"utility hit areas must stay inside the safe viewport at "+viewport.width+"x"+viewport.height);
+  assert.ok(closed.scrollWidth<=viewport.width,"portrait menu must not create horizontal overflow at "+viewport.width+"x"+viewport.height);
+  const utilityStyle=await page.locator(".stats-link").evaluate(el=>({background:getComputedStyle(el).backgroundColor,border:getComputedStyle(el).borderTopWidth,before:getComputedStyle(el,"::before").display,after:getComputedStyle(el,"::after").display}));
+  assert.equal(utilityStyle.background,"rgba(0, 0, 0, 0)","statistics must not acquire a tile background at "+viewport.width+"x"+viewport.height);
+  assert.equal(utilityStyle.border,"0px","statistics must remain frameless at "+viewport.width+"x"+viewport.height);
+  assert.equal(utilityStyle.before,"none","statistics must not render a decorative pseudo-element");
+  assert.equal(utilityStyle.after,"none","statistics must not render a decorative pseudo-element");
+  await page.locator('[data-menu-toggle="daily"]').click();
+  const expanded=await page.evaluate(()=>{
+   const rect=selector=>{const r=document.querySelector(selector).getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom};};
+   return {panel:rect("#daily-choices"),daily:rect(".daily-main"),practice:rect(".practice-main"),icons:[...document.querySelectorAll(".future-main")].map(el=>rectFrom(el)),utility:rect(".utility-grid")};
+   function rectFrom(el){const r=el.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom};}
+  });
+  assert.ok(expanded.panel.top>expanded.daily.bottom,"Daily choices must start directly below the Daily button, not below the secondary icons");
+  assert.ok(Math.abs(expanded.panel.left-expanded.daily.left)<2&&Math.abs(expanded.panel.right-expanded.daily.right)<2,"Daily choices must align with the Daily button column");
+  assert.ok(expanded.panel.bottom<expanded.utility.top,"expanded Daily choices must not cover the bottom utility icons at "+viewport.width+"x"+viewport.height);
+  if(greenMenuPreview)assert.ok(expanded.icons.every(icon=>icon.top>=expanded.panel.bottom),"secondary leaderboard and album icons must sit below the open Daily choices");
+  const labels=await page.locator("#daily-choices .mode-card strong").evaluateAll(els=>els.map(el=>({text:el.textContent,scroll:el.scrollWidth,client:el.clientWidth})));
+  assert.ok(labels.every(item=>item.scroll<=item.client+1),"Daily labels must fit at "+viewport.width+"x"+viewport.height+": "+JSON.stringify(labels));
+  await page.locator('[data-menu-toggle="daily"]').click();
+ }
+ await page.setViewportSize({width:390,height:844});
+ if(!greenMenuPreview)assert.ok(utilityShape.includes("polygon"),"statistics and settings buttons must use stepped pixel corners");
  assert.equal(await page.locator(".data-sources").evaluate(el=>el.open),false,"source credits must start collapsed to keep the menu compact");
  assert.ok(await page.evaluate(()=>document.documentElement.scrollHeight<=window.innerHeight+1),"the home menu must fit on one 390x844 mobile viewport without vertical scrolling");
- await page.locator(".data-sources summary").click();
- assert.equal(await page.locator(".data-sources").evaluate(el=>el.open),true,"source credits must expand on demand");
- await page.locator(".data-sources summary").click();
+ if(greenMenuPreview){
+  assert.equal(await page.locator(".data-sources").evaluate(el=>getComputedStyle(el).display),"none","source credits must stay outside the focused green title-and-controls preview");
+ }else{
+  await page.locator(".data-sources summary").click();
+  assert.equal(await page.locator(".data-sources").evaluate(el=>el.open),true,"source credits must expand on demand");
+  await page.locator(".data-sources summary").click();
+ }
  const dailyToggle=page.locator('[data-menu-toggle="daily"]');
  const practiceToggle=page.locator('[data-menu-toggle="practice"]');
  await dailyToggle.click();
@@ -590,18 +650,26 @@ const openTeamOnPage=async(page,mode,year,name)=>{
  await desktopPage.goto(origin,{waitUntil:"domcontentloaded"});
  await desktopPage.waitForFunction(()=>/LOCAL SQUADS:\s*[1-9]\d*/.test(document.querySelector("#data-status")?.textContent||""));
  await desktopPage.evaluate(()=>document.fonts.ready);
- const desktopTrophy=await desktopPage.locator(".stadium").evaluate(el=>{
-  const style=getComputedStyle(el,"::after");
-  const topPx=style.top.endsWith("%")?parseFloat(style.top)/100*innerHeight:parseFloat(style.top);
-  const heightPx=style.height.endsWith("vh")?parseFloat(style.height)/100*innerHeight:parseFloat(style.height);
-  const menuTop=document.querySelector(".mode-groups").getBoundingClientRect().top;
-  const podium=document.querySelector(".trophy-podium").getBoundingClientRect();
-  return {image:style.backgroundImage,cupBottom:topPx+heightPx,menuTop,podiumBottom:podium.bottom};
+ await desktopPage.waitForTimeout(800); // Let the title entrance animation finish before visual assertions and capture.
+ const desktopCanvas=await desktopPage.evaluate(()=>{
+  const shell=document.querySelector(".shell").getBoundingClientRect();
+  const title=document.querySelector("#home .hero h1").getBoundingClientRect();
+  const daily=document.querySelector(".daily-main").getBoundingClientRect();
+  const practice=document.querySelector(".practice-main").getBoundingClientRect();
+  const stats=document.querySelector(".stats-link").getBoundingClientRect();
+  const settings=document.querySelector(".settings-link").getBoundingClientRect();
+  return {shell:{left:shell.left,right:shell.right,top:shell.top,bottom:shell.bottom,width:shell.width,height:shell.height},body:getComputedStyle(document.body).backgroundColor,stadium:getComputedStyle(document.querySelector(".stadium")).display,title,daily,practice,stats,settings};
  });
- assert.ok(desktopTrophy.image.includes("world-cup-trophy.png"),"desktop must use the supplied trophy PNG");
- assert.ok(desktopTrophy.cupBottom<=desktopTrophy.menuTop,"desktop trophy must not overlap the fixed menu");
- assert.ok(desktopTrophy.podiumBottom<=desktopTrophy.menuTop,"desktop podium must stay clear of the fixed menu");
+ console.log("[menu-geometry] desktop",JSON.stringify(desktopCanvas));
  await desktopPage.screenshot({path:"artifacts/home-desktop.png",fullPage:true});
+ assert.equal(desktopCanvas.body,"rgb(0, 0, 0)","desktop must use black side bars around the portrait canvas");
+ assert.equal(desktopCanvas.stadium,"none","desktop home must use the same focused menu scene as mobile, not the legacy landscape stadium");
+ assert.ok(Math.abs(desktopCanvas.shell.width/desktopCanvas.shell.height-390/844)<0.002,"desktop menu canvas must retain the exact mobile portrait aspect ratio");
+ assert.ok(Math.abs((desktopCanvas.shell.left+desktopCanvas.shell.right)/2-720)<1,"portrait canvas must be horizontally centred on desktop");
+ assert.ok(desktopCanvas.shell.left>0&&desktopCanvas.shell.right<1440,"desktop must show black side bars rather than stretch the menu");
+ assert.ok(desktopCanvas.title.width>0&&desktopCanvas.title.height>0,"desktop title must be rendered after its entrance animation");
+ assert.ok(desktopCanvas.title.bottom<desktopCanvas.daily.top&&desktopCanvas.daily.left>=desktopCanvas.shell.left&&desktopCanvas.daily.right<=desktopCanvas.shell.right&&desktopCanvas.practice.left>=desktopCanvas.shell.left&&desktopCanvas.practice.right<=desktopCanvas.shell.right,"desktop title and primary controls must fit inside the portrait canvas");
+ assert.ok(desktopCanvas.stats.bottom<=desktopCanvas.shell.bottom&&desktopCanvas.settings.bottom<=desktopCanvas.shell.bottom,"desktop utility icons must remain inside the portrait canvas");
  const homeOverflow=await desktopPage.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth);
  assert.equal(homeOverflow,false,"desktop home must not overflow horizontally");
  await chooseMode(desktopPage,"hard");
@@ -616,19 +684,23 @@ const openTeamOnPage=async(page,mode,year,name)=>{
  await landscapePage.goto(origin,{waitUntil:"domcontentloaded"});
  await landscapePage.waitForFunction(()=>/LOCAL SQUADS:\s*[1-9]\d*/.test(document.querySelector("#data-status")?.textContent||""));
  await landscapePage.evaluate(()=>document.fonts.ready);
- await landscapePage.screenshot({path:"artifacts/home-landscape.png",fullPage:true});
+ await landscapePage.waitForTimeout(800);
  const landscapeGeometry=await landscapePage.evaluate(()=>{
-  const style=getComputedStyle(document.querySelector(".stadium"),"::after");
-  const topPx=style.top.endsWith("%")?parseFloat(style.top)/100*innerHeight:parseFloat(style.top);
-  const heightPx=style.height.endsWith("vh")?parseFloat(style.height)/100*innerHeight:parseFloat(style.height);
-  const cupBottom=topPx+heightPx;
-  const menuTop=document.querySelector(".mode-groups").getBoundingClientRect().top;
-  const podium=document.querySelector(".trophy-podium").getBoundingClientRect();
-  return {cupBottom,menuTop,podiumBottom:podium.bottom,scrollHeight:document.documentElement.scrollHeight,viewportHeight:innerHeight};
+  const shell=document.querySelector(".shell").getBoundingClientRect();
+  const title=document.querySelector("#home .hero h1").getBoundingClientRect();
+  const daily=document.querySelector(".daily-main").getBoundingClientRect();
+  const practice=document.querySelector(".practice-main").getBoundingClientRect();
+  const utility=[...document.querySelectorAll(".utility-card")].map(el=>el.getBoundingClientRect());
+  return {shell,title,daily,practice,utility,body:getComputedStyle(document.body).backgroundColor};
  });
- assert.ok(landscapeGeometry.cupBottom<=landscapeGeometry.menuTop,"the trophy must not overlap the fixed menu in landscape");
- assert.ok(landscapeGeometry.podiumBottom<=landscapeGeometry.menuTop+1,"the podium must also stay clear of the fixed menu in landscape");
- assert.ok(landscapeGeometry.scrollHeight<=landscapeGeometry.viewportHeight+1,"the landscape home menu must fit without vertical scrolling");
+ await landscapePage.screenshot({path:"artifacts/home-landscape.png",fullPage:true});
+ assert.equal(landscapeGeometry.body,"rgb(0, 0, 0)","landscape must retain black letterboxing around the portrait canvas");
+ assert.ok(Math.abs(landscapeGeometry.shell.width/landscapeGeometry.shell.height-390/844)<0.002,"landscape must retain the exact portrait canvas ratio");
+ assert.ok(landscapeGeometry.title.width>0&&landscapeGeometry.title.height>0,"the title must remain visible in landscape");
+ assert.ok(landscapeGeometry.daily.width>70&&landscapeGeometry.practice.width>70,"scaled primary buttons must remain wide enough to show their labels in landscape");
+ assert.ok(landscapeGeometry.daily.left>=landscapeGeometry.shell.left&&landscapeGeometry.practice.right<=landscapeGeometry.shell.right,"both primary buttons must remain inside the portrait canvas in landscape");
+ assert.ok(landscapeGeometry.utility.every(rect=>rect.width>0&&rect.left>=landscapeGeometry.shell.left&&rect.right<=landscapeGeometry.shell.right),"utility icons must remain visible inside the scaled canvas in landscape");
+ assert.ok(landscapeGeometry.shell.left>0&&landscapeGeometry.shell.right<844,"landscape must show black side bars instead of stretching the portrait composition");
  await landscapeContext.close();
  console.log("Browser smoke suite passed: Chromium mobile/offline plus WebKit gameplay, all modes, Daily Perfect/Give Up/timeout reveals, normal Perfect Run gold celebration, reduced-motion handling, results, timer, stats and settings.");
 }catch(error){

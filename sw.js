@@ -1,10 +1,11 @@
-const CACHE_NAME="football-arcade-v57-original-world-cup-trophy";
+const CACHE_NAME="football-arcade-v58-mobile-menu-preview";
 const APP_SHELL=[
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./assets/css/styles.css",
   "./assets/css/home-menu.css",
+  "./assets/css/mobile-menu-white-preview.css",
   "./images/world-cup-trophy.png",
   "./images/stadium-flags-pixel.svg",
   "./images/stadium-crowd-wave.svg",
