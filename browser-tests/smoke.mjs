@@ -170,9 +170,16 @@ try{
   assert.equal(style.border,"0px","utility shortcuts must have no frame");
   assert.equal(style.shadow,"none","utility shortcuts must have no tile shadow");
  }
- const primaryBorder=await page.locator(".daily-main").evaluate(el=>({width:getComputedStyle(el).borderTopWidth,shape:getComputedStyle(el).clipPath}));
- assert.ok(["4px","5px"].includes(primaryBorder.width),"primary menu buttons must retain a thick continuous frame (4px legacy / 5px preview)");
- assert.ok(primaryBorder.shape.includes("polygon"),"primary menu buttons must retain stepped pixel corners");
+ const primaryBorder=await page.locator(".daily-main").evaluate(el=>({width:getComputedStyle(el).borderTopWidth,shape:getComputedStyle(el).clipPath,before:getComputedStyle(el,"::before").backgroundColor,icon:getComputedStyle(el.querySelector("svg")||el,"svg").display}));
+ if(greenMenuPreview){
+  assert.equal(primaryBorder.width,"0px","preview arcade frame must be drawn as one continuous stepped outer shape, not four separate CSS border strokes");
+  assert.ok(primaryBorder.shape.includes("polygon"),"preview primary buttons must retain stepped pixel corners");
+  assert.equal(primaryBorder.before,"rgb(232, 184, 60)","Daily button must have a white outer frame with a separate solid yellow inset");
+  assert.equal(await page.locator(".daily-main svg,.practice-main svg").evaluateAll(els=>els.filter(el=>getComputedStyle(el).display!=="none").length),0,"Daily and Practice must contain no decorative icons");
+ }else{
+  assert.ok(["4px","5px"].includes(primaryBorder.width),"legacy primary menu buttons must retain a thick frame");
+  assert.ok(primaryBorder.shape.includes("polygon"),"primary menu buttons must retain stepped pixel corners");
+ }
  const subChoiceShape=await page.locator("#daily-choices .mode-card").first().evaluate(el=>getComputedStyle(el).clipPath);
  const utilityShape=await page.locator("#home .utility-card").first().evaluate(el=>getComputedStyle(el).clipPath);
  assert.ok(subChoiceShape.includes("polygon"),"Daily difficulty buttons must use stepped pixel corners");
@@ -206,11 +213,14 @@ try{
   assert.equal(utilityStyle.after,"none","statistics must not render a decorative pseudo-element");
   await page.locator('[data-menu-toggle="daily"]').click();
   const expanded=await page.evaluate(()=>{
-   const rect=selector=>{const r=document.querySelector(selector).getBoundingClientRect();return {top:r.top,bottom:r.bottom};};
-   return {panel:rect("#daily-choices"),utility:rect(".utility-grid")};
+   const rect=selector=>{const r=document.querySelector(selector).getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom};};
+   return {panel:rect("#daily-choices"),daily:rect(".daily-main"),practice:rect(".practice-main"),icons:[...document.querySelectorAll(".future-main")].map(el=>rectFrom(el)),utility:rect(".utility-grid")};
+   function rectFrom(el){const r=el.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom};}
   });
-  assert.ok(expanded.panel.top>=closed.grid.bottom,"Daily choices must open below the main controls, not over the future trophy zone");
+  assert.ok(expanded.panel.top>expanded.daily.bottom,"Daily choices must start directly below the Daily button, not below the secondary icons");
+  assert.ok(Math.abs(expanded.panel.left-expanded.daily.left)<2&&Math.abs(expanded.panel.right-expanded.daily.right)<2,"Daily choices must align with the Daily button column");
   assert.ok(expanded.panel.bottom<expanded.utility.top,"expanded Daily choices must not cover the bottom utility icons at "+viewport.width+"x"+viewport.height);
+  if(greenMenuPreview)assert.ok(expanded.icons.every(icon=>icon.top>=expanded.panel.bottom),"secondary leaderboard and album icons must sit below the open Daily choices");
   const labels=await page.locator("#daily-choices .mode-card strong").evaluateAll(els=>els.map(el=>({text:el.textContent,scroll:el.scrollWidth,client:el.clientWidth})));
   assert.ok(labels.every(item=>item.scroll<=item.client+1),"Daily labels must fit at "+viewport.width+"x"+viewport.height+": "+JSON.stringify(labels));
   await page.locator('[data-menu-toggle="daily"]').click();
