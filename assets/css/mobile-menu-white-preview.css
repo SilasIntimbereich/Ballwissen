@@ -1,10 +1,10 @@
-/* White-background phone preview: title and controls only. Stadium artwork is intentionally disabled for this stage. */
+/* Green-background phone preview: title and controls only. Stadium artwork is intentionally disabled for this stage. */
 @media (max-width: 600px) and (orientation: portrait) {
   body:has(#home.active) {
     min-height: 100svh !important;
     overflow: hidden !important;
-    background: #fff !important;
-    color: #173b2b !important;
+    background: #08783e !important;
+    color: #fff4d8 !important;
   }
   body:has(#home.active) .stadium { display: none !important; }
   body:has(#home.active) .topbar { display: none !important; }
@@ -45,19 +45,19 @@
   body:has(#home.active) #home .hero-copy { display: none !important; }
   body:has(#home.active) #home .hero h1 {
     margin: 0 auto !important;
-    color: #123d2b !important;
+    color: #fff4d8 !important;
     font: 11px/2 "Press Start 2P", monospace !important;
     font-weight: 400 !important;
     letter-spacing: 0 !important;
     text-align: center !important;
-    text-shadow: 2px 2px 0 #d9e7dc !important;
+    text-shadow: 2px 2px 0 #064b2d, 4px 4px 0 #032719 !important;
     animation: wcbk-title-arrive 650ms steps(6, end) both;
   }
   body:has(#home.active) #home .hero h1 span {
     display: inline-block !important;
-    color: #94630a !important;
-    -webkit-text-fill-color: #94630a !important;
-    text-shadow: 2px 2px 0 #f4e5b8 !important;
+    color: #ffe27a !important;
+    -webkit-text-fill-color: #ffe27a !important;
+    text-shadow: 2px 2px 0 #67420f, 4px 4px 0 #032719 !important;
     animation: wcbk-title-accent 2.8s steps(2, end) 700ms infinite alternate;
   }
   body:has(#home.active) .mode-groups {
@@ -135,8 +135,8 @@
     display: block !important;
     width: 40px !important;
     height: 40px !important;
-    fill: #d3a32f !important;
-    stroke: #173b2b !important;
+    fill: #ffe27a !important;
+    stroke: #fff4d8 !important;
     filter: none !important;
   }
   body:has(#home.active) .mode-choice-panel {
@@ -204,8 +204,8 @@
   to { opacity: 1; transform: translateY(0); clip-path: inset(0 0 0 0); }
 }
 @keyframes wcbk-title-accent {
-  from { text-shadow: 2px 2px 0 #f4e5b8; }
-  to { text-shadow: 2px 2px 0 #f4e5b8, 4px 4px 0 #173b2b; }
+  from { text-shadow: 2px 2px 0 #67420f; }
+  to { text-shadow: 2px 2px 0 #67420f, 4px 4px 0 #032719; }
 }
 @media (prefers-reduced-motion: reduce) {
   body:has(#home.active) #home .hero h1,
