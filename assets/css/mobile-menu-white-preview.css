@@ -33,7 +33,7 @@
   }
   body:has(#home.active) #home .hero {
     position: absolute !important;
-    top: calc(env(safe-area-inset-top) + 13.5vh) !important;
+    top: calc(env(safe-area-inset-top) + 12.5vh) !important;
     left: 12px !important;
     right: 12px !important;
     z-index: 2 !important;
@@ -46,7 +46,8 @@
   body:has(#home.active) #home .hero h1 {
     margin: 0 auto !important;
     color: #fff4d8 !important;
-    font: 11px/2 "Press Start 2P", monospace !important;
+    width: 100% !important;
+    font: clamp(10px, 3.05vw, 12px)/1.9 "Press Start 2P", monospace !important;
     font-weight: 400 !important;
     letter-spacing: 0 !important;
     text-align: center !important;
@@ -62,7 +63,7 @@
   }
   body:has(#home.active) .mode-groups {
     position: absolute !important;
-    top: 52.5% !important;
+    top: 48.5% !important;
     left: 50% !important;
     right: auto !important;
     bottom: auto !important;
@@ -75,8 +76,8 @@
   body:has(#home.active) .main-menu-grid {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    grid-template-rows: 62px 58px !important;
-    gap: 14px 16px !important;
+    grid-template-rows: 68px 58px !important;
+    gap: 13px 15px !important;
     width: 100% !important;
     margin: 0 auto !important;
     align-items: center !important;
@@ -87,14 +88,15 @@
     align-items: center !important;
     justify-content: center !important;
     width: 100% !important;
-    height: 62px !important;
-    min-height: 62px !important;
-    padding: 8px !important;
+    height: 68px !important;
+    min-height: 68px !important;
+    padding: 8px 10px !important;
+    gap: 8px !important;
     border: 5px solid #fff !important;
     border-radius: 0 !important;
     clip-path: polygon(0 8px,8px 8px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 8px),0 calc(100% - 8px)) !important;
-    box-shadow: none !important;
-    filter: drop-shadow(0 7px 0 #173b2b) drop-shadow(0 10px 0 #0b241a) drop-shadow(0 0 1px #173b2b) !important;
+    box-shadow: inset 0 4px 0 #ffffff55, inset 0 -5px 0 #0000002b !important;
+    filter: drop-shadow(0 6px 0 #173b2b) drop-shadow(0 9px 0 #0b241a) drop-shadow(0 0 1px #173b2b) !important;
     font: 800 15px/1 "Barlow Condensed", sans-serif !important;
     letter-spacing: .12em !important;
     text-shadow: none !important;
@@ -103,9 +105,9 @@
     touch-action: manipulation !important;
   }
   body:has(#home.active) .menu-main-button:active {
-    transform: translateY(7px) !important;
+    transform: translateY(6px) !important;
     box-shadow: none !important;
-    filter: drop-shadow(0 1px 0 #173b2b) drop-shadow(0 2px 0 #0b241a) drop-shadow(0 0 1px #173b2b) !important;
+    filter: drop-shadow(0 1px 0 #173b2b) drop-shadow(0 2px 0 #0b241a) !important;
   }
   body:has(#home.active) .menu-main-button:focus-visible {
     outline: 3px dashed #173b2b !important;
